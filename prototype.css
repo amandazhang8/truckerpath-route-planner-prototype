@@ -4,7 +4,7 @@
 /* ====== Prototype additions — consumes live --tpl-* tokens only ====== */
 
 /* ---------- result screen shell ---------- */
-.rp-result-body{max-width:1170px;margin:0 auto;padding:8px 24px 48px;background:var(--tpl-white)}
+.rp-result-body{max-width:1170px;margin:0 auto;padding:86px 24px 48px;background:var(--tpl-white)}
 .rp-backlink{display:inline-flex;align-items:center;gap:6px;margin:18px 0 6px;color:var(--tpl-blue);font-size:17px;font-weight:600;text-decoration:none;cursor:pointer}
 .rp-crumb{font-size:13px;color:var(--tpl-ink-muted);margin-bottom:18px}
 .rp-crumb span{margin:0 6px;color:var(--tpl-ink-faint)}
