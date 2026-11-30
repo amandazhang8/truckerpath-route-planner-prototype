@@ -230,7 +230,7 @@
     var lk=$('#rp-roads-lock');
     var tabRoads=document.querySelector('.rp-tab[data-tab=roads] .n');
     if(tabRoads) tabRoads.textContent=ALERTS.length;
-    var lh=lock.querySelector('h5');
+    var lh=lk.querySelector('h5');
     if(lh) lh.textContent=(ALERTS.length-1)+' more alerts along this route';
     lk.style.display=(role==='guest')?'block':'none';
   }
