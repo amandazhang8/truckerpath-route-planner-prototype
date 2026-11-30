@@ -211,9 +211,23 @@ body.rp-phone-mode > :not(.rp-phone-wrap):not(.rp-bar):not(.rp-modal){display:no
   /* modal becomes a bottom sheet */
   .rp-modal{align-items:flex-end;padding:0}
   .rp-sheet{width:100%;border-radius:16px 16px 0 0;padding:22px 18px calc(20px + env(safe-area-inset-bottom));max-height:86vh;overflow-y:auto}
-}
-
-  /* map full-bleed like the live mobile page */
   .rp-mapcard{margin-left:-14px;margin-right:-14px;border-radius:0;border-left:none;border-right:none}
   .rp-btn-save{margin-top:2px}
-@media (min-width:810px){.rp-mininav,.rp-bottombar{display:none}}
+  .rp-fields{display:block}
+  .rp-check .rp-btn-main{width:100%}
+}
+@media (min-width:810px){
+  .rp-mininav,.rp-bottombar{display:none}
+  .rp-result-body{max-width:none;padding:76px 20px 28px;background:var(--tpl-surface)}
+  .rp-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:center}
+  .rp-fields .rp-field{margin:0}
+  .rp-check .rp-btn-main{width:auto;margin:0;padding:15px 22px;white-space:nowrap}
+  .rp-check,.rp-fields,.rp-split{min-width:0}
+  .rp-split{display:grid;grid-template-columns:minmax(340px,420px) minmax(0,1fr);gap:16px;align-items:start}
+  .rp-rail{display:contents}
+  .rp-rail > :not(.rp-stage){grid-column:1;min-width:0}
+  .rp-stage{grid-column:2;grid-row:1 / span 12;position:sticky;top:76px;height:calc(100vh - 220px);min-height:480px;min-width:0}
+  .rp-stage .rp-mapcard{height:100%;margin:0;min-width:0}
+  .rp-stage .rp-mapcard svg{width:100%;height:100%;min-width:0;max-width:100%}
+  .rp-split .rp-compare{grid-template-columns:1fr}
+}

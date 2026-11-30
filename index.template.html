@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="assets/site-design.min.css">
 <link rel="stylesheet" href="assets/planner.css">
 <link rel="stylesheet" href="assets/planner-app.css">
-<link rel="stylesheet" href="prototype.css?v=20261130f">
+<link rel="stylesheet" href="prototype.css?v=20261130h">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero" data-role="guest">
 
@@ -20,7 +20,7 @@
 
 <!--@MAIN@-->
 
-<!-- ============ PROTOTYPE: result screen — faithful single-column card flow ============ -->
+<!-- ============ PROTOTYPE: result screen — desktop split, mobile stack ============ -->
 <section id="rp-result" hidden>
   <div class="rp-result-body">
     <a class="rp-backlink" id="rp-back">‹ Back to search</a>
@@ -32,14 +32,18 @@
       <button type="button" data-goto-card="rp-roads-card">511</button>
     </div>
     <!-- card 1: route check -->
-    <div class="rp-card">
+    <div class="rp-card rp-check">
       <p class="rp-eyebrow">Truck Route Check</p>
-      <div class="rp-field"><span class="rp-dot" style="background:var(--tpl-blue)"></span><input class="rp-input" id="rp-origin" value="Lexington-Cliffbreakers Riverside, 700 W Riverside Blvd, Rockford, IL 61103, United States"></div>
-      <div class="rp-field"><span class="rp-dot" style="background:var(--tpl-warn)"></span><input class="rp-input" id="rp-dest" value="New York, NY, United States"></div>
-      <button class="rp-btn-main" type="button" id="rp-recheck">Check this route</button>
+      <div class="rp-fields">
+        <div class="rp-field"><span class="rp-dot" style="background:var(--tpl-blue)"></span><input class="rp-input" id="rp-origin" value="Lexington-Cliffbreakers Riverside, 700 W Riverside Blvd, Rockford, IL 61103, United States"></div>
+        <div class="rp-field"><span class="rp-dot" style="background:var(--tpl-warn)"></span><input class="rp-input" id="rp-dest" value="New York, NY, United States"></div>
+        <button class="rp-btn-main" type="button" id="rp-recheck">Check this route</button>
+      </div>
       <p class="rp-caption">Checked against a <b>standard rig</b> — 13 ft 6 in, 80,000 lbs, 5 axles.</p>
     </div>
 
+    <div class="rp-split">
+    <div class="rp-rail">
     <!-- card 2: route compare -->
     <div class="rp-card rp-compare">
       <button class="rp-opt on" type="button">
@@ -69,8 +73,8 @@
       </div>
     </div>
 
-    <!-- card 3: map -->
-    <div class="rp-mapcard">
+    <!-- card 3: map — desktop stage, mobile stays in this spot in the stack -->
+    <div class="rp-stage"><div class="rp-mapcard">
       <svg viewBox="0 0 1180 480" preserveAspectRatio="xMidYMid slice">
         <rect width="1180" height="480" fill="#e8f0e4"/>
         <path d="M0,80 C400,60 800,90 1180,70" stroke="#dde7da" stroke-width="2" fill="none"/>
@@ -107,7 +111,7 @@
         <span class="lg"><i style="background:#fff;border:1.5px solid #babfc4;width:8px;height:8px"></i>Sign up to view</span>
         <span class="lg"><i style="background:#eb5200;width:9px;height:9px;border-radius:2px;transform:rotate(45deg)"></i>511 alert</span>
       </div>
-    </div>
+    </div></div>
 
     <!-- card 4: restriction check (live data shape, verbatim copy) -->
     <div class="rp-card" id="rp-restr-card">
@@ -196,6 +200,8 @@
 
 
     <p class="rp-about"><b>About this data.</b> This check assumes a standard rig — 13 ft 6 in, 80,000 lbs, 5 axles. <b>It shows the restrictions we know about on the car route — not a guarantee that no others exist, and not a truck-safe route.</b> Places come from the Trucker Path directory; road condition events come from state DOT 511 feeds. Always confirm posted signage on the road.</p>
+    </div>
+    </div>
   </div>
 </section>
 
@@ -241,6 +247,6 @@
 
 <div class="rp-phone-wrap"><div class="rp-phone-frame"><iframe id="rp-iframe" title="phone preview"></iframe></div></div>
 
-<script src="prototype.js?v=20261130f"></script>
+<script src="prototype.js?v=20261130h"></script>
 </body>
 </html>
