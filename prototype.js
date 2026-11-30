@@ -283,6 +283,7 @@
     $('#rp-dev-phone').addEventListener('click',function(){document.body.classList.add('rp-phone-mode');$('#rp-iframe').src=location.href.split('#')[0]});
     $('#rp-dev-exit').addEventListener('click',function(){document.body.classList.remove('rp-phone-mode')});
     setRole('guest');
+    if(location.hash==='#result')goResult('Lexington-Cliffbreakers Riverside, 700 W Riverside Blvd, Rockford, IL 61103, United States','New York, NY, United States');
   });
 
   function goResult(o,d){
