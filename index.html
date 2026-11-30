@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="assets/site-design.min.css">
 <link rel="stylesheet" href="assets/planner.css">
 <link rel="stylesheet" href="assets/planner-app.css">
-<link rel="stylesheet" href="prototype.css?v=20261130e">
+<link rel="stylesheet" href="prototype.css?v=20261130f">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero" data-role="guest">
 
@@ -244,6 +244,11 @@ aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320
     <a class="rp-backlink" id="rp-back">‹ Back to search</a>
     <nav class="rp-crumb">Trucker Path <span>›</span> Truck Route Planner <span>›</span> <b>Truck Route Check</b></nav>
 
+    <div class="rp-mininav" aria-hidden="true">
+      <button type="button" data-goto-card="rp-restr-card">Restrictions</button>
+      <button type="button" data-goto-card="rp-places-card" class="on">Places</button>
+      <button type="button" data-goto-card="rp-roads-card">511</button>
+    </div>
     <!-- card 1: route check -->
     <div class="rp-card">
       <p class="rp-eyebrow">Truck Route Check</p>
@@ -407,11 +412,7 @@ aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320
       <p class="rp-unlock-foot">Hauling over-height or over-weight? <a href="#" onclick="return false">Set your exact specs in the app</a> and re-check.</p>
     </div>
 
-    <div class="rp-mininav" aria-hidden="true">
-      <button type="button" data-goto-card="rp-restr-card">Restrictions</button>
-      <button type="button" data-goto-card="rp-places-card" class="on">Places</button>
-      <button type="button" data-goto-card="rp-roads-card">511</button>
-    </div>
+
     <p class="rp-about"><b>About this data.</b> This check assumes a standard rig — 13 ft 6 in, 80,000 lbs, 5 axles. <b>It shows the restrictions we know about on the car route — not a guarantee that no others exist, and not a truck-safe route.</b> Places come from the Trucker Path directory; road condition events come from state DOT 511 feeds. Always confirm posted signage on the road.</p>
   </div>
 </section>
@@ -459,6 +460,6 @@ aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320
 
 <div class="rp-phone-wrap"><div class="rp-phone-frame"><iframe id="rp-iframe" title="phone preview"></iframe></div></div>
 
-<script src="prototype.js?v=20261130e"></script>
+<script src="prototype.js?v=20261130f"></script>
 </body>
 </html>
