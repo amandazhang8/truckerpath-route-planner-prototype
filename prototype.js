@@ -170,7 +170,7 @@
       var free=rows.filter(function(r){return !r.x}).length;
       var extra=rows.filter(function(r){return r.x}).length;
       var cap;
-      if(role==='guest'){cap=(c.id===curCat||curCat==='all')?('showing the first '+free+' free'):'hidden';}
+      if(role==='guest'){cap=(c.id===curCat||curCat==='all')?(free===1?'showing the first 1 free':(free>1?'showing the first '+free+' free':'none free to show')):'hidden';}
       else{cap='showing all'}
       var h='<div class="rp-sec-h"><h4>'+c.label+'</h4><span class="cnt">'+cap+'</span></div>';
       sec.innerHTML=h;
@@ -199,7 +199,7 @@
     var lock=$('#rp-places-lock');
     if(lock){
       var t=lock.querySelector('.rp-morebanner-t');
-      if(t) t.textContent='+'+(c.count-3)+' more truck stops on this route — see them in the Trucker Path app,';
+      if(t) t.textContent='+'+(c.count-3)+' more '+(curCat==='all'?'places':c.label.toLowerCase())+' on this route — see them in the Trucker Path app,';
     }
     applyFilter(curCat);
   }
