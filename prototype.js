@@ -202,6 +202,7 @@
       if(t) t.textContent='+'+(c.count-3)+' more '+(curCat==='all'?'places':c.label.toLowerCase())+' on this route — see them in the Trucker Path app,';
     }
     applyFilter(curCat);
+    bindSignups();
   }
 
   /* ---------- roads list ---------- */
@@ -230,6 +231,7 @@
       lock.style.display=(role==='guest')?'block':'none';
     }
     renderMap();
+    bindSignups();
   }
 
   /* ---------- chips ---------- */
@@ -248,6 +250,10 @@
 
   /* ---------- modal ---------- */
   function openModal(){$('#rp-modal').classList.add('on')}
+  function bindSignups(){
+    $$('.js-signup').forEach(function(b){b.onclick=openModal});
+    $$('.js-app').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+  }
   function closeModal(){$('#rp-modal').classList.remove('on')}
 
   /* ---------- boot ---------- */
