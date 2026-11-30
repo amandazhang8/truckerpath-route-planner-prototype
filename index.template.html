@@ -92,7 +92,7 @@
     </div>
 
     <!-- card 4: restriction check (live data shape, verbatim copy) -->
-    <div class="rp-card">
+    <div class="rp-card" id="rp-restr-card">
       <div class="rp-cardhead">
         <p class="rp-eyebrow" style="margin:0">Restriction check</p>
         <span class="rp-shownchip">5 of 7 shown</span>
@@ -176,12 +176,21 @@
       <p class="rp-unlock-foot">Hauling over-height or over-weight? <a href="#" onclick="return false">Set your exact specs in the app</a> and re-check.</p>
     </div>
 
+    <div class="rp-mininav" aria-hidden="true">
+      <button type="button" data-goto-card="rp-restr-card">Restrictions</button>
+      <button type="button" data-goto-card="rp-places-card" class="on">Places</button>
+      <button type="button" data-goto-card="rp-roads-card">511</button>
+    </div>
     <p class="rp-about"><b>About this data.</b> This check assumes a standard rig — 13 ft 6 in, 80,000 lbs, 5 axles. <b>It shows the restrictions we know about on the car route — not a guarantee that no others exist, and not a truck-safe route.</b> Places come from the Trucker Path directory; road condition events come from state DOT 511 feeds. Always confirm posted signage on the road.</p>
   </div>
 </section>
 
 <!--@FOOTER@-->
 
+    <div class="rp-bottombar">
+      <button class="rp-btn-main js-signup" type="button">Sign up free</button>
+      <button class="rp-btn-app" type="button">Open in Trucker Path app</button>
+    </div>
 <!-- ============ PROTOTYPE: signup modal ============ -->
 <div class="rp-modal" id="rp-modal" role="dialog" aria-modal="true">
   <div class="dim"></div>

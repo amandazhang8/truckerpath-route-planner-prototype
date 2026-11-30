@@ -276,10 +276,18 @@
       var txt=(a.textContent||'').trim().toLowerCase();
       if(txt==='log in'||txt==='sign up'){a.addEventListener('click',function(e){e.preventDefault();openModal()})}
     });
+    $$('.rp-bottombar .js-signup').forEach(function(b){b.addEventListener('click',openModal)});
     $('#rp-modal .x').addEventListener('click',closeModal);
     $('#rp-modal .dim').addEventListener('click',closeModal);
     document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
     $$('.rp-bar .seg[data-seg=role] button').forEach(function(b){b.addEventListener('click',function(){setRole(b.dataset.v)})});
+    $$('.rp-mininav button').forEach(function(b){b.addEventListener('click',function(){
+      $$('.rp-mininav button').forEach(function(x){x.classList.toggle('on',x===b)});
+      var el=document.getElementById(b.dataset.gotoCard); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    })});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$$('.rp-mininav button').forEach(function(x){x.classList.toggle('on',x.dataset.gotoCard===e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+    ['rp-restr-card','rp-places-card','rp-roads-card'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+    bindSignups();
     $('#rp-dev-phone').addEventListener('click',function(){document.body.classList.add('rp-phone-mode');$('#rp-iframe').src=location.href.split('#')[0]});
     $('#rp-dev-exit').addEventListener('click',function(){document.body.classList.remove('rp-phone-mode')});
     setRole('guest');

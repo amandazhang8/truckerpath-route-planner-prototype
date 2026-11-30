@@ -158,3 +158,45 @@ body.rp-phone-mode .rp-phone-wrap{display:block}
 body.rp-phone-mode > :not(.rp-phone-wrap):not(.rp-bar):not(.rp-modal){display:none!important}
 .rp-phone-frame{width:402px;margin:0 auto;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 14px 44px rgba(1,25,50,.3);border:1px solid var(--tpl-line-strong)}
 .rp-phone-frame iframe{width:402px;height:min(84vh,820px);border:none;display:block}
+
+/* ---------- mobile-first layout (<=809px): the phone is the primary surface ---------- */
+@media (max-width:809px){
+  .rp-result-body{padding:76px 14px 96px;max-width:100%}
+  .rp-backlink{margin:10px 0 4px;font-size:15px}
+  .rp-card{padding:16px 14px;border-radius:12px;margin-bottom:14px}
+  .rp-field .rp-input{font-size:16px;padding:13px 14px 13px 38px}
+  .rp-btn-main{padding:14px;font-size:16px;border-radius:10px}
+  /* map: fixed 42vh, fills width */
+  .rp-mapcard{border-radius:12px}
+  .rp-mapcard svg{height:44vh;width:100%}
+  .rp-legend{font-size:10.5px;padding:7px 9px;right:10px;left:auto;bottom:10px}
+  /* compare: horizontal scroll cards */
+  .rp-compare{display:flex;overflow-x:auto;gap:10px;padding:12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .rp-opt{min-width:46%;scroll-snap-align:start;padding:11px}
+  /* chips: one-line scroll */
+  .rp-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-left:-2px;margin-right:-2px;-webkit-overflow-scrolling:touch}
+  .rp-chip{flex:0 0 auto}
+  /* big tap targets */
+  .rp-row{padding:13px 4px;min-height:48px;font-size:14.5px}
+  .rp-row .meta{font-size:12px;text-align:right}
+  .rp-restr-row{padding:14px 2px;gap:12px}
+  .rp-restr-row img{width:32px;height:32px}
+  .rp-right b{font-size:18px}
+  .rp-morebanner{font-size:13.5px;padding:12px 14px}
+  .rp-paid{padding:14px}
+  .rp-paid h4{font-size:15.5px}
+  .rp-actions .rp-btn-check,.rp-actions .rp-btn-call{flex:1;padding:12px}
+  /* sticky mini-nav to jump between the three cards */
+  .rp-mininav{position:sticky;top:0;z-index:30;display:flex;gap:6px;background:var(--tpl-white);padding:8px 0;border-bottom:1px solid var(--tpl-line);margin-bottom:12px}
+  .rp-mininav button{flex:1;border:1px solid var(--tpl-line-strong);background:var(--tpl-white);border-radius:18px;padding:8px 4px;font-family:"Poppins",sans-serif;font-size:12px;font-weight:600;color:var(--tpl-ink-secondary);cursor:pointer}
+  .rp-mininav button.on{background:var(--tpl-ink-deep);border-color:var(--tpl-ink-deep);color:#fff}
+  /* fixed bottom action bar (thumb zone) - guest only */
+  .rp-bottombar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--tpl-white);box-shadow:0 -4px 16px rgba(1,25,50,.14)}
+  .rp-bottombar .rp-btn-main{flex:1;margin:0;padding:13px;font-size:15px}
+  .rp-bottombar .rp-btn-app{background:var(--tpl-white);color:var(--tpl-blue-strong);border:1.5px solid var(--tpl-blue);border-radius:10px;font-family:"Poppins",sans-serif;font-size:14px;font-weight:600;flex:1}
+  body[data-role="free"] .rp-bottombar,body[data-role="member"] .rp-bottombar{display:none}
+  /* modal becomes a bottom sheet */
+  .rp-modal{align-items:flex-end;padding:0}
+  .rp-sheet{width:100%;border-radius:16px 16px 0 0;padding:22px 18px calc(20px + env(safe-area-inset-bottom));max-height:86vh;overflow-y:auto}
+}
+@media (min-width:810px){.rp-mininav,.rp-bottombar{display:none}}
