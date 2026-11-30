@@ -107,7 +107,7 @@
   ];
 
   /* ---------- state ---------- */
-  var role='guest', curCat='all';
+  var role='guest', curCat='truckstops';
   function setRole(r){
     role=r; document.body.setAttribute('data-role',r);
     $$('.rp-bar .seg[data-seg=role] button').forEach(function(b){b.classList.toggle('on',b.dataset.v===r)});
@@ -221,7 +221,7 @@
 
   /* ---------- roads list ---------- */
   function renderRoads(){
-    var host=$('#rp-alerts'); if(!host) return;
+    var host=$('#rp-alerts'); if(!host||!$('#rp-n-closure')) return;
     host.innerHTML='';
     var closures=ALERTS.filter(function(a){return a.t==='ROAD CLOSED'}).length,
         cons=ALERTS.filter(function(a){return a.t==='CONSTRUCTION'}).length,
@@ -244,8 +244,35 @@
       if(t) t.textContent='+'+(ALERTS.length-1)+' more alerts along this route — see them in the Trucker Path app,';
       lock.style.display=(role==='guest')?'block':'none';
     }
-    renderMap();
     bindSignups();
+  }
+
+  var liveMap;
+  function initMap(){
+    var el=$('#rp-map'); if(!el||!window.L) return;
+    if(!liveMap){
+      liveMap=L.map(el,{zoomControl:false,attributionControl:true});
+      L.control.zoom({position:'bottomright'}).addTo(liveMap);
+      var streets=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri, OSM'});
+      var sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri'});
+      streets.addTo(liveMap);
+      var line=[[42.271,-89.094],[41.525,-88.082],[41.593,-87.347],[41.652,-83.538],[41.499,-81.694],[41.004,-76.455],[40.713,-74.006]];
+      L.polyline(line,{color:'#1a73e8',weight:5,opacity:0.95}).addTo(liveMap);
+      function dot(ll,html){return L.marker(ll,{icon:L.divIcon({className:'rp-mdot',html:html,iconSize:[28,28],iconAnchor:[14,14]})}).addTo(liveMap)}
+      dot(line[0],'<i class="st"></i>');
+      dot([41.85,-87.95],'<i class="hz">13\'10"</i>');
+      dot(line[line.length-1],'<i class="en"></i>');
+      function fit(){liveMap.invalidateSize();liveMap.fitBounds(line,{paddingTopLeft:[520,60],paddingBottomRight:[40,40]})}
+      fit();
+      $$('.rp-maptype button').forEach(function(b){
+        b.addEventListener('click',function(){
+          $$('.rp-maptype button').forEach(function(x){x.classList.toggle('on',x===b)});
+          if(b.dataset.layer==='sat'){liveMap.removeLayer(streets);sat.addTo(liveMap)}
+          else{liveMap.removeLayer(sat);streets.addTo(liveMap)}
+        });
+      });
+    }
+    setTimeout(function(){liveMap.invalidateSize();liveMap.fitBounds([[42.271,-89.094],[41.525,-88.082],[41.593,-87.347],[41.652,-83.538],[41.499,-81.694],[41.004,-76.455],[40.713,-74.006]],{paddingTopLeft:[520,60],paddingBottomRight:[40,40]})},80);
   }
 
   /* ---------- chips ---------- */
@@ -288,10 +315,12 @@
         goResult(q.get('o')||'',q.get('d')||'');
       });
     });
-    $('#rp-back').addEventListener('click',function(){$('#rp-result').hidden=true;document.querySelector('main').style.display='';document.body.classList.add('tp-site-chrome--dark-hero');window.scrollTo({top:0})});
-    $('#rp-recheck').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+    $('#rp-back').addEventListener('click',function(){$('#rp-result').hidden=true;var p=$('#rp-places-page');if(p)p.hidden=true;document.querySelector('main').style.display='';document.body.classList.add('tp-site-chrome--dark-hero');window.scrollTo({top:0})});
+    var backPlaces=$('#rp-back-places');
+    if(backPlaces)backPlaces.addEventListener('click',function(){showResult()});
+    $$('[data-open-places]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();showPlaces()})});
     $$('.rp-chip').forEach(function(ch){ch.addEventListener('click',function(){setChip(ch.dataset.cat)})});
-    $$('.rp-opt-locked').forEach(function(b){b.addEventListener('click',function(){var u=$('#rp-unlock');if(u)u.scrollIntoView({behavior:'smooth',block:'center'})})});
+    $$('.rp-opt-locked').forEach(function(b){b.addEventListener('click',openModal)});
     $$('.tp-site-header a,.tp-site-header button').forEach(function(a){
       var txt=(a.textContent||'').trim().toLowerCase();
       if(txt==='log in'||txt==='sign up'){a.addEventListener('click',function(e){e.preventDefault();openModal()})}
@@ -315,12 +344,24 @@
     if(location.hash==='#result')goResult('Lexington-Cliffbreakers Riverside, 700 W Riverside Blvd, Rockford, IL 61103, United States','New York, NY, United States');
   });
 
-  function goResult(o,d){
-    if(o)$('#rp-origin').value=o;
-    if(d)$('#rp-dest').value=d;
-    document.querySelector('main').style.display='none'; /* SPA-style screen switch */
+  function showResult(){
+    var p=$('#rp-places-page'); if(p)p.hidden=true;
+    document.querySelector('main').style.display='none';
     $('#rp-result').hidden=false;
-    document.body.classList.remove('tp-site-chrome--dark-hero'); /* real result page has the white header */
+    document.body.classList.remove('tp-site-chrome--dark-hero');
     window.scrollTo({top:0});
+    initMap();
+  }
+  function showPlaces(){
+    $('#rp-result').hidden=true;
+    document.querySelector('main').style.display='none';
+    $('#rp-places-page').hidden=false;
+    document.body.classList.remove('tp-site-chrome--dark-hero');
+    window.scrollTo({top:0});
+  }
+  function goResult(o,d){
+    if(o&&$('#rp-origin'))$('#rp-origin').value=o;
+    if(d&&$('#rp-dest'))$('#rp-dest').value=d;
+    showResult();
   }
 })();

@@ -12,7 +12,9 @@
 <link rel="stylesheet" href="assets/site-design.min.css">
 <link rel="stylesheet" href="assets/planner.css">
 <link rel="stylesheet" href="assets/planner-app.css">
-<link rel="stylesheet" href="prototype.css?v=20261130i">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="prototype.css?v=20261130k">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero" data-role="guest">
 
@@ -22,193 +24,119 @@
 
 <!-- ============ PROTOTYPE: result screen — desktop split, mobile stack ============ -->
 <section id="rp-result" hidden>
-  <div class="rp-result-body">
-    <a class="rp-backlink" id="rp-back">‹ Back to search</a>
-    <nav class="rp-crumb">Trucker Path <span>›</span> Truck Route Planner <span>›</span> <b>Truck Route Check</b></nav>
+  <div class="rp-frame">
+    <div class="rp-map" id="rp-map"></div>
+    <div class="rp-maptype"><button type="button" class="on" data-layer="map">Map</button><button type="button" data-layer="sat">Satellite</button></div>
+    <div class="rp-side">
+      <a class="rp-backlink" id="rp-back">‹ Back to search</a>
+      <nav class="rp-crumb">Trucker Path <span>›</span> Truck Route Planner <span>›</span> <b>Truck Route Check</b></nav>
 
-    <div class="rp-mininav" aria-hidden="true">
-      <button type="button" data-goto-card="rp-restr-card">Restrictions</button>
-      <button type="button" data-goto-card="rp-places-card" class="on">Places</button>
-      <button type="button" data-goto-card="rp-roads-card">511</button>
-    </div>
-    <!-- card 1: route check -->
-    <div class="rp-card rp-check">
-      <p class="rp-eyebrow">Truck Route Check</p>
-      <div class="rp-fields">
+      <div class="rp-card rp-check">
+        <p class="rp-eyebrow">Truck Route Check</p>
         <div class="rp-field"><span class="rp-dot" style="background:var(--tpl-blue)"></span><input class="rp-input" id="rp-origin" value="Lexington-Cliffbreakers Riverside, 700 W Riverside Blvd, Rockford, IL 61103, United States"></div>
         <div class="rp-field"><span class="rp-dot" style="background:var(--tpl-warn)"></span><input class="rp-input" id="rp-dest" value="New York, NY, United States"></div>
         <button class="rp-btn-main" type="button" id="rp-recheck">Check this route</button>
-      </div>
-      <p class="rp-caption">Checked against a <b>standard rig</b> — 13 ft 6 in, 80,000 lbs, 5 axles.</p>
-    </div>
-
-    <div class="rp-split">
-    <div class="rp-rail">
-    <!-- card 2: route compare -->
-    <div class="rp-card rp-compare">
-      <button class="rp-opt on" type="button">
-        <span class="rp-opt-ic">🚗</span><span>Car Route</span>
-        <b class="rp-opt-time">13h 48m</b><small>791 mi</small>
-      </button>
-      <button class="rp-opt rp-opt-locked" type="button" data-goto="unlock">
-        <span class="rp-opt-ic">🚚</span><span>Truck Route 1</span>
-        <span class="rp-opt-lock">🔒</span><small class="rp-opt-members">Members only</small>
-      </button>
-      <button class="rp-opt rp-opt-locked" type="button" data-goto="unlock">
-        <span class="rp-opt-ic">🚚</span><span>Truck Route 2</span>
-        <span class="rp-opt-lock">🔒</span><small class="rp-opt-members">Members only</small>
-      </button>
-    </div>
-
-    <button class="rp-btn-save" type="button" id="rp-save">Save route</button>
-
-    <!-- verdict card (current structure) -->
-    <div class="rp-verdict">
-      <div class="rp-verdict-head"><span class="rp-verdict-ic">⚠️</span><h4>This route won’t clear a standard rig</h4><span class="rp-verdict-chip">Won’t clear</span></div>
-      <p>The car route passes 1 overpass a standard rig cannot clear, and 6 more with less than 6 in of margin.</p>
-      <div class="rp-verdict-stats">
-        <div><b>1</b><span>block a standard rig</span></div>
-        <div><b>6</b><span>tight fit, 6 in margin or less</span></div>
-        <div><b>791 mi</b><span>car route distance</span></div>
-      </div>
-    </div>
-
-    <!-- card 4: restriction check (live data shape, verbatim copy) -->
-    <div class="rp-card" id="rp-restr-card">
-      <div class="rp-cardhead">
-        <p class="rp-eyebrow" style="margin:0">Restriction check</p>
-        <span class="rp-shownchip">5 of 7 shown</span>
-      </div>
-      <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Clearance margin under 6 in</h4><p>~85 mi from start · I-90 E</p></div><div class="rp-right"><b>13’10”</b><span class="rp-tight">Tight fit</span></div></div>
-      <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Clearance margin under 6 in</h4><p>~860 mi from start · 47A</p></div><div class="rp-right"><b>13’10”</b><span class="rp-tight">Tight fit</span></div></div>
-      <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Clearance margin under 6 in</h4><p>~860 mi from start · 47A</p></div><div class="rp-right"><b>13’9”</b><span class="rp-tight">Tight fit</span></div></div>
-      <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Clearance margin under 6 in</h4><p>~865 mi from start · 17A</p></div><div class="rp-right"><b>13’8”</b><span class="rp-tight">Tight fit</span></div></div>
-      <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Clearance margin under 6 in</h4><p>~870 mi from start · 17A</p></div><div class="rp-right"><b>13’6”</b><span class="rp-tight">Tight fit</span></div></div>
-      <div class="rp-morebanner">+2 more on this route, including 1 that stops a standard rig — see them in the Trucker Path app.</div>
-    </div>
-
-    <!-- card 5 (NEW): places along this route -->
-    <div class="rp-card" id="rp-places-card">
-      <div class="rp-cardhead">
-        <p class="rp-eyebrow" style="margin:0">Places along this route</p>
-        <span class="rp-shownchip" id="rp-places-chip">3 of 214 shown</span>
-      </div>
-      <div class="rp-chips" id="rp-chips">
-        <button class="rp-chip on" data-cat="all">All <b>1,047</b></button>
-        <button class="rp-chip" data-cat="truckstops">Truck stops <b>214</b></button>
-        <button class="rp-chip" data-cat="parking">Truck parking <b>96</b></button>
-        <button class="rp-chip" data-cat="diesel">Diesel stations <b>143</b></button>
-        <button class="rp-chip" data-cat="rest">Rest areas <b>38</b></button>
-        <button class="rp-chip" data-cat="hotels">Hotels <b>58</b></button>
-        <button class="rp-chip" data-cat="walmart">Walmart <b>22</b></button>
-        <button class="rp-chip" data-cat="repair">Repair <b>31</b></button>
-        <button class="rp-chip" data-cat="tires">Tires <b>14</b></button>
-        <button class="rp-chip" data-cat="wash">Wash <b>9</b></button>
-        <button class="rp-chip" data-cat="weigh">Weigh stations <b>12</b></button>
-        <button class="rp-chip" data-cat="scales">Scales <b>7</b></button>
+        <p class="rp-caption">Checked against a <b>standard rig</b> — 13 ft 6 in, 80,000 lbs, 5 axles.</p>
       </div>
 
-      <div id="rp-paid-card" class="rp-paid">
-        <span class="rp-badge-ad">SPONSORED</span>
-        <div class="rp-paid-id">
-          <span class="tpl-nearby-card__icon tpl-nearby-card__icon--brand"><img src="assets/locations/brand-icons/pilot.svg" alt=""></span>
-          <div>
-            <h4>Pilot Travel Center — Effingham, IL</h4>
-            <p class="rp-paid-sub">I-74 · 1.2 mi off exit 160 · Open 24 hours</p>
-          </div>
-        </div>
-        <div class="rp-amen"><span>Diesel</span><span>Showers</span><span>120 parking spots</span><span>Wendy’s</span><span>4.5 ★ (1,204)</span></div>
-        <div class="rp-actions">
-          <button class="rp-btn-check" type="button">Check</button>
-          <button class="rp-btn-call" type="button">Call</button>
+      <div class="rp-routes">
+        <button type="button" class="on">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13h2l2-5h8l3 5h3v4h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3v-4Z"/><circle cx="7.5" cy="17" r="1.4"/><circle cx="16.5" cy="17" r="1.4"/></svg>
+          <b>Car Route</b><span class="time">13h 48m</span><small>875 mi</small>
+        </button>
+        <button type="button" class="rp-opt-locked">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 15V8h11v7M14 11h4l3 3v4h-2"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+          <b>Truck Route 1</b><span class="mem">Members only</span>
+        </button>
+        <button type="button" class="rp-opt-locked">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 15V8h11v7M14 11h4l3 3v4h-2"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+          <b>Truck Route 2</b><span class="mem">Members only</span>
+        </button>
+      </div>
+
+      <button class="rp-btn-save" type="button" id="rp-save">Save route</button>
+
+      <div class="rp-verdict">
+        <div class="rp-verdict-head"><span class="rp-verdict-ic">⚠️</span><h4>This route won’t clear a standard rig</h4><span class="rp-verdict-chip">Won’t clear</span></div>
+        <p>The car route passes 1 overpass a standard rig cannot clear, and 6 more with less than 6 in of margin.</p>
+        <div class="rp-verdict-stats">
+          <div><b>1</b><span>block a standard rig</span></div>
+          <div><b>6</b><span>tight fit, 6 in margin or less</span></div>
+          <div><b>875 mi</b><span>car route distance</span></div>
         </div>
       </div>
 
-      <div id="rp-list"></div>
-
-      <div class="rp-morebanner rp-locked" id="rp-places-lock">
-        <p class="rp-morebanner-t">+211 more truck stops on this route — see them in the Trucker Path app,</p>
-        <p>or create a free account to see every place right here.</p>
-        <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up free</button>
+      <div class="rp-card" id="rp-restr-card">
+        <div class="rp-cardhead">
+          <p class="rp-eyebrow" style="margin:0">Restriction check</p>
+          <span class="rp-shownchip">5 of 7 shown</span>
+        </div>
+        <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Clearance margin under 6 in</h4><p>~85 mi from start · I-90 E</p></div><div class="rp-right"><b>13’10”</b><span class="rp-tight">Tight fit</span></div></div>
+        <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Clearance margin under 6 in</h4><p>~860 mi from start · 47A</p></div><div class="rp-right"><b>13’10”</b><span class="rp-tight">Tight fit</span></div></div>
+        <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Clearance margin under 6 in</h4><p>~860 mi from start · 47A</p></div><div class="rp-right"><b>13’9”</b><span class="rp-tight">Tight fit</span></div></div>
+        <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Clearance margin under 6 in</h4><p>~865 mi from start · 17A</p></div><div class="rp-right"><b>13’8”</b><span class="rp-tight">Tight fit</span></div></div>
+        <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Clearance margin under 6 in</h4><p>~870 mi from start · 17A</p></div><div class="rp-right"><b>13’6”</b><span class="rp-tight">Tight fit</span></div></div>
+        <div class="rp-morebanner">+2 more on this route, including 1 that stops a standard rig — see them in the Trucker Path app.</div>
       </div>
-    </div>
 
-    <!-- card 6 (NEW): road conditions / 511 -->
-    <div class="rp-card" id="rp-roads-card">
-      <div class="rp-cardhead">
-        <p class="rp-eyebrow" style="margin:0">Road conditions · 511</p>
-        <span class="rp-shownchip" id="rp-roads-chip">1 of 8 shown</span>
+      <div class="rp-morelinks">
+        <a href="#places" data-open-places>
+          <span><b>Places along this route</b><small>Truck stops, parking, fuel — 1,047 on this drive</small></span>
+          <span class="go">View</span>
+        </a>
+        <a href="511.html">
+          <span><b>Road conditions · 511</b><small>1 closure on I-80 near Bloomsburg, PA</small></span>
+          <span class="go">View</span>
+        </a>
       </div>
-      <div class="rp-pills">
-        <div class="rp-pill alert"><b id="rp-n-closure">1</b>Closure</div>
-        <div class="rp-pill"><b id="rp-n-cons">4</b>Construction zones</div>
-        <div class="rp-pill"><b id="rp-n-inc">3</b>Incidents</div>
-      </div>
-      <p class="rp-src">From IL · IN · OH · PA · NJ state DOT 511 feeds · Updated 8:52 AM ET</p>
-      <div id="rp-alerts"></div>
-      <div class="rp-morebanner rp-locked" id="rp-roads-lock">
-        <p class="rp-morebanner-t">+7 more alerts along this route — see them in the Trucker Path app,</p>
-        <p>or create a free account to see every alert right here.</p>
-        <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up free</button>
-      </div>
-      <div class="rp-status-note">📷 Live camera views along this route are in the Trucker Path app. <a href="#" onclick="return false">Open in Trucker Path app</a></div>
-    </div>
-
-    <!-- card 7: unlocks in the app (verbatim live) -->
-    <div class="rp-unlock" id="rp-unlock">
-      <span class="rp-unlockchip">★ Unlocks in the app</span>
-      <h3>No truck-safe alternative found for a standard rig</h3>
-      <p>This check covered one route against a standard rig at 13 ft 6 in and 80,000 lbs. The app checks every route against your truck’s real height, weight and axle count, on every trip — and keeps checking while you drive it.</p>
-      <button class="rp-cta-app" type="button"><span><b>Open in Trucker Path app</b><small>Check it with your own specs</small></span><span class="arr">→</span></button>
-      <p class="rp-unlock-foot">Hauling over-height or over-weight? <a href="#" onclick="return false">Set your exact specs in the app</a> and re-check.</p>
-    </div>
-
-
-    <p class="rp-about"><b>About this data.</b> This check assumes a standard rig — 13 ft 6 in, 80,000 lbs, 5 axles. <b>It shows the restrictions we know about on the car route — not a guarantee that no others exist, and not a truck-safe route.</b> Places come from the Trucker Path directory; road condition events come from state DOT 511 feeds. Always confirm posted signage on the road.</p>
-    </div>
-    <!-- card 3: map — desktop stage, mobile stays in this spot in the stack -->
-    <div class="rp-stage"><div class="rp-mapcard">
-      <svg viewBox="0 0 1180 480" preserveAspectRatio="xMidYMid slice">
-        <rect width="1180" height="480" fill="#e8f0e4"/>
-        <path d="M0,80 C400,60 800,90 1180,70" stroke="#dde7da" stroke-width="2" fill="none"/>
-        <path d="M0,240 C400,220 800,250 1180,230" stroke="#dde7da" stroke-width="2" fill="none"/>
-        <path d="M0,400 C400,380 800,410 1180,390" stroke="#dde7da" stroke-width="2" fill="none"/>
-        <path d="M200,0 C210,160 190,320 210,480" stroke="#dde7da" stroke-width="2" fill="none"/>
-        <path d="M560,0 C570,160 550,320 570,480" stroke="#dde7da" stroke-width="2" fill="none"/>
-        <path d="M880,0 C890,160 870,320 890,480" stroke="#dde7da" stroke-width="2" fill="none"/>
-        <g font-family="Poppins" font-size="15" fill="#aebcae" letter-spacing="2">
-          <text x="40" y="60">ILLINOIS</text><text x="300" y="52">INDIANA</text><text x="620" y="46">OHIO</text>
-          <text x="880" y="120">PENNSYLVANIA</text><text x="1060" y="80">NEW JERSEY</text>
-        </g>
-        <!-- route: Rockford -> Joliet -> Gary -> Toledo -> Cleveland -> Bloomsburg -> NYC -->
-        <path d="M80,190 C120,220 130,240 170,255 C240,285 280,255 330,240 C430,215 500,230 560,215 C640,195 700,205 760,190 C830,172 880,180 920,160 C970,140 1010,130 1080,105"
-              stroke="#4b8fd4" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <circle cx="80" cy="190" r="8" fill="#011932" stroke="#fff" stroke-width="3"/>
-        <circle cx="1080" cy="105" r="8" fill="#e25303" stroke="#fff" stroke-width="3"/>
-        <g font-family="Poppins" font-size="12.5" fill="#525c66">
-          <text x="30" y="172">Rockford, IL</text>
-          <text x="1092" y="95">New York, NY</text>
-          <text x="180" y="280">Joliet · I-80</text>
-          <text x="500" y="248">Toledo · I-80/90</text>
-          <text x="760" y="215">Cleveland</text>
-          <text x="840" y="150">Bloomsburg · I-80</text>
-        </g>
-        <g id="rp-pins"></g>
-      </svg>
-      <span class="rp-maptype"><b class="on">Map</b><span>Satellite</span></span>
-      <span class="rp-zoom"><button type="button">+</button><button type="button">−</button></span>
-      <div class="rp-tip" id="rp-tip"></div>
-      <div class="rp-legend">
-        <span class="lg"><i style="background:#1688ca"></i>Featured stop</span>
-        <span class="lg"><i style="background:#1688ca;opacity:.55"></i>Free to view</span>
-        <span class="lg"><i style="background:#fff;border:1.5px solid #babfc4;width:8px;height:8px"></i>Sign up to view</span>
-        <span class="lg"><i style="background:#eb5200;width:9px;height:9px;border-radius:2px;transform:rotate(45deg)"></i>511 alert</span>
-      </div>
-    </div></div>
-
     </div>
   </div>
 </section>
+
+<section id="rp-places-page" hidden>
+  <div class="rp-doc">
+    <a class="rp-backlink" id="rp-back-places">‹ Back to this route</a>
+    <nav class="rp-crumb">Trucker Path <span>›</span> Truck Route Planner <span>›</span> <b>Places on this route</b></nav>
+    <h1>Places along Rockford to New York</h1>
+    <p class="lede">The car route passes 1,047 Trucker Path places. A free account shows the first few in each category. The full list, with reviews, is in the app.</p>
+    <div class="rp-chips" id="rp-chips">
+      <button class="rp-chip" data-cat="all">All <b>1,047</b></button>
+      <button class="rp-chip on" data-cat="truckstops">Truck stops <b>214</b></button>
+      <button class="rp-chip" data-cat="parking">Truck parking <b>96</b></button>
+      <button class="rp-chip" data-cat="diesel">Diesel stations <b>143</b></button>
+      <button class="rp-chip" data-cat="rest">Rest areas <b>38</b></button>
+      <button class="rp-chip" data-cat="hotels">Hotels <b>58</b></button>
+      <button class="rp-chip" data-cat="walmart">Walmart <b>22</b></button>
+      <button class="rp-chip" data-cat="repair">Repair <b>31</b></button>
+      <button class="rp-chip" data-cat="tires">Tires <b>14</b></button>
+      <button class="rp-chip" data-cat="wash">Wash <b>9</b></button>
+      <button class="rp-chip" data-cat="weigh">Weigh stations <b>12</b></button>
+      <button class="rp-chip" data-cat="scales">Scales <b>7</b></button>
+    </div>
+    <div id="rp-paid-card" class="rp-paid">
+      <span class="rp-badge-ad">SPONSORED</span>
+      <div class="rp-paid-id">
+        <span class="tpl-nearby-card__icon tpl-nearby-card__icon--brand"><img src="assets/locations/brand-icons/pilot.svg" alt=""></span>
+        <div>
+          <h4>Pilot Travel Center — Effingham, IL</h4>
+          <p class="rp-paid-sub">I-74 · 1.2 mi off exit 160 · Open 24 hours</p>
+        </div>
+      </div>
+      <div class="rp-amen"><span>Diesel</span><span>Showers</span><span>120 parking spots</span><span>Wendy’s</span><span>4.5 ★ (1,204)</span></div>
+      <div class="rp-actions">
+        <button class="rp-btn-check" type="button">Check</button>
+        <button class="rp-btn-call" type="button">Call</button>
+      </div>
+    </div>
+    <div id="rp-list"></div>
+    <div class="rp-morebanner rp-locked" id="rp-places-lock">
+      <p class="rp-morebanner-t">+211 more truck stops on this route — see them in the Trucker Path app,</p>
+      <p>or create a free account to see every place right here.</p>
+      <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up free</button>
+    </div>
+  </div>
+</section>
+
 
 <!--@FOOTER@-->
 
@@ -252,6 +180,6 @@
 
 <div class="rp-phone-wrap"><div class="rp-phone-frame"><iframe id="rp-iframe" title="phone preview"></iframe></div></div>
 
-<script src="prototype.js?v=20261130i"></script>
+<script src="prototype.js?v=20261130k"></script>
 </body>
 </html>
