@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Truck Route Planner — Interactive Prototype | Trucker Path</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site-chrome.css">
+<link rel="stylesheet" href="assets/site-design.min.css">
+<link rel="stylesheet" href="assets/planner.css">
+<link rel="stylesheet" href="assets/planner-app.css">
+<link rel="stylesheet" href="assets/locations.min.css">
+<link rel="stylesheet" href="prototype.css">
+</head>
+<body class="tp-site-chrome tp-site-chrome--dark-hero" data-role="guest">
+
+<header class="tp-site-header tp-site-header--dark-hero js-tp-site-header"
+data-site-chrome-hero-target=".tp-planner-hero" ><div class=tp-site-header__bar><div class=tp-site-header__inner><a class="tp-site-header__logo tp-site-header__logo_switchable"
+href="/" aria-label="Trucker Path home"><img class="tp-site-header__logo-image tp-site-header__logo-image_on-dark"
+src="assets/svg/logo-truckerpath-white.svg" alt="Trucker Path" /><img class="tp-site-header__logo-image tp-site-header__logo-image_on-light"
+src="assets/svg/logo-truckerpath.svg" alt="" aria-hidden=true /></a><nav class="tp-site-nav js-tp-site-nav" id=tp-site-navigation aria-label="Primary navigation"><div class=tp-site-nav__list><div class="tp-site-menu js-tp-site-menu"><button class="tp-site-menu__trigger js-tp-site-menu-trigger" type=button
+aria-expanded=false aria-controls=tp-products-menu><span>Our Products</span><span class=tp-site-menu__chevron aria-hidden=true></span></button><div class="tp-site-menu__panel js-tp-site-menu-panel" id=tp-products-menu aria-hidden=true><div class="tp-site-menu__panel-inner tp-site-menu__panel-inner_products"><div class=tp-site-menu__group><a class=tp-site-menu__link href="/trucker-path-app"><strong>Trucker Path App</strong><span>GPS, Parking, Fuel, Weigh Stations</span></a><a class=tp-site-menu__link href="/navigation"><strong>Trucker Path Fleet Navigation</strong><span>Commercial Routing and Safety Tools</span></a><a class=tp-site-menu__link href="https://truckerpath.com/truckloads/free-load-board?utm_source=official_website&amp;utm_medium=web"><strong>Trucking Load Board</strong><span>Free Access to 150k Loads Daily</span></a><a class=tp-site-menu__link href="/for-brokerages"><strong>Post Loads (for brokers/shippers)</strong><span>Post to North America’s carrier network.</span></a></div></div></div></div><div class="tp-site-menu js-tp-site-menu"><button class="tp-site-menu__trigger js-tp-site-menu-trigger" type=button
+aria-expanded=false aria-controls=tp-company-menu><span>Company</span><span class=tp-site-menu__chevron aria-hidden=true></span></button><div class="tp-site-menu__panel js-tp-site-menu-panel" id=tp-company-menu aria-hidden=true><div class="tp-site-menu__panel-inner tp-site-menu__panel-inner_compact"><div class=tp-site-menu__group><a class=tp-site-menu__link href="/company"><strong>Our Story</strong><span>Learn about our story and our mission statement.</span></a><a class=tp-site-menu__link href="/company/contacts"><strong>Contact Us</strong><span>For business partnerships, media inquiries, product integration</span></a></div><div class=tp-site-menu__group><a class=tp-site-menu__link href="/leadership"><strong>Leadership</strong><span>Dedication to our mission and vision starts at the top.</span></a><a class=tp-site-menu__link href="/company/careers"><strong>Careers</strong><span>Join the team and help revolutionize transportation. Let's build the future.</span></a></div><div class=tp-site-menu__group><a class=tp-site-menu__link href="/company/partnerships"><strong>Partnerships</strong><span>Join us in creating the future of the trucking industry</span></a><a class=tp-site-menu__link href="/press"><strong>Press</strong><span>Read about Trucker Path in the news, and see what others are saying about us.</span></a></div></div></div></div><div class="tp-site-menu js-tp-site-menu"><button class="tp-site-menu__trigger js-tp-site-menu-trigger" type=button
+aria-expanded=false aria-controls=tp-resources-menu><span>Resources</span><span class=tp-site-menu__chevron aria-hidden=true></span></button><div class="tp-site-menu__panel js-tp-site-menu-panel" id=tp-resources-menu aria-hidden=true><div class="tp-site-menu__panel-inner tp-site-menu__panel-inner_compact"><div class=tp-site-menu__group><a class=tp-site-menu__link href="/deals"><strong>Trucker Path Deals</strong><span>Big savings on the products &amp; services you need as a trucker.</span></a><a class=tp-site-menu__link href="/insurance"><strong>Trucking Insurance Agency</strong><span>Competitive Rates and Lighting Fast Quotes from Trucker Path Insurance.</span></a><a class=tp-site-menu__link href="/reserved-parking"><strong>Reserved Parking <span class=tp-site-new-badge>NEW</span></strong><span>More revenue for Property Owners. Secure, on-demand parking for fleets and commercial drivers.</span></a></div><div class=tp-site-menu__group><a class=tp-site-menu__link href="/truckerpath-business"><strong>Local Business Partners</strong><span>Put your business on Trucker Path and reach millions of drivers</span></a><a class=tp-site-menu__link href="/company/partnerships"><strong>Integration Partners</strong><span>Unlock greater supply chain efficiency with API integrations</span></a><a class=tp-site-menu__link href="/truck-route-planner"><strong>Map &amp; Routes <span class=tp-site-new-badge>NEW</span></strong><span>Enter start and end points. We’ll show the car route and flag low bridges and weight limits.</span></a></div><div class=tp-site-menu__group><a class=tp-site-menu__link href="https://truckerpath.com/blog/"><strong>Blog <span class=tp-site-new-badge>NEW</span></strong><span>Trucking news and updates for drivers, owner-operators, and brokers.</span></a><a class=tp-site-menu__link href="https://helpcenter.truckerpath.com/hc/en-us" target=_blank rel=noopener><strong>Help Center</strong><span>Knowledge base on Trucker Path's suite of products.</span></a></div></div></div></div><div class="tp-site-menu js-tp-site-menu"><button class="tp-site-menu__trigger js-tp-site-menu-trigger" type=button
+aria-expanded=false aria-controls=tp-services-menu><span>Services</span><span class=tp-site-menu__chevron aria-hidden=true></span></button><div class="tp-site-menu__panel tp-site-menu__panel_services js-tp-site-menu-panel"
+id=tp-services-menu aria-hidden=true><div class=tp-site-services-search><svg class="tp-site-icon tp-site-icon_search tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"
+/></svg><input class="tp-site-services-search__q js-tp-services-q" type=text autocomplete=off
+placeholder="Search services, e.g. diesel mechanic" aria-label="Search services"
+aria-controls=tp-services-menu-results><button class="tp-site-services-search__x js-tp-services-clear" type=button aria-label="Clear search" hidden><svg class="tp-site-icon tp-site-icon_close tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+/></svg></button><span class=tp-site-services-search__sep aria-hidden=true></span><a class=tp-site-services-search__all href="/services/">All Truck Services</a></div><div class=tp-site-services-body><div class=tp-site-services-main><div class="tp-site-menu__panel-inner tp-site-menu__panel-inner_services js-tp-services-groups"><div class="tp-site-menu__group tp-site-menu__group_services"><p class=tp-site-menu__eyebrow>Roadside · Mobile service</p><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=mobile-repair&amp;radius=50"
+data-slug=mobile-repair data-title="Mobile Truck Repair"
+data-desc="Mechanic comes to you"
+data-group="Roadside · Mobile service"
+data-kw="diesel mechanic|mobile mechanic|roadside repair|breakdown|regen"><img class=tp-site-menu__service-icon src="assets/services/category-icons/mobile-mech.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Mobile Truck Repair</span></a><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=mobile-tire&amp;radius=50"
+data-slug=mobile-tire data-title="Mobile Tire Service"
+data-desc="Roadside tire repair &amp; replacement"
+data-group="Roadside · Mobile service"
+data-kw="flat tire|tire change|blowout"><img class=tp-site-menu__service-icon src="assets/services/category-icons/mobile-tire.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Mobile Tire Service</span></a><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=towing&amp;radius=50"
+data-slug=towing data-title="Towing &amp; Recovery"
+data-desc="Heavy-duty tow, winch-out"
+data-group="Roadside · Mobile service"
+data-kw="wrecker|tow truck|heavy wrecker"><img class=tp-site-menu__service-icon src="assets/services/category-icons/towing.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Towing &amp; Recovery</span></a><p class="tp-site-menu__eyebrow tp-site-menu__eyebrow_sub">Wash</p><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=truck-wash&amp;radius=50"
+data-slug=truck-wash data-title="Truck Wash"
+data-desc="Tractor wash"
+data-group="Roadside · Mobile service"
+data-kw="blue beacon"><img class=tp-site-menu__service-icon src="assets/services/category-icons/wash.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Truck Wash</span></a><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=trailer-washout&amp;radius=50"
+data-slug=trailer-washout data-title="Trailer Washout"
+data-desc="Trailer washout &amp; tank wash"
+data-group="Roadside · Mobile service"
+data-kw="tanker wash"><img class=tp-site-menu__service-icon src="assets/services/category-icons/trailer-washout.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Trailer Washout</span></a></div><div class="tp-site-menu__group tp-site-menu__group_services"><p class=tp-site-menu__eyebrow>Drive in · Repair shops</p><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=truck-repair&amp;radius=50"
+data-slug=truck-repair data-title="Truck Repair Shops"
+data-desc="Drive-in diesel repair"
+data-group="Drive in · Repair shops"
+data-kw="diesel mechanic|truck mechanic|engine|brakes|regen"><img class=tp-site-menu__service-icon src="assets/services/category-icons/repair.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Truck Repair Shops</span></a><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=trailer-repair&amp;radius=50"
+data-slug=trailer-repair data-title="Trailer Repair"
+data-desc="Semi-trailer: brakes, lights, doors"
+data-group="Drive in · Repair shops"
+data-kw="trailer shop"><img class=tp-site-menu__service-icon src="assets/services/category-icons/trailer-repair.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Trailer Repair</span></a><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=tire-service&amp;radius=50"
+data-slug=tire-service data-title="Tire Shops"
+data-desc="Commercial tires, alignment"
+data-group="Drive in · Repair shops"
+data-kw="tire|retread"><img class=tp-site-menu__service-icon src="assets/services/category-icons/tire.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Tire Shops</span></a><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=reefer-repair&amp;radius=50"
+data-slug=reefer-repair data-title="Reefer Repair"
+data-desc="Thermo King, Carrier, trailer refrigeration"
+data-group="Drive in · Repair shops"
+data-kw="refrigeration unit"><img class=tp-site-menu__service-icon src="assets/services/category-icons/reefer.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Reefer Repair</span></a><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=dot-inspection&amp;radius=50"
+data-slug=dot-inspection data-title="DOT Inspection"
+data-desc="Annual / FHWA inspection"
+data-group="Drive in · Repair shops"
+data-kw="annual inspection"><img class=tp-site-menu__service-icon src="assets/services/category-icons/dot.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>DOT Inspection</span></a><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=dealer-service&amp;radius=50"
+data-slug=dealer-service data-title="Dealer &amp; Brand Service"
+data-desc="OEM dealers &amp; national networks"
+data-group="Drive in · Repair shops"
+data-kw="freightliner|kenworth|peterbilt|volvo|mack|international|warranty"><img class=tp-site-menu__service-icon src="assets/services/category-icons/dealer.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Dealer &amp; Brand Service</span></a></div><div class="tp-site-menu__group tp-site-menu__group_services"><p class=tp-site-menu__eyebrow>Stops &amp; parking</p><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=truck-stops&amp;radius=50"
+data-slug=truck-stops data-title="Truck Stops"
+data-desc="Parking, showers, repair on site"
+data-group="Stops &amp; parking"
+data-kw="rest stop|travel center"><img class=tp-site-menu__service-icon src="assets/services/category-icons/truck-stops.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Truck Stops</span></a><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=truck-parking&amp;radius=50"
+data-slug=truck-parking data-direct data-title="Truck Parking"
+data-desc="Lots, overnight, reservable"
+data-group="Stops &amp; parking"
+data-kw="overnight parking|secure parking"><img class=tp-site-menu__service-icon src="assets/services/category-icons/parking.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Truck Parking</span></a><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=fuel-stops&amp;radius=50"
+data-slug=fuel-stops data-title="Fuel Stops"
+data-desc="Diesel, DEF"
+data-group="Stops &amp; parking"
+data-kw="gas station|fuel"><img class=tp-site-menu__service-icon src="assets/services/category-icons/fuel.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Fuel Stops</span></a><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=scales&amp;radius=50"
+data-slug=scales data-title=Scales
+data-desc="CAT and certified scales"
+data-group="Stops &amp; parking"
+data-kw="weigh my truck"><img class=tp-site-menu__service-icon src="assets/services/category-icons/scales.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Scales</span></a><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=rest-areas&amp;radius=50"
+data-slug=rest-areas data-title="Rest Areas"
+data-desc="Restrooms, overnight pull-offs"
+data-group="Stops &amp; parking"
+data-kw="rest stop|restroom"><img class=tp-site-menu__service-icon src="assets/services/category-icons/rest-area.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Rest Areas</span></a><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=weigh-stations&amp;radius=50"
+data-slug=weigh-stations data-title="Weigh Stations"
+data-desc="Status, PrePass"
+data-group="Stops &amp; parking"
+data-kw="drivewyze|chicken coop"><img class=tp-site-menu__service-icon src="assets/services/category-icons/weigh.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Weigh Stations</span></a><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=walmart-stores&amp;radius=50"
+data-slug=walmart-stores data-title=Walmart
+data-desc="Stores with truck parking"
+data-group="Stops &amp; parking"
+data-kw="walmart parking"><img class=tp-site-menu__service-icon src="assets/services/category-icons/store.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Walmart</span></a><a class="tp-site-menu__link tp-site-menu__link_services js-tp-services-item"
+href="/services/search?service=hotels&amp;radius=50"
+data-slug=hotels data-title=Hotels
+data-desc="Truck-friendly motels"
+data-group="Stops &amp; parking"
+data-kw="motel|lodging"><img class=tp-site-menu__service-icon src="assets/services/category-icons/hotel.svg" alt="" width=28 height=28 loading=lazy><span class=tp-site-menu__service-name>Hotels</span></a></div></div><div class="tp-site-services-results js-tp-services-results" hidden><div class=tp-site-services-results__head><span class=js-tp-services-head>Suggested services</span><span class=js-tp-services-count></span></div><ul class="tp-site-services-results__list js-tp-services-list" id=tp-services-menu-results role=listbox aria-label="Suggested services"></ul></div><div class="tp-site-services-none js-tp-services-none" hidden><p class=tp-site-services-none__text>No services found</p><a class="tp-site-services-none__luna js-tp-services-luna" href="/services/"><svg class="tp-site-icon tp-site-icon_sparkle tp-site-icon_size-sm tp-site-icon_source-design-canvas tp-site-icon_style-filled" viewBox="0 0 16 16"
+aria-hidden=true focusable=false><path d="M7.49666 3.44366C7.46806 3.1911 7.25453 3.0002 7.00041 2.99994C6.74621 2.99968 6.53228 3.19015 6.50315 3.44264C6.31381 5.0845 5.82292 6.23901 5.031 7.03092C4.23907 7.82284 3.08456 8.31376 1.4427 8.50309C1.19021 8.53222 0.99974 8.74615 1 9.00035C1.00026 9.25447 1.19116 9.468 1.44372 9.4966C3.05844 9.67953 4.23749 10.1702 5.04821 10.9663C5.85589 11.7594 6.35702 12.9136 6.50182 14.544C6.52475 14.8022 6.74121 15 7.00041 14.9997C7.25967 14.9994 7.47566 14.8011 7.498 14.5428C7.63679 12.9393 8.13745 11.7608 8.94917 10.9491C9.76082 10.1374 10.9394 9.63673 12.5429 9.49794C12.8012 9.4756 12.9995 9.25961 12.9997 9.00035C13 8.74115 12.8022 8.52469 12.544 8.50176C10.9137 8.35696 9.75941 7.85584 8.96637 7.04812C8.17025 6.23742 7.67959 5.05838 7.49666 3.44366ZM12.8605 1.17256C12.8493 1.07434 12.7663 1.0001 12.6675 1C12.5686 0.999899 12.4854 1.07397 12.4741 1.17216C12.4005 1.81066 12.2095 2.25964 11.9016 2.56761C11.5936 2.87558 11.1446 3.06648 10.5061 3.14012C10.408 3.15145 10.3339 3.23464 10.334 3.33348C10.3341 3.43233 10.4083 3.51537 10.5065 3.52649C11.1345 3.59762 11.593 3.78844 11.9083 4.09802C12.2224 4.40644 12.4173 4.85532 12.4736 5.48933C12.4825 5.58974 12.5667 5.66668 12.6675 5.66657C12.7683 5.66645 12.8523 5.58932 12.861 5.4889C12.915 4.86531 13.1097 4.40699 13.4253 4.09133C13.741 3.77568 14.1993 3.58098 14.8229 3.527C14.9233 3.51831 15.0004 3.43431 15.0006 3.3335C15.0007 3.2327 14.9238 3.14853 14.8233 3.13961C14.1893 3.08329 13.7404 2.8884 13.432 2.57431C13.1224 2.25902 12.9316 1.8005 12.8605 1.17256Z"
+/></svg><span>Ask Luna to find <b class=js-tp-services-luna-q></b></span><svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+/></svg></a></div></div><aside class=tp-site-services-biz><span class=tp-site-services-biz__icon aria-hidden=true><svg class="tp-site-icon tp-site-icon_store tp-site-icon_size-lg tp-site-icon_source-material-symbols tp-site-icon_style-outlined" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M160-720v-80h640v80H160Zm0 560v-240h-40v-80l40-200h640l40 200v80h-40v240h-80v-240H560v240H160Zm80-80h240v-160H240v160Zm-38-240h556-556Zm0 0h556l-24-120H226l-24 120Z"
+/></svg></span><p class=tp-site-services-biz__eyebrow>For businesses</p><p class=tp-site-services-biz__title>Does your business serve truckers?</p><p class=tp-site-services-biz__text>Get discovered by drivers on Trucker Path.</p><a class="tp-site-button tp-site-services-biz__cta" href="https://biz.truckerpath.com/sign-up?utm_source=tp-site-lp"><span>List My Business</span><svg class=tp-site-button__icon viewBox="0 0 16 16" aria-hidden=true><path d="M1.75 8h12.5M9 2.75 14.25 8 9 13.25" /></svg></a></aside></div></div></div><a class=tp-site-nav__link href="/pricing">Pricing</a></div><div class=tp-site-nav__mobile-footer><button class="tp-site-button tp-site-button_product js-tp-product-picker-trigger" type=button
+aria-haspopup=dialog aria-controls=tp-product-picker-dialog> Pick Your Product
+</button><button class="tp-site-button tp-site-button_mobile js-tp-demo-trigger" type=button
+aria-haspopup=dialog aria-controls=tp-demo-dialog><span>Get a Demo</span><img class="tp-site-button__icon tp-site-button__icon_asset"
+src="assets/svg/icon-arrow-right-bold-white.svg" alt="" aria-hidden=true /></button><div class=tp-site-nav__account data-tp-account-guest><a class="tp-site-button tp-site-button_component tp-site-button_size-compact tp-site-button_variant-secondary tp-site-button_surface-light tp-site-nav__account-button" href="/login?utm_campaign=tpweb_planner&amp;utm_content=tpw_planner_nav"
+><span>Log in</span></a><a class="tp-site-button tp-site-button_component tp-site-button_size-compact tp-site-button_variant-secondary tp-site-button_surface-light tp-site-nav__account-button" href="/signup?utm_campaign=tpweb_planner&amp;utm_content=tpw_planner_nav"
+><span>Sign up</span></a></div><div class="tp-site-account-menu tp-site-account-menu--drawer"><div class=tp-site-account-menu__panel><div class=tp-site-account-menu__identity><span class="tp-site-account-menu__avatar tp-site-account-menu__avatar_identity"><svg class=tp-site-account-menu__avatar-face viewBox="1 1 22 22" aria-hidden=true
+focusable=false><circle class=tp-site-account-menu__avatar-disc cx=12 cy=12 r=10 /><path class=tp-site-account-menu__avatar-person d="M12 5c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" /></svg><a class=tp-site-account-menu__crown data-tp-account-crown
+href="/checkout?seats=1&amp;utm_content=tpw_account_badge"
+aria-label="View membership plans"><svg viewBox="0 0 24 24" aria-hidden=true focusable=false><path d="M3 7L7.5 10L12 4L16.5 10L21 7L19 18H5Z M5 21H19" /></svg></a></span><span class=tp-site-account-menu__name data-tp-account-name></span><span class=tp-site-account-menu__email data-tp-account-email></span></div><span class=tp-site-account-menu__separator role=separator></span><a class=tp-site-account-menu__item href="/account/saved"><svg class="tp-site-icon tp-site-icon_map tp-site-icon_size-md tp-site-icon_source-material-symbols tp-site-icon_style-sharp tp-site-account-menu__item-icon" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="m600-120-240-84-240 93v-647l240-82 240 84 240-93v647l-240 82Zm-40-98v-468l-160-56v468l160 56Zm80 0 120-40v-474l-120 46v468Zm-440-10 120-46v-468l-120 40v474Zm440-458v468-468Zm-320-56v468-468Z"
+/></svg><span>Saved</span></a><a class=tp-site-account-menu__item href="/account/qa"><svg class="tp-site-icon tp-site-icon_document tp-site-icon_size-md tp-site-icon_source-material-symbols tp-site-icon_style-sharp tp-site-account-menu__item-icon" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M320-240h320v-80H320v80Zm0-160h320v-80H320v80ZM160-80v-800h400l240 240v560H160Zm360-520v-200H240v640h480v-440H520ZM240-800v200-200 640-640Z"
+/></svg><span>My Q&amp;A</span></a><a class=tp-site-account-menu__item href="/account"><svg class=tp-site-account-menu__item-icon width=20 height=20 viewBox="0 0 24 24"
+fill=none stroke=currentColor stroke-width=2 stroke-linecap=round
+stroke-linejoin=round aria-hidden=true focusable=false><path d="M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M15 10a3 3 0 1 1-6 0a3 3 0 1 1 6 0M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662" /></svg><span>Account</span></a><span class=tp-site-account-menu__separator role=separator data-tp-fleet-console-rule hidden style="display:none"></span><a class=tp-site-account-menu__item href="https://navpro.truckerpath.com/map"
+target=_blank rel="noopener noreferrer" data-tp-fleet-console hidden style="display:none"><span>Fleet Console</span><svg class=tp-site-account-menu__item-external width=16 height=16 viewBox="0 0 24 24" fill=none
+stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round
+aria-hidden=true focusable=false><path d="M7 17 17 7M8 7h9v9" /></svg></a><span class=tp-site-account-menu__separator role=separator></span><button class=tp-site-account-menu__item type=button
+data-tp-account-logout><svg class="tp-site-icon tp-site-icon_exit tp-site-icon_size-md tp-site-icon_source-material-symbols tp-site-icon_style-sharp tp-site-account-menu__item-icon" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M120-120v-720h360v80H200v560h280v80H120Zm520-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z"
+/></svg><span>Log out</span></button></div></div></div></nav><div class=tp-site-header__account data-tp-account-guest><a class="tp-site-button tp-site-button_component tp-site-button_size-compact tp-site-button_variant-secondary tp-site-button_surface-dark tp-site-account-button" href="/login?utm_campaign=tpweb_planner&amp;utm_content=tpw_planner_nav"
+><span>Log in</span></a></div><details class="tp-site-account-menu tp-site-account-menu--bar" data-tp-account-menu><summary class=tp-site-account-menu__trigger aria-haspopup=menu aria-expanded=false><span class=tp-site-account-menu__avatar aria-hidden=true><svg class=tp-site-account-menu__avatar-face viewBox="1 1 22 22" focusable=false><circle class=tp-site-account-menu__avatar-disc cx=12 cy=12 r=10 /><path class=tp-site-account-menu__avatar-person d="M12 5c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" /></svg></span><span class=tp-site-account-menu__name data-tp-account-first-name></span><svg class=tp-site-account-menu__chevron width=16 height=16 viewBox="0 0 16 16"
+fill=none stroke=currentColor stroke-width="1.6" stroke-linecap=round
+stroke-linejoin=round aria-hidden=true focusable=false><path d="m4 6 4 4 4-4" /></svg></summary><div class=tp-site-account-menu__panel role=menu><div class=tp-site-account-menu__identity><span class="tp-site-account-menu__avatar tp-site-account-menu__avatar_identity"><svg class=tp-site-account-menu__avatar-face viewBox="1 1 22 22" aria-hidden=true
+focusable=false><circle class=tp-site-account-menu__avatar-disc cx=12 cy=12 r=10 /><path class=tp-site-account-menu__avatar-person d="M12 5c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" /></svg><a class=tp-site-account-menu__crown data-tp-account-crown
+href="/checkout?seats=1&amp;utm_content=tpw_account_badge"
+aria-label="View membership plans"><svg viewBox="0 0 24 24" aria-hidden=true focusable=false><path d="M3 7L7.5 10L12 4L16.5 10L21 7L19 18H5Z M5 21H19" /></svg></a></span><span class=tp-site-account-menu__name data-tp-account-name></span><span class=tp-site-account-menu__email data-tp-account-email></span></div><span class=tp-site-account-menu__separator role=separator></span><a class=tp-site-account-menu__item href="/account/saved" role=menuitem tabindex=-1><svg class="tp-site-icon tp-site-icon_map tp-site-icon_size-md tp-site-icon_source-material-symbols tp-site-icon_style-sharp tp-site-account-menu__item-icon" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="m600-120-240-84-240 93v-647l240-82 240 84 240-93v647l-240 82Zm-40-98v-468l-160-56v468l160 56Zm80 0 120-40v-474l-120 46v468Zm-440-10 120-46v-468l-120 40v474Zm440-458v468-468Zm-320-56v468-468Z"
+/></svg><span>Saved</span></a><a class=tp-site-account-menu__item href="/account/qa" role=menuitem tabindex=-1><svg class="tp-site-icon tp-site-icon_document tp-site-icon_size-md tp-site-icon_source-material-symbols tp-site-icon_style-sharp tp-site-account-menu__item-icon" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M320-240h320v-80H320v80Zm0-160h320v-80H320v80ZM160-80v-800h400l240 240v560H160Zm360-520v-200H240v640h480v-440H520ZM240-800v200-200 640-640Z"
+/></svg><span>My Q&amp;A</span></a><a class=tp-site-account-menu__item href="/account" role=menuitem tabindex=-1><svg class=tp-site-account-menu__item-icon width=20 height=20 viewBox="0 0 24 24"
+fill=none stroke=currentColor stroke-width=2 stroke-linecap=round
+stroke-linejoin=round aria-hidden=true focusable=false><path d="M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M15 10a3 3 0 1 1-6 0a3 3 0 1 1 6 0M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662" /></svg><span>Account</span></a><span class=tp-site-account-menu__separator role=separator data-tp-fleet-console-rule hidden style="display:none"></span><a class=tp-site-account-menu__item href="https://navpro.truckerpath.com/map"
+target=_blank rel="noopener noreferrer" role=menuitem tabindex=-1 data-tp-fleet-console hidden style="display:none"><span>Fleet Console</span><svg class=tp-site-account-menu__item-external width=16 height=16 viewBox="0 0 24 24" fill=none
+stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round
+aria-hidden=true focusable=false><path d="M7 17 17 7M8 7h9v9" /></svg></a><span class=tp-site-account-menu__separator role=separator></span><button class=tp-site-account-menu__item type=button role=menuitem tabindex=-1
+data-tp-account-logout><svg class="tp-site-icon tp-site-icon_exit tp-site-icon_size-md tp-site-icon_source-material-symbols tp-site-icon_style-sharp tp-site-account-menu__item-icon" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M120-120v-720h360v80H200v560h280v80H120Zm520-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z"
+/></svg><span>Log out</span></button></div></details><button class="tp-site-button tp-site-header__cta js-tp-demo-trigger" type=button
+aria-haspopup=dialog aria-controls=tp-demo-dialog><span>Get a Demo</span><img class="tp-site-button__icon tp-site-button__icon_asset tp-site-header__cta-icon"
+src="assets/svg/icon-arrow-right-bold-white.svg" alt="" aria-hidden=true /></button><button class="tp-site-header__toggle js-tp-site-nav-toggle" type=button
+aria-expanded=false aria-controls=tp-site-navigation aria-label="Open menu"><span></span><span></span><span></span></button></div></div><button class="tp-site-header__backdrop js-tp-site-nav-backdrop" type=button
+aria-label="Close menu" tabindex=-1></button></header>
+
+<main id=tp-main tabindex=-1 data-ssr-navigation=true data-locations-ssr=true data-locations-transitions=true><div class=tp-planner><a class=tp-planner-skip href="#tp-check">Skip to the route check</a><section class=tp-planner-hero><div class=tp-site-container><nav class=tp-planner-breadcrumb aria-label=Breadcrumb><ol><li><a href="/">Trucker Path</a></li><li aria-hidden=true class=tp-planner-breadcrumb__sep>›</li><li aria-current=page>Truck Route Planner</li></ol></nav><div class=tp-planner-hero__grid><div class=tp-planner-hero__copy><p class="tp-planner-eyebrow tp-planner-hero__eyebrow">Truck route planner</p><h1 class="tp-site-type-gradient-on-dark tp-planner-h1">Will your route clear? Check it before you roll.</h1><p class=tp-planner-hero__intro>Enter a start and end point. We show you the route a car GPS would give you — and the low bridges and weight limits we know about on it.</p></div><div id=tp-check><div data-trp-form-static class="tp-planner-card tp-planner-hero__form"><form class=tp-planner-form id=tp-planner-landing method=get
+action="/truck-route-planner/result" data-planner-form><div class=tp-planner-form__fields><div class=tp-site-field><label class=tp-site-field__label for=trp-static-origin>Start</label><input class=tp-site-input id=trp-static-origin name=o type=text data-trp-static-field=origin
+maxlength=120 autocomplete=off placeholder="Starting city, state or ZIP"></div><div class=tp-site-field><label class=tp-site-field__label for=trp-static-destination>Destination</label><input class=tp-site-input id=trp-static-destination name=d type=text data-trp-static-field=destination
+maxlength=120 autocomplete=off placeholder="Destination city, state or ZIP"></div></div><button class="tp-site-button tp-site-button_component tp-site-button_size-landing tp-site-button_variant-primary tp-site-button_surface-light tp-planner-form__submit" type=submit
+><span>Check this route</span></button><p class="tp-planner-form__free tp-site-type-caption">Restrictions reported and verified by Trucker Path drivers</p><p class="tp-planner-form__assumption tp-site-type-caption"> Checked against a
+<strong>standard rig</strong> — 13 ft 6 in tall, 80,000 lbs, 5 axles.
+</p></form></div><div data-trp-form-island data-planner-island=landing-form></div></div></div></div></section><div class=tp-planner-band><div class="tp-site-container tp-planner-stack"><p class=tp-planner-note>A car GPS routes you by distance and time. It does not know your truck is <strong>13 ft 6 in</strong> tall or weighs <strong>80,000 lbs</strong>, so it will send you under bridges you cannot clear and across bridges you are not rated for. This page checks any route against the restrictions Trucker Path drivers report, and shows you exactly where the car route breaks down.</p><section><h2 class=tp-planner-h2>How it works</h2><p class=tp-planner-intro>Three steps, no setup.</p><ol class=tp-planner-cards><li class=tp-planner-tile><span class=tp-planner-step aria-hidden=true>1</span><h3 class=tp-planner-card__title>Enter your route</h3><p class=tp-planner-card__body>City, state, ZIP, address or highway exit. Both ends.</p></li><li class=tp-planner-tile><span class=tp-planner-step aria-hidden=true>2</span><h3 class=tp-planner-card__title>We check it against a standard rig</h3><p class=tp-planner-card__body>13′6″ tall, 80,000 lbs, 5 axles — no setup needed.</p></li><li class=tp-planner-tile><span class=tp-planner-step aria-hidden=true>3</span><h3 class=tp-planner-card__title>See what’s in the way</h3><p class=tp-planner-card__body>Every low bridge and weight limit we know about on the car route, with how far in it is and the exact clearance or limit.</p></li></ol></section><section><h2 class=tp-planner-h2>What we check on your route</h2><p class=tp-planner-intro>Two kinds of problem, each shown with its exact location along your route.</p><ul class=tp-planner-cards><li class=tp-planner-tile><img class=tp-planner-sign src="assets/planner/height.svg"
+alt="" width=40 height=40 loading=lazy><h3 class=tp-planner-card__title>Low clearance</h3><p class=tp-planner-card__body>Overpasses and tunnels below 13 ft 6 in, with the posted clearance and how much margin is left.</p></li><li class=tp-planner-tile><img class=tp-planner-sign src="assets/planner/weight.svg"
+alt="" width=40 height=40 loading=lazy><h3 class=tp-planner-card__title>Weight limits</h3><p class=tp-planner-card__body>Posted bridge and road weight limits below 80,000 lbs anywhere on the route.</p></li></ul></section><section><h2 class=tp-planner-h2>Why Google Maps gets truck routes wrong</h2><p class=tp-planner-intro>Google Maps has no truck mode in the United States. It has no field for your height or weight, so it cannot avoid what it does not know about:</p><ul class=tp-planner-points><li>Low overpasses — a 13 ft 2 in bridge is a safe road for a car and a stopped truck for you</li><li>Posted bridge weight limits — routinely below 80,000 lbs on county roads and older spans</li></ul></section></div></div><div class="tp-planner-band tp-planner-band_dark"><div class=tp-site-container><section class=tp-planner-comparison><header><p class="tp-planner-eyebrow tp-planner-comparison__eyebrow">Car route vs. truck route</p><h2 class="tp-planner-h2 tp-planner-on-dark">The same road, checked two very different ways</h2><p class=tp-planner-on-dark-muted>Google Maps has no truck mode in the United States, so it cannot avoid what it does not know about. This page checks the identical route against the restrictions that stop a rig.</p></header><div class=tp-planner-compare><div class=tp-planner-compare__col><p class=tp-planner-compare__source>Google Maps</p><h3 class=tp-planner-compare__verdict>No truck mode</h3><ul><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_close tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+/></svg></span><span class=tp-planner-compare__text><strong>No height or weight input</strong><span>There is nowhere to tell it what your rig is.</span></span></li><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_close tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+/></svg></span><span class=tp-planner-compare__text><strong>Routes you under low overpasses</strong><span>A 13 ft 2 in bridge is a safe road for a car.</span></span></li><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_close tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+/></svg></span><span class=tp-planner-compare__text><strong>Ignores posted weight limits</strong><span>County roads and older spans are routinely under 80,000 lbs.</span></span></li></ul></div><div class="tp-planner-compare__col tp-planner-compare__col_ours"><p class=tp-planner-compare__source>This route check</p><h3 class=tp-planner-compare__verdict>Built for your rig</h3><ul><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_check tp-site-icon_size-sm tp-site-icon_source-framer tp-site-icon_style-custom" viewBox="0 0 16 16"
+aria-hidden=true focusable=false><path d="M3.25 8.25 6.5 11.5 12.75 4.75"
+/></svg></span><span class=tp-planner-compare__text><strong>Checked against a standard rig</strong><span>13 ft 6 in tall, 80,000 lbs, 5 axles — no setup needed.</span></span></li><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_check tp-site-icon_size-sm tp-site-icon_source-framer tp-site-icon_style-custom" viewBox="0 0 16 16"
+aria-hidden=true focusable=false><path d="M3.25 8.25 6.5 11.5 12.75 4.75"
+/></svg></span><span class=tp-planner-compare__text><strong>Every low overpass on the route</strong><span>With the posted clearance and how much margin is left.</span></span></li><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_check tp-site-icon_size-sm tp-site-icon_source-framer tp-site-icon_style-custom" viewBox="0 0 16 16"
+aria-hidden=true focusable=false><path d="M3.25 8.25 6.5 11.5 12.75 4.75"
+/></svg></span><span class=tp-planner-compare__text><strong>Every posted weight limit</strong><span>Bridge and road limits below 80,000 lbs, located by distance from your start.</span></span></li></ul></div></div></section></div></div><div class=tp-planner-band><div class=tp-site-container><section><h2 class=tp-planner-h2>Check a common lane</h2><p class=tp-planner-intro>Major freight corridors, ready to run.</p><ul class=tp-planner-lanes><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Newark%2C+NJ&amp;olat=40.7357&amp;olng=-74.1724&amp;d=Chicago%2C+IL&amp;dlat=41.8781&amp;dlng=-87.6298"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Newark, NJ</span><span>Chicago, IL</span></span></span><span class=tp-planner-lane__cta>Check this lane
+<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Chicago%2C+IL&amp;olat=41.8781&amp;olng=-87.6298&amp;d=Atlanta%2C+GA&amp;dlat=33.749&amp;dlng=-84.388"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Chicago, IL</span><span>Atlanta, GA</span></span></span><span class=tp-planner-lane__cta>Check this lane
+<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Dallas%2C+TX&amp;olat=32.7767&amp;olng=-96.797&amp;d=Houston%2C+TX&amp;dlat=29.7604&amp;dlng=-95.3698"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Dallas, TX</span><span>Houston, TX</span></span></span><span class=tp-planner-lane__cta>Check this lane
+<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Dallas%2C+TX&amp;olat=32.7767&amp;olng=-96.797&amp;d=San+Antonio%2C+TX&amp;dlat=29.4241&amp;dlng=-98.4936"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Dallas, TX</span><span>San Antonio, TX</span></span></span><span class=tp-planner-lane__cta>Check this lane
+<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Jacksonville%2C+FL&amp;olat=30.3322&amp;olng=-81.6557&amp;d=Richmond%2C+VA&amp;dlat=37.5407&amp;dlng=-77.436"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Jacksonville, FL</span><span>Richmond, VA</span></span></span><span class=tp-planner-lane__cta>Check this lane
+<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Chicago%2C+IL&amp;olat=41.8781&amp;olng=-87.6298&amp;d=Memphis%2C+TN&amp;dlat=35.1495&amp;dlng=-90.049"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Chicago, IL</span><span>Memphis, TN</span></span></span><span class=tp-planner-lane__cta>Check this lane
+<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Boston%2C+MA&amp;olat=42.3601&amp;olng=-71.0589&amp;d=New+York%2C+NY&amp;dlat=40.7128&amp;dlng=-74.006"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Boston, MA</span><span>New York, NY</span></span></span><span class=tp-planner-lane__cta>Check this lane
+<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Philadelphia%2C+PA&amp;olat=39.9526&amp;olng=-75.1652&amp;d=Baltimore%2C+MD&amp;dlat=39.2904&amp;dlng=-76.6122"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Philadelphia, PA</span><span>Baltimore, MD</span></span></span><span class=tp-planner-lane__cta>Check this lane
+<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Baltimore%2C+MD&amp;olat=39.2904&amp;olng=-76.6122&amp;d=Richmond%2C+VA&amp;dlat=37.5407&amp;dlng=-77.436"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Baltimore, MD</span><span>Richmond, VA</span></span></span><span class=tp-planner-lane__cta>Check this lane
+<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Chicago%2C+IL&amp;olat=41.8781&amp;olng=-87.6298&amp;d=Detroit%2C+MI&amp;dlat=42.3314&amp;dlng=-83.0458"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Chicago, IL</span><span>Detroit, MI</span></span></span><span class=tp-planner-lane__cta>Check this lane
+<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=New+York%2C+NY&amp;olat=40.7128&amp;olng=-74.006&amp;d=Philadelphia%2C+PA&amp;dlat=39.9526&amp;dlng=-75.1652"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>New York, NY</span><span>Philadelphia, PA</span></span></span><span class=tp-planner-lane__cta>Check this lane
+<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Chicago%2C+IL&amp;olat=41.8781&amp;olng=-87.6298&amp;d=Indianapolis%2C+IN&amp;dlat=39.7684&amp;dlng=-86.1581"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Chicago, IL</span><span>Indianapolis, IN</span></span></span><span class=tp-planner-lane__cta>Check this lane
+<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
+/></svg></span></a></li></ul></section></div></div><div class="tp-planner-band tp-planner-band_alt"><div class=tp-site-container><section><h2 class=tp-planner-h2>Truck route planning — FAQ</h2><dl class=tp-planner-faq><div><dt>Does Google Maps have a truck route option?</dt><dd>No. Google Maps has no truck mode in the United States and no way to account for your height or weight, so it cannot route around low bridges or posted weight limits. This page shows you exactly where that becomes a problem on your route.</dd></div><div><dt>How do I avoid low bridges on my route?</dt><dd>Enter your route above. Every overpass on the car route that sits below 13 ft 6 in that we know about is listed with its posted clearance and how far into the route it is. The truck-safe routes in the Trucker Path app are calculated to avoid them.</dd></div><div><dt>What truck size is this checked against?</dt><dd>A standard tractor-trailer — 13 ft 6 in tall, 80,000 lbs, 5 axles. That covers most rigs on the road. There is nothing to set up.</dd></div><div><dt>My load is over-height or over-weight. Can I still use this?</dt><dd>The results here will understate your risk, because they are calculated for a standard rig. Set your exact specs in the Trucker Path app and re-check before you plan the trip.</dd></div><div><dt>Is this free? Do I need an account?</dt><dd>The route check is free and needs no account. Every low clearance and weight limit we know about on the route is listed. The truck-safe routes themselves are in the Trucker Path app.</dd></div></dl><p class=tp-planner-account-entry><a class=tp-site-link href="/signup?utm_campaign=tpweb_planner&amp;utm_content=tpw_planner_inline"
+>Create a free account to save routes</a></p></section></div></div><div class="tp-planner-band tp-planner-band_foot"><div class="tp-site-container tp-planner-stack"><section><h2 class="tp-planner-eyebrow tp-planner-foot__label">Find places along your route</h2><ul class=tp-planner-places><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/truck-stops/">Truck stops</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/rest-area/">Rest areas</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/truck-parking-near-me/">Truck parking</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/diesel-stations-near-me/">Diesel stations</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/weigh-stations-near-me/">Weigh stations</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/truck-wash-near-me/">Truck wash</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/truck-repair-near-me/">Truck repair</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/truck-tires-near-me/">Truck tires</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/hotels-near-me-with-truck-parking/">Hotels with truck parking</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/walmarts-near-me-with-truck-parking/">Walmarts with truck parking</a></li></ul></section><p class=tp-planner-disclaimer><strong>About this data.</strong> This check assumes a standard rig — 13 ft 6 in tall, 80,000 lbs, 5 axles. Restriction points are reported and verified by the Trucker Path driver community.
+<strong>This page shows the restrictions we know about on the car route — it is not a guarantee that no others exist, and it is not a truck-safe route.</strong> The truck-safe routes in the app are calculated to avoid them. Always confirm posted signage on the road.
+</p></div></div></div></main>
+
+<!-- ============ PROTOTYPE: result screen (new) ============ -->
+<section id="rp-result" hidden>
+  <div class="tp-planner-band">
+    <div class="tp-site-container tp-planner-stack">
+      <nav class="rp-crumb">
+        <a href="#" onclick="return false">Trucker Path</a> ›
+        <a href="#" onclick="return false">Truck Route Planner</a> ›
+        <b>Truck Route Check</b>
+        <a class="rp-back" id="rp-back">‹ Back to search</a>
+      </nav>
+
+      <div class="rp-head">
+        <div class="rp-io"><span class="rp-io-dot" style="width:8px;height:8px;border-radius:50%;background:var(--tpl-blue)"></span>
+          <div class="tp-site-field"><label class="tp-site-field__label" for="rp-origin">Start</label>
+          <input class="tp-site-input" id="rp-origin" type="text" value="Chicago, IL" autocomplete="off"></div>
+        </div>
+        <div class="rp-io"><span class="rp-io-dot" style="width:8px;height:8px;border-radius:50%;background:var(--tpl-warn)"></span>
+          <div class="tp-site-field"><label class="tp-site-field__label" for="rp-dest">Destination</label>
+          <input class="tp-site-input" id="rp-dest" type="text" value="Dallas, TX" autocomplete="off"></div>
+        </div>
+        <button class="tp-site-button tp-site-button_component tp-site-button_variant-primary" type="button" id="rp-recheck">Check this route</button>
+        <div class="rp-metric"><span id="rp-mi">947 mi</span><small>14 hr 30 min</small></div>
+        <p class="rp-rig">Checked against a <strong>standard rig</strong> — 13 ft 6 in tall, 80,000 lbs, 5 axles. Route shown is the car route with known restrictions flagged.</p>
+      </div>
+
+      <div class="rp-cols">
+        <!-- map -->
+        <div class="rp-map">
+          <svg id="rp-svg" viewBox="0 0 640 620" preserveAspectRatio="xMidYMid slice">
+            <rect width="640" height="620" fill="#edf1ee"/>
+            <path d="M0,120 C160,90 300,160 640,110" stroke="#e0e5e1" stroke-width="5" fill="none"/>
+            <path d="M60,620 C120,420 60,240 180,0" stroke="#e0e5e1" stroke-width="5" fill="none"/>
+            <path d="M640,420 C480,400 420,520 260,620" stroke="#e0e5e1" stroke-width="5" fill="none"/>
+            <path d="M0,300 C220,330 420,260 640,300" stroke="#e4e8e4" stroke-width="4" fill="none"/>
+            <path d="M340,0 C360,140 460,180 640,190" stroke="#e4e8e4" stroke-width="4" fill="none"/>
+            <!-- route: I-55 / I-44 / I-35 -->
+            <path d="M120,64 C140,140 120,200 190,248 C260,296 300,300 330,360 C356,412 400,436 452,486 C492,524 528,556 566,600"
+                  stroke="#1688ca" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <circle cx="120" cy="64" r="9" fill="#011932"/><circle cx="120" cy="64" r="4" fill="#fff"/>
+            <circle cx="566" cy="600" r="9" fill="#eb5200"/><circle cx="566" cy="600" r="4" fill="#fff"/>
+            <text x="136" y="56" font-family="Poppins" font-size="12" font-weight="600" fill="#011932">Chicago, IL</text>
+            <text x="440" y="618" font-family="Poppins" font-size="12" font-weight="600" fill="#011932">Dallas, TX</text>
+            <g font-family="Poppins" font-size="10.5" font-weight="600" fill="#525c66">
+              <text x="92" y="170">I-55</text>
+              <text x="256" y="322">I-44</text>
+              <text x="474" y="540">I-35</text>
+            </g>
+            <g font-family="Poppins" font-size="10" fill="#868f98">
+              <circle cx="238" cy="236" r="3.5" fill="#c3cdd2"/><text x="248" y="240">St. Louis, MO</text>
+              <circle cx="332" cy="356" r="3.5" fill="#c3cdd2"/><text x="342" y="360">Joplin, MO</text>
+              <circle cx="452" cy="490" r="3.5" fill="#c3cdd2"/><text x="462" y="494">Oklahoma City, OK</text>
+              <circle cx="296" cy="180" r="3.5" fill="#d5dbe0"/><text x="306" y="184">Kansas City, MO</text>
+              <circle cx="612" cy="470" r="3.5" fill="#d5dbe0"/><text x="560" y="462">Little Rock, AR</text>
+            </g>
+            <g id="rp-pins"></g>
+          </svg>
+          <div class="rp-tip" id="rp-tip"></div>
+          <div class="rp-legend">
+            <span class="lg"><i style="background:#1688ca"></i>Featured stop</span>
+            <span class="lg"><i style="background:#1688ca;opacity:.55"></i>Free to view</span>
+            <span class="lg"><i style="background:#fff;border:1.5px solid #babfc4;width:8px;height:8px"></i>Sign up to view</span>
+            <span class="lg"><i style="background:#eb5200;width:9px;height:9px;border-radius:2px;transform:rotate(45deg)"></i>511 alert</span>
+          </div>
+          <div class="rp-corridors">
+            <span>Along this route:</span>
+            <a href="https://truckerpath.com/locations/truck-stops/i-55/" target="_blank">I-55 truck stops</a>
+            <a href="https://truckerpath.com/locations/truck-stops/i-44/" target="_blank">I-44 truck stops</a>
+            <a href="https://truckerpath.com/locations/truck-stops/i-35/" target="_blank">I-35 truck stops</a>
+            <a href="https://truckerpath.com/locations/rest-area/i-44/" target="_blank">I-44 rest areas</a>
+          </div>
+        </div>
+
+        <!-- panel -->
+        <div class="rp-panel">
+          <div class="rp-tabs">
+            <button class="rp-tab" data-tab="restrictions">Restrictions <span class="n">6</span></button>
+            <button class="rp-tab" data-tab="places">Places along route <span class="n">1,047</span></button>
+            <button class="rp-tab" data-tab="roads">Road conditions <span class="n">14</span></button>
+          </div>
+
+          <!-- restrictions -->
+          <div class="rp-pane" id="rp-pane-restrictions">
+            <p class="tp-planner-note" style="margin:0 0 12px">Every low bridge and weight limit we know about on the car route, with how far in it is.</p>
+            <div class="rp-restr">
+              <div class="rp-restr-item clearance">
+                <img src="assets/planner/height.svg" alt="">
+                <div><div class="t">LOW CLEARANCE</div><h4>13 ft 2 in — US-67 S overpass</h4><div class="meta">Mile 143 · 4 in under a standard rig</div></div>
+              </div>
+              <div class="rp-restr-item weight">
+                <img src="assets/planner/weight.svg" alt="">
+                <div><div class="t">WEIGHT LIMIT</div><h4>40,000 lbs — County Rd 341 bridge</h4><div class="meta">Mile 201 · half a standard load</div></div>
+              </div>
+              <div class="rp-restr-item clearance">
+                <img src="assets/planner/height.svg" alt="">
+                <div><div class="t">LOW CLEARANCE</div><h4>12 ft 9 in — Railroad underpass, MO-185</h4><div class="meta">Mile 268 · 9 in under a standard rig</div></div>
+              </div>
+              <div class="rp-restr-item clearance">
+                <img src="assets/planner/height.svg" alt="">
+                <div><div class="t">LOW CLEARANCE</div><h4>13 ft 4 in — I-35 S exit ramp bridge</h4><div class="meta">Mile 640 · 2 in under a standard rig</div></div>
+              </div>
+              <div class="rp-restr-item weight">
+                <img src="assets/planner/weight.svg" alt="">
+                <div><div class="t">WEIGHT LIMIT</div><h4>56,000 lbs — Old US-77 river bridge</h4><div class="meta">Mile 712 · posted per axle pair</div></div>
+              </div>
+              <div class="rp-restr-item clearance">
+                <img src="assets/planner/height.svg" alt="">
+                <div><div class="t">LOW CLEARANCE</div><h4>12 ft 6 in — Downtown tunnel, TX-114</h4><div class="meta">Mile 903 · 12 in under a standard rig</div></div>
+              </div>
+            </div>
+            <div class="rp-status-note">The truck-safe routes that avoid these are calculated in the Trucker Path app. <a href="#" onclick="return false" style="color:var(--tpl-blue)">GET THE APP</a></div>
+          </div>
+
+          <!-- places -->
+          <div class="rp-pane on" id="rp-pane-places">
+            <div class="rp-chips" id="rp-chips">
+              <button class="rp-chip on" data-cat="all">All <b>1,047</b></button>
+              <button class="rp-chip" data-cat="truckstops">Truck stops <b>214</b></button>
+              <button class="rp-chip" data-cat="parking">Truck parking <b>96</b></button>
+              <button class="rp-chip" data-cat="diesel">Diesel stations <b>143</b></button>
+              <button class="rp-chip" data-cat="rest">Rest areas <b>38</b></button>
+              <button class="rp-chip" data-cat="hotels">Hotels <b>58</b></button>
+              <button class="rp-chip" data-cat="walmart">Walmart <b>22</b></button>
+              <button class="rp-chip" data-cat="repair">Repair <b>31</b></button>
+              <button class="rp-chip" data-cat="tires">Tires <b>14</b></button>
+              <button class="rp-chip" data-cat="wash">Wash <b>9</b></button>
+              <button class="rp-chip" data-cat="weigh">Weigh stations <b>12</b></button>
+              <button class="rp-chip" data-cat="scales">Scales <b>7</b></button>
+            </div>
+
+            <div id="rp-paid-card" class="rp-paid">
+                <div class="row1"><span class="rp-badge-ad">SPONSORED</span></div>
+                <h4>Pilot Travel Center — Effingham, IL</h4>
+                <div class="sub">Mile 168 · 1.2 mi off exit 160 · Open 24 hours</div>
+                <div class="rp-amen"><span>Diesel</span><span>Showers</span><span>120 parking spots</span><span>Wendy’s</span><span>4.5 ★ (1,204)</span></div>
+                <div class="rp-actions">
+                  <button class="tp-site-button tp-site-button_component tp-site-button_variant-primary" type="button">Check</button>
+                  <button class="tp-site-button tp-site-button_component tp-site-button_variant-secondary" type="button">Call</button>
+                </div>
+              </div>
+            <div id="rp-list"></div>
+          </div>
+
+          <!-- road conditions -->
+          <div class="rp-pane" id="rp-pane-roads">
+            <div class="rp-pills">
+              <div class="rp-pill alert"><b id="rp-n-closure">1</b>Closure</div>
+              <div class="rp-pill"><b id="rp-n-cons">4</b>Construction zones</div>
+              <div class="rp-pill"><b id="rp-n-inc">9</b>Incidents</div>
+            </div>
+            <p class="rp-src">From IL · MO · OK · TX state DOT 511 feeds · Updated 8:52 AM CT</p>
+            <div id="rp-alerts"></div>
+            <div class="rp-locked" id="rp-roads-lock">
+              <span class="lk">🔒</span>
+              <h5>13 more alerts along this route</h5>
+              <p>Construction, crashes and road closures for every state you cross — with how far into your route each one sits.</p>
+              <button class="tp-site-button tp-site-button_component tp-site-button_variant-primary js-signup">Sign up free</button>
+              <a class="js-app">or open in the Trucker Path app</a>
+            </div>
+            <div class="rp-status-note rp-camnote">📷 Live camera views along this route are in the Trucker Path app. <a href="#" onclick="return false" style="color:var(--tpl-blue)">GET THE APP</a></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="rp-disclaimer">About this data. This check assumes a standard rig — 13 ft 6 in, 80,000 lbs, 5 axles. Restriction points are reported and verified by Trucker Path drivers. Places shown are from the Trucker Path directory. Road condition events come from state DOT 511 feeds and are not a guarantee of what you will find on the road. Always confirm posted signage.</p>
+    </div>
+  </div>
+</section>
+
+<footer class=tp-site-footer><div class=tp-site-footer__inner><div class=tp-site-footer__grid><div class=tp-site-footer__column><h2>Services</h2><ul><li><a href="/services/search?service=truck-repair-near-me&amp;radius=50">Truck repair</a></li><li><a href="/services/search?service=truck-wash-near-me&amp;radius=50">Truck wash</a></li><li><a href="/services/search?service=truck-tires-near-me&amp;radius=50">Tire service</a></li><li><a href="/services/search?service=truck-stops&amp;radius=50">Truck stops</a></li><li><a href="/services/search?service=truck-parking-near-me&amp;radius=50">Truck parking</a></li><li><a href="/services/search?service=truck-scales-near-me&amp;radius=50">Scales</a></li><li><a href="/services/search?service=rest-area&amp;radius=50">Rest areas</a></li><li><a href="/services/search?service=diesel-stations-near-me&amp;radius=50">Fuel stops</a></li><li><a href="/services/search?service=walmarts-near-me-with-truck-parking&amp;radius=50">Walmart stores</a></li><li><a href="/services/search?service=hotels-near-me-with-truck-parking&amp;radius=50">Hotels</a></li><li><a href="/services/search?service=weigh-stations-near-me&amp;radius=50">Weigh stations</a></li></ul></div><div class=tp-site-footer__column><h2>For Drivers</h2><ul><li><a href="/trucker-path-app/truck-gps">Truck Navigation for Drivers</a></li><li><a href="/trucker-path-app">Over-the-Road Map</a></li><li><a href="https://truckloads.onelink.me/2573168296/cwgwebd1?utm_source=official_website&amp;utm_medium=web" target=_blank rel=noopener>Find Loads (Search Online)</a></li><li><a href="/trucker-path-app/diesel-station-near-me">Fuel Prices</a></li><li><a href="/trucker-path-app/truck-parking-near-me">Driver Community</a></li><li><a href="/insurance">Trucker Path Insurance</a></li><li><a href="/faq">Frequently Asked Questions</a></li><li><a href="/truck-route-planner">Map &amp; Routes <span class="tp-site-new-badge tp-site-new-badge--dark">NEW</span></a></li><li><a href="/compare">Compare Truck GPS</a></li></ul></div><div class=tp-site-footer__column><h2>For Fleets</h2><ul><li><a href="/navigation">Truck Navigation for Fleets</a></li><li><a href="/deals">Trucker Path Deals</a></li><li><a href="/reserved-parking"> Reserved Parking
+<span class="tp-site-new-badge tp-site-new-badge--dark">NEW</span></a></li><li><a href="https://truckerpath.com/fleet/eld">ELD Integrations</a></li></ul></div><div class=tp-site-footer__column><h2>For Brokers</h2><ul><li><a href="https://shipment.truckerpath.com/broker/loads/multiple-post" target=_blank rel=noopener>Post Freight</a></li><li><a href="https://shipment.truckerpath.com/broker/truck-capacity/find-trucks" target=_blank rel=noopener>Find Carriers</a></li><li><a href="https://shipment.truckerpath.com/broker/tools/capacity-ratio" target=_blank rel=noopener>Freight Market Data</a></li><li><a href="/for-brokerages">Trucker Path for Brokerages</a></li></ul></div><div class=tp-site-footer__column><h2>Company</h2><ul><li><a href="https://truckerpath.com/company/">Our Story</a></li><li><a href="https://truckerpath.com/company/contacts/">Contact us</a></li><li><a href="https://truckerpath.com/press/">Press Release</a></li><li><a href="https://truckerpath.com/blog/">Blog</a></li><li><a href="https://helpcenter.truckerpath.com/hc/en-us" target=_blank rel=noopener>Help Center</a></li><li><a href="https://truckerpath.com/company/careers/">Careers</a></li></ul></div><div class=tp-site-footer__column><h2>Partners</h2><ul><li><a href="https://truckerpath.com/company/partnerships/">Integration Partners</a></li><li><a href="/truckerpath-business">Local Business Partners</a></li></ul></div></div><div class=tp-site-footer__contact-row><div class=tp-site-footer__identity><a class=tp-site-footer__logo href="/" aria-label="Trucker Path home"><img src="assets/svg/truckerpath_horizontal_white.svg" alt="Trucker Path" /></a><div class=tp-site-footer__contact-details><a class=tp-site-footer__contact-item href="mailto:support@truckerpath.com" target=_blank><svg viewBox="0 0 24 24" aria-hidden=true><path d="M3 5.5h18v13H3v-13Zm1.6 1.6 7.4 5.7 7.4-5.7H4.6Zm14.8 9.8V9.2L12 14.8 4.6 9.2v7.7h14.8Z" /></svg><span>support@truckerpath.com</span></a><span class=tp-site-footer__contact-item><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 2.5a7 7 0 0 0-7 7c0 5.1 7 12 7 12s7-6.9 7-12a7 7 0 0 0-7-7Zm0 10a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z" /></svg><span>45 W Buchanan St. Phoenix, AZ 85003</span></span></div></div><div class=tp-site-footer__social aria-label="Trucker Path social media"><a href="https://x.com/TruckerPathApp" target=_blank rel=noopener aria-label=X><img src="assets/img/site-chrome/footer-x.png" width=24 height=24 alt="" loading=lazy decoding=async></a><a href="https://www.linkedin.com/company/trucker-path" target=_blank rel=noopener aria-label=LinkedIn><img src="assets/img/site-chrome/footer-linkedin.png" width=24 height=24 alt="" loading=lazy decoding=async></a><a href="https://www.youtube.com/@truckerpath" target=_blank rel=noopener aria-label=YouTube><img src="assets/img/site-chrome/footer-youtube.png" width=24 height=24 alt="" loading=lazy decoding=async></a><a href="https://www.facebook.com/TruckerPath/" target=_blank rel=noopener aria-label=Facebook><img src="assets/img/site-chrome/footer-facebook.png" width=24 height=24 alt="" loading=lazy decoding=async></a><a href="https://www.instagram.com/trucker.path/" target=_blank rel=noopener aria-label=Instagram><img src="assets/img/site-chrome/footer-instagram.png" width=24 height=24 alt="" loading=lazy decoding=async></a></div></div><div class=tp-site-footer__legal><span>Copyright &copy; 2026 Trucker Path Inc All rights reserved.</span><div class=tp-site-footer__policy-links><a href="/" class=termly-display-preferences>Cookie Preferences</a><span aria-hidden=true>·</span><a href="https://truckerpath.com/cookie-policy">Cookie Policy</a><span aria-hidden=true>·</span><a href="https://truckerpath.com/privacy-policy">Privacy Policy</a><span aria-hidden=true>·</span><a href="https://truckerpath.com/terms-of-service">Terms of Service</a></div></div></div></footer>
+
+<!-- ============ PROTOTYPE: signup modal ============ -->
+<div class="rp-modal" id="rp-modal" role="dialog" aria-modal="true">
+  <div class="dim"></div>
+  <div class="rp-sheet">
+    <button class="x" aria-label="Close">✕</button>
+    <h3>See every place on your route</h3>
+    <p class="lede">One free account unlocks all 1,047 places and every 511 alert on this route.</p>
+    <ul>
+      <li>All places along your route, with reviews</li>
+      <li>Road conditions for every state you cross</li>
+      <li>Save routes and stops</li>
+    </ul>
+    <button class="rp-btn-google">⬤&nbsp; Continue with Google</button>
+    <button class="rp-btn-email">SIGN UP WITH EMAIL</button>
+    <div class="tiny">Already have an account? <a href="#" onclick="return false">Log in</a> · Free, no credit card.</div>
+    <div class="tiny" style="margin-top:6px">Prefer your phone? <a href="#" onclick="return false">Get the Trucker Path app</a></div>
+  </div>
+</div>
+
+<!-- ============ PROTOTYPE: review toolbar（说明区，不上线） ============ -->
+<div class="rp-bar">
+  <span class="lbl">原型控制（不上线）</span>
+  <span class="seg" data-seg="role">
+    <button data-v="guest" class="on">未登录</button>
+    <button data-v="free">免费账号</button>
+    <button data-v="member">会员</button>
+  </span>
+  <span class="lbl">设备:</span>
+  <span class="seg">
+    <button id="rp-dev-phone">手机预览</button>
+    <button id="rp-dev-exit">退出手机</button>
+  </span>
+</div>
+
+<div class="rp-phone-wrap"><div class="rp-phone-frame"><iframe id="rp-iframe" title="phone preview"></iframe></div></div>
+
+<script src="prototype.js"></script>
+</body>
+</html>

@@ -1,0 +1,876 @@
+/* ==========================================================================
+   Truck Route Planner — page CSS (docs/truck-route-planner.md)
+
+   LAYER. This file owns only Planner-specific composition. Tokens, type roles,
+   the content rail, Button, Link, Icon and form controls come from the shared
+   Foundation (locations.css :root, site-design.css, components.site.*). Nothing
+   here defines a colour, a font size or a radius of its own: every value is a
+   --tpl-* / --tp-* variable or a Foundation class on the element.
+
+   SCOPE. Every selector lives under `.tp-planner`, so a loaded Planner asset
+   cannot restyle another surface.
+
+   SURFACES. A band is a full-width surface; its content sits in
+   `.tp-site-container`. Only three surfaces are used and none are invented:
+   white (default), `alt` (--tpl-surface-alt) and `dark` (--tpl-ink-deep).
+   ========================================================================== */
+
+.tp-planner {
+  /* Surface values the live page uses and the Foundation has no token for. They
+     are values from truckerpath.com/truck-route-planner/, kept here so the page
+     reads one place; nothing else on the site consumes them. */
+  --tp-planner-hero-end: #01142a;
+  --tp-planner-hero-glow: rgba(10, 149, 255, 0.34);
+  --tp-planner-dark-start: #0b1421;
+  --tp-planner-dark-end: #071019;
+  --tp-planner-dark-glow: rgba(10, 149, 255, 0.18);
+  --tp-planner-check-ink: #00121f;
+  --tp-planner-x-ink: #6b7885;
+  /* The live page's own section rhythm: one clamp for a band's vertical padding. */
+  --tp-planner-band-pad: clamp(48px, 5.2vw, 96px);
+  --tp-planner-stack-gap: clamp(32px, 3.6vw, 56px);
+
+  background: var(--tpl-white);
+  color: var(--tpl-ink);
+  font-family: var(--tpl-font-body);
+}
+
+/* Foundation controls (`.tp-site-input` is `width: 100%` plus padding and a
+   border) are written for border-box; this page does not inherit a global
+   reset, so it states one for its own subtree. Without it the inputs run past
+   the card they sit in. */
+.tp-planner *,
+.tp-planner *::before,
+.tp-planner *::after {
+  box-sizing: border-box;
+}
+
+/* Skip link: visible only while focused. */
+.tp-planner-skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 8px 14px;
+  border-radius: var(--tpl-radius);
+  background: var(--tpl-white);
+  color: var(--tpl-ink);
+  font-size: 14px;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.tp-planner-skip:focus-visible {
+  transform: none;
+  outline: 3px solid var(--tpl-blue-bright);
+  outline-offset: 2px;
+}
+
+/* ---- Type used by the page ----------------------------------------------- */
+
+/* Small uppercase label over a heading (hero, comparison, footer band). */
+.tp-planner-eyebrow {
+  margin: 0 0 14px;
+  color: var(--tpl-blue-bright);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tp-planner .tp-planner-h1 {
+  display: block;
+  margin: 0;
+  max-width: 15em;
+  font-size: clamp(31px, 4.1vw, 53px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -1px;
+  text-wrap: balance;
+}
+
+.tp-planner-h2 {
+  margin: 0;
+  color: var(--tpl-ink);
+  font-size: clamp(26px, 3.1vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* ---- Hero ---------------------------------------------------------------- */
+
+.tp-planner-hero {
+  /* The header turns solid past this element (`chromeHeroTarget`). The top
+     padding clears the fixed marketing header and its announcement bar. */
+  padding: 109px 0 clamp(56px, 5.6vw, 96px);
+  background:
+    radial-gradient(58% 92% at 50% 0%, var(--tp-planner-hero-glow) 0%, rgba(10, 149, 255, 0) 68%),
+    linear-gradient(180deg, var(--tpl-ink) 0%, var(--tp-planner-hero-end) 100%);
+  color: var(--tpl-white);
+}
+
+.tp-planner-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--tpl-on-dark-secondary);
+}
+.tp-planner-breadcrumb a {
+  color: var(--tpl-on-dark-secondary);
+  text-decoration: none;
+  transition: color var(--tpl-link-transition);
+}
+.tp-planner-breadcrumb a:hover,
+.tp-planner-breadcrumb a:focus-visible {
+  color: var(--tpl-white);
+  text-decoration: underline;
+}
+.tp-planner-breadcrumb [aria-current='page'] {
+  color: var(--tpl-white);
+  font-weight: 500;
+}
+.tp-planner-breadcrumb__sep {
+  color: var(--tpl-on-dark-faint);
+}
+
+.tp-planner-hero__grid {
+  display: grid;
+  gap: 40px;
+  align-items: start;
+}
+.tp-planner-hero__eyebrow {
+  font-size: 15px;
+}
+/* The island's components size themselves in `cqw`, written for a page-wide container
+   (the result page's frame is one). The island root is a size container of its own, so on
+   the landing page `cqw` would be a percentage of the 440px card column and the card's
+   padding would fall to its 18px floor instead of the 26px the live page has. Releasing the
+   container makes `cqw` the viewport's, which is what the live page's container is here. */
+.tp-planner [data-planner-island='landing-form'].tp-planner-island {
+  container-type: normal;
+}
+/* The live page's vertical white-to-72% fade, in place of the Foundation's diagonal
+   one (same class, same clipping, different stops). */
+.tp-planner-hero__copy .tp-planner-h1 {
+  background-image: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0.72) 100%);
+}
+.tp-planner-hero__intro {
+  margin: 22px 0 0;
+  max-width: 34em;
+  color: var(--tpl-on-dark-secondary);
+  font-size: 18px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+@media (min-width: 810px) {
+  /* The card is a fixed 440px column, as on the live page. Its width is what decides
+     whether the form's two fields sit side by side or stacked (each wants 210px). */
+  .tp-planner-hero__grid {
+    grid-template-columns: minmax(0, 1fr) 440px;
+    gap: clamp(24px, 3vw, 56px);
+  }
+}
+@media (max-width: 809px) {
+  .tp-planner-hero {
+    padding: 88px 0 56px;
+  }
+}
+
+/* ---- Cards --------------------------------------------------------------- */
+
+.tp-planner-card {
+  padding: 24px;
+  border: 1px solid var(--tpl-line);
+  border-radius: var(--tpl-radius);
+  background: var(--tpl-white);
+}
+/* The landing page's content cards (steps, what we check). */
+.tp-planner-tile {
+  padding: 22px 22px 24px;
+  border: 1px solid var(--tpl-line);
+  border-radius: 12px;
+  background: var(--tpl-white);
+  box-shadow: 0 2px 8px rgba(1, 25, 50, 0.07);
+}
+.tp-planner-card__title {
+  margin: 12px 0 6px;
+  color: var(--tpl-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+.tp-planner-card__body {
+  margin: 0;
+  color: var(--tpl-ink-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* The search form is the one card on the dark hero. */
+.tp-planner-card.tp-planner-hero__form {
+  padding: clamp(18px, 1.8vw, 26px);
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(1, 25, 50, 0.28);
+}
+
+.tp-planner-form {
+  display: grid;
+  gap: 20px;
+}
+.tp-planner-form__fields {
+  display: grid;
+  gap: 16px;
+}
+.tp-planner-form__submit {
+  width: 100%;
+}
+.tp-planner-form__free,
+.tp-planner-form__assumption {
+  margin: 0;
+  color: var(--tpl-ink-muted);
+}
+.tp-planner-form__assumption strong {
+  color: var(--tpl-ink);
+  font-weight: 600;
+}
+
+/* ---- Bands ---------------------------------------------------------------- */
+
+.tp-planner-band {
+  padding: var(--tp-planner-band-pad) 0;
+  background: var(--tpl-white);
+}
+.tp-planner-band_alt {
+  border-top: 1px solid var(--tpl-line);
+  background: var(--tpl-surface-alt);
+}
+.tp-planner-band_dark {
+  background:
+    radial-gradient(70% 100% at 50% 0%, var(--tp-planner-dark-glow) 0%, rgba(10, 149, 255, 0) 70%),
+    linear-gradient(180deg, var(--tp-planner-dark-start) 0%, var(--tp-planner-dark-end) 100%);
+  color: var(--tpl-white);
+}
+.tp-planner-band_foot {
+  padding: clamp(44px, 4.4vw, 64px) 0;
+  background: var(--tpl-ink-deep);
+  color: var(--tpl-white);
+}
+
+/* The content of a band sits on the live page's 1152px measure inside the 1200px rail:
+   a reading block narrower than the rail, which a page may do; the rail is untouched. */
+.tp-planner-band > .tp-site-container > * {
+  width: 100%;
+  max-width: 1152px;
+  margin-inline: auto;
+}
+
+.tp-planner-stack {
+  display: grid;
+  gap: var(--tp-planner-stack-gap);
+}
+.tp-planner-band_foot .tp-planner-stack {
+  gap: clamp(28px, 3vw, 40px);
+}
+
+.tp-planner-intro {
+  margin: 10px 0 clamp(20px, 2vw, 32px);
+  color: var(--tpl-ink-secondary);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.tp-planner-note {
+  margin: 0;
+  padding: 16px 20px;
+  border-left: 2px solid var(--tpl-blue);
+  border-radius: 0 6px 6px 0;
+  background: var(--tpl-blue-wash);
+  color: var(--tpl-ink-secondary);
+  font-size: 15px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.tp-planner-note strong,
+.tp-planner-disclaimer strong {
+  color: var(--tpl-ink);
+  font-weight: 600;
+}
+
+.tp-planner-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tp-planner-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--tpl-blue-wash);
+  color: var(--tpl-blue);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tp-planner-sign {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+.tp-planner-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-planner-points li {
+  padding: 20px 0;
+  border-top: 1px solid var(--tpl-line);
+  color: var(--tpl-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+/* ---- Comparison (dark) ---------------------------------------------------- */
+
+.tp-planner-comparison header {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+.tp-planner-on-dark {
+  color: var(--tpl-white);
+}
+.tp-planner-on-dark-muted {
+  margin: 16px 0 0;
+  color: var(--tpl-on-dark-secondary);
+  font-size: clamp(15px, 1.35vw, 18px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.tp-planner-comparison h2 {
+  margin: 0;
+}
+
+.tp-planner-compare {
+  display: grid;
+  gap: 16px;
+  margin-top: clamp(32px, 3.6vw, 56px);
+}
+@media (min-width: 810px) {
+  /* The "ours" column is the wider one, as on the live page. */
+  .tp-planner-compare {
+    grid-template-columns: minmax(0, 0.43fr) minmax(0, 0.57fr);
+    gap: clamp(14px, 1.4vw, 20px);
+  }
+}
+.tp-planner-compare__col {
+  display: flex;
+  flex-direction: column;
+  padding: 24px clamp(18px, 1.8vw, 26px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  opacity: 0.9;
+}
+.tp-planner-compare__col_ours {
+  position: relative;
+  overflow: hidden;
+  padding: 26px clamp(18px, 1.9vw, 27px) 24px;
+  border-color: rgba(24, 172, 246, 0.42);
+  background: linear-gradient(
+    160deg,
+    rgba(24, 172, 246, 0.17),
+    rgba(24, 172, 246, 0.05) 52%,
+    rgba(24, 172, 246, 0.016)
+  );
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34), 0 6px 26px rgba(24, 172, 246, 0.1);
+  opacity: 1;
+}
+.tp-planner-compare__source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: rgba(255, 255, 255, 0.38);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.tp-planner-compare__col_ours .tp-planner-compare__source {
+  color: var(--tpl-blue-bright);
+}
+.tp-planner-compare__col_ours .tp-planner-compare__source::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tpl-blue-bright);
+}
+.tp-planner-compare__verdict {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: clamp(17px, 1.55vw, 20px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+.tp-planner-compare__col_ours .tp-planner-compare__verdict {
+  color: var(--tpl-white);
+}
+.tp-planner-compare__col ul {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-planner-compare__col li {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.tp-planner-compare__col_ours li {
+  border-top-color: rgba(24, 172, 246, 0.18);
+}
+.tp-planner-compare__mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--tp-planner-x-ink);
+}
+.tp-planner-compare__mark .tp-site-icon {
+  width: 12px;
+  height: 12px;
+}
+.tp-planner-compare__col_ours .tp-planner-compare__mark {
+  border: 0;
+  background: var(--tpl-blue-bright);
+  color: var(--tp-planner-check-ink);
+}
+.tp-planner-compare__text {
+  display: block;
+  min-width: 0;
+  color: rgba(255, 255, 255, 0.38);
+  font-size: 14px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.tp-planner-compare__col_ours .tp-planner-compare__text {
+  color: var(--tpl-on-dark-secondary);
+}
+.tp-planner-compare__text strong {
+  display: block;
+  margin-bottom: 3px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.tp-planner-compare__col_ours .tp-planner-compare__text strong {
+  color: var(--tpl-white);
+}
+.tp-planner-compare__text > span {
+  display: block;
+}
+
+/* ---- Lanes ---------------------------------------------------------------- */
+
+.tp-planner-lanes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(272px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-planner-lane {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--tpl-line);
+  border-radius: 12px;
+  background: var(--tpl-white);
+  box-shadow: 0 2px 8px rgba(1, 25, 50, 0.07);
+  color: var(--tpl-ink);
+  text-decoration: none;
+  transition: border-color var(--tpl-link-transition);
+}
+.tp-planner-lane:hover,
+.tp-planner-lane:focus-visible {
+  border-color: var(--tpl-blue);
+}
+.tp-planner-lane:focus-visible {
+  outline: 3px solid var(--tpl-blue-bright);
+  outline-offset: 2px;
+}
+.tp-planner-lane__route {
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+}
+/* From (green) to (orange), joined by a dashed line. */
+.tp-planner-lane__track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 7px 0;
+}
+.tp-planner-lane__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.tp-planner-lane__dot_from {
+  background: var(--tpl-go);
+}
+.tp-planner-lane__dot_to {
+  background: var(--tpl-warn);
+}
+.tp-planner-lane__line {
+  flex: 1;
+  width: 0;
+  min-height: 14px;
+  margin: 4px 0;
+  border-left: 1px dashed var(--tpl-line);
+}
+.tp-planner-lane__cities {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.tp-planner-lane__cities > span {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tp-planner-lane__cta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--tpl-line);
+  color: var(--tpl-blue);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* ---- FAQ ------------------------------------------------------------------ */
+
+.tp-planner-faq {
+  margin: 26px 0 0;
+}
+.tp-planner-faq > div {
+  padding: 20px 0;
+  border-top: 1px solid var(--tpl-line);
+}
+.tp-planner-faq dt {
+  margin: 0;
+  color: var(--tpl-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+.tp-planner-faq dd {
+  margin: 8px 0 0;
+  color: var(--tpl-ink-secondary);
+  font-size: 15px;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+/* The account entry closes the FAQ list the way its rows are separated: the same hairline, the same 20px, and
+   nothing else of its own. The link is the shared renderer's, so type, colour and focus are not set here. */
+.tp-planner-account-entry {
+  margin: 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--tpl-line);
+}
+
+/* ---- Places + disclaimer (dark footer band) ------------------------------- */
+
+.tp-planner-foot__label {
+  font-size: 14px;
+}
+.tp-planner-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-planner-places__link {
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--tpl-on-dark-secondary);
+  font-size: 14px;
+  line-height: 22px;
+  text-decoration: none;
+  transition: color var(--tpl-link-transition);
+}
+.tp-planner-places__link:hover,
+.tp-planner-places__link:focus-visible {
+  color: var(--tpl-white);
+  text-decoration: underline;
+}
+.tp-planner-places__link:focus-visible {
+  outline: 3px solid var(--tpl-blue-bright);
+  outline-offset: 2px;
+}
+.tp-planner-disclaimer {
+  margin: 0;
+  width: 100%;
+  padding-top: clamp(20px, 2.2vw, 28px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.tp-planner-disclaimer strong {
+  color: var(--tpl-white);
+}
+
+/* ==========================================================================
+   Result page (/truck-route-planner/result)
+
+   The layout, ported from the front-widgets stylesheet. Above 900px the rail is a
+   456px column over the left of the screen and the map fills everything under it;
+   below 900px it is one stacked column in which the map is `order: 2`, between the
+   verdict and the restriction list. The 900px switch is a component-level
+   structural breakpoint (design-system §3.5), and it is the same number as
+   `--breakpoint-rail` in the island's stylesheet.
+
+   `--trp-rail-w` MUST equal `RAIL_WIDTH_PX` in account-web/src/planner/constants.ts:
+   the map pads its bounds by that width so no marker hides behind the rail.
+   ========================================================================== */
+
+.trp-frame {
+  --trp-rail-w: 456px;
+  /* The marketing header is fixed, so the frame reserves its height. */
+  --trp-top: calc(var(--tp-site-announcement-height, 0px) + var(--tp-site-header-height, 72px));
+  position: relative;
+  padding-top: var(--trp-top);
+  background: var(--tpl-surface-alt);
+  container-type: inline-size;
+}
+
+/* Sits at the very top of the page; the header treats it as the "hero" it is already past. */
+.trp-header-sentinel {
+  height: 0;
+}
+
+.trp-result-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+  background: var(--tpl-surface-alt);
+}
+
+/* Stacked: the rail's children are direct flex items of the main column. */
+.trp-rail {
+  display: contents;
+}
+
+.trp-map-layer {
+  order: 2;
+  min-width: 0;
+  height: min(45vh, 430px);
+  min-height: 260px;
+  margin-bottom: -12px;
+  overflow: hidden;
+  background: #e3ebf2;
+}
+
+.trp-form-slot {
+  display: contents;
+}
+
+@media (max-width: 899px) {
+  .trp-rail-sec-1 {
+    order: 1;
+    margin-inline: 16px;
+  }
+  .trp-rail-sec-3 {
+    order: 3;
+    margin-inline: 16px;
+  }
+  .trp-rail-sec-last {
+    order: 3;
+    margin: 0 16px 40px;
+  }
+}
+
+@media (min-width: 900px) {
+  .trp-frame {
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
+  }
+  .trp-result-main {
+    display: block;
+    position: relative;
+    height: 100%;
+    padding-top: 0;
+    overflow: hidden;
+  }
+  .trp-rail {
+    display: flex;
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 5;
+    flex-direction: column;
+    gap: 12px;
+    width: var(--trp-rail-w);
+    padding: 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-right: 1px solid var(--tpl-line);
+    background: var(--tpl-surface-alt);
+    box-shadow: 0 10px 15px -3px #0e132f0d, 0 4px 6px -4px #0e132f0d;
+    scrollbar-width: thin;
+  }
+  .trp-map-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    order: 0;
+    height: auto;
+    min-height: 0;
+    margin-bottom: 0;
+  }
+}
+
+/* ---- Rail parts the server draws -------------------------------------------- */
+
+.trp-back {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  color: var(--tpl-blue);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+}
+.trp-back:hover,
+.trp-back:focus-visible {
+  color: var(--tpl-blue-strong);
+  text-decoration: underline;
+}
+/* The registry has a right chevron only; a left-pointing one is the same glyph mirrored. */
+.trp-back__icon {
+  transform: scaleX(-1);
+}
+
+.trp-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--tpl-ink-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.trp-crumbs a {
+  color: var(--tpl-ink-muted);
+  text-decoration: none;
+}
+.trp-crumbs a:hover,
+.trp-crumbs a:focus-visible {
+  color: var(--tpl-ink);
+  text-decoration: underline;
+}
+.trp-crumbs [aria-current='page'] {
+  color: var(--tpl-ink);
+  font-weight: 500;
+}
+
+.trp-places {
+  padding: 16px;
+  border: 1px solid var(--tpl-line);
+  border-radius: var(--tpl-radius);
+  background: var(--tpl-white);
+}
+.trp-places__title {
+  margin: 0 0 12px;
+  color: var(--tpl-ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+.trp-places ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trp-places a {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.trp-disclaimer {
+  margin: 0;
+  padding: 0 4px;
+  color: var(--tpl-ink-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.trp-disclaimer strong {
+  color: var(--tpl-ink);
+  font-weight: 600;
+}

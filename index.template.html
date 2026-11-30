@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Truck Route Planner — Interactive Prototype | Trucker Path</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site-chrome.css">
+<link rel="stylesheet" href="assets/site-design.min.css">
+<link rel="stylesheet" href="assets/planner.css">
+<link rel="stylesheet" href="assets/planner-app.css">
+<link rel="stylesheet" href="assets/locations.min.css">
+<link rel="stylesheet" href="prototype.css">
+</head>
+<body class="tp-site-chrome tp-site-chrome--dark-hero" data-role="guest">
+
+<!--@HEADER@-->
+
+<!--@MAIN@-->
+
+<!-- ============ PROTOTYPE: result screen (new) ============ -->
+<section id="rp-result" hidden>
+  <div class="tp-planner-band">
+    <div class="tp-site-container tp-planner-stack">
+      <nav class="rp-crumb">
+        <a href="#" onclick="return false">Trucker Path</a> ›
+        <a href="#" onclick="return false">Truck Route Planner</a> ›
+        <b>Truck Route Check</b>
+        <a class="rp-back" id="rp-back">‹ Back to search</a>
+      </nav>
+
+      <div class="rp-head">
+        <div class="rp-io"><span class="rp-io-dot" style="width:8px;height:8px;border-radius:50%;background:var(--tpl-blue)"></span>
+          <div class="tp-site-field"><label class="tp-site-field__label" for="rp-origin">Start</label>
+          <input class="tp-site-input" id="rp-origin" type="text" value="Chicago, IL" autocomplete="off"></div>
+        </div>
+        <div class="rp-io"><span class="rp-io-dot" style="width:8px;height:8px;border-radius:50%;background:var(--tpl-warn)"></span>
+          <div class="tp-site-field"><label class="tp-site-field__label" for="rp-dest">Destination</label>
+          <input class="tp-site-input" id="rp-dest" type="text" value="Dallas, TX" autocomplete="off"></div>
+        </div>
+        <button class="tp-site-button tp-site-button_component tp-site-button_variant-primary" type="button" id="rp-recheck">Check this route</button>
+        <div class="rp-metric"><span id="rp-mi">947 mi</span><small>14 hr 30 min</small></div>
+        <p class="rp-rig">Checked against a <strong>standard rig</strong> — 13 ft 6 in tall, 80,000 lbs, 5 axles. Route shown is the car route with known restrictions flagged.</p>
+      </div>
+
+      <div class="rp-cols">
+        <!-- map -->
+        <div class="rp-map">
+          <svg id="rp-svg" viewBox="0 0 640 620" preserveAspectRatio="xMidYMid slice">
+            <rect width="640" height="620" fill="#edf1ee"/>
+            <path d="M0,120 C160,90 300,160 640,110" stroke="#e0e5e1" stroke-width="5" fill="none"/>
+            <path d="M60,620 C120,420 60,240 180,0" stroke="#e0e5e1" stroke-width="5" fill="none"/>
+            <path d="M640,420 C480,400 420,520 260,620" stroke="#e0e5e1" stroke-width="5" fill="none"/>
+            <path d="M0,300 C220,330 420,260 640,300" stroke="#e4e8e4" stroke-width="4" fill="none"/>
+            <path d="M340,0 C360,140 460,180 640,190" stroke="#e4e8e4" stroke-width="4" fill="none"/>
+            <!-- route: I-55 / I-44 / I-35 -->
+            <path d="M120,64 C140,140 120,200 190,248 C260,296 300,300 330,360 C356,412 400,436 452,486 C492,524 528,556 566,600"
+                  stroke="#1688ca" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <circle cx="120" cy="64" r="9" fill="#011932"/><circle cx="120" cy="64" r="4" fill="#fff"/>
+            <circle cx="566" cy="600" r="9" fill="#eb5200"/><circle cx="566" cy="600" r="4" fill="#fff"/>
+            <text x="136" y="56" font-family="Poppins" font-size="12" font-weight="600" fill="#011932">Chicago, IL</text>
+            <text x="440" y="618" font-family="Poppins" font-size="12" font-weight="600" fill="#011932">Dallas, TX</text>
+            <g font-family="Poppins" font-size="10.5" font-weight="600" fill="#525c66">
+              <text x="92" y="170">I-55</text>
+              <text x="256" y="322">I-44</text>
+              <text x="474" y="540">I-35</text>
+            </g>
+            <g font-family="Poppins" font-size="10" fill="#868f98">
+              <circle cx="238" cy="236" r="3.5" fill="#c3cdd2"/><text x="248" y="240">St. Louis, MO</text>
+              <circle cx="332" cy="356" r="3.5" fill="#c3cdd2"/><text x="342" y="360">Joplin, MO</text>
+              <circle cx="452" cy="490" r="3.5" fill="#c3cdd2"/><text x="462" y="494">Oklahoma City, OK</text>
+              <circle cx="296" cy="180" r="3.5" fill="#d5dbe0"/><text x="306" y="184">Kansas City, MO</text>
+              <circle cx="612" cy="470" r="3.5" fill="#d5dbe0"/><text x="560" y="462">Little Rock, AR</text>
+            </g>
+            <g id="rp-pins"></g>
+          </svg>
+          <div class="rp-tip" id="rp-tip"></div>
+          <div class="rp-legend">
+            <span class="lg"><i style="background:#1688ca"></i>Featured stop</span>
+            <span class="lg"><i style="background:#1688ca;opacity:.55"></i>Free to view</span>
+            <span class="lg"><i style="background:#fff;border:1.5px solid #babfc4;width:8px;height:8px"></i>Sign up to view</span>
+            <span class="lg"><i style="background:#eb5200;width:9px;height:9px;border-radius:2px;transform:rotate(45deg)"></i>511 alert</span>
+          </div>
+          <div class="rp-corridors">
+            <span>Along this route:</span>
+            <a href="https://truckerpath.com/locations/truck-stops/i-55/" target="_blank">I-55 truck stops</a>
+            <a href="https://truckerpath.com/locations/truck-stops/i-44/" target="_blank">I-44 truck stops</a>
+            <a href="https://truckerpath.com/locations/truck-stops/i-35/" target="_blank">I-35 truck stops</a>
+            <a href="https://truckerpath.com/locations/rest-area/i-44/" target="_blank">I-44 rest areas</a>
+          </div>
+        </div>
+
+        <!-- panel -->
+        <div class="rp-panel">
+          <div class="rp-tabs">
+            <button class="rp-tab" data-tab="restrictions">Restrictions <span class="n">6</span></button>
+            <button class="rp-tab" data-tab="places">Places along route <span class="n">1,047</span></button>
+            <button class="rp-tab" data-tab="roads">Road conditions <span class="n">14</span></button>
+          </div>
+
+          <!-- restrictions -->
+          <div class="rp-pane" id="rp-pane-restrictions">
+            <p class="tp-planner-note" style="margin:0 0 12px">Every low bridge and weight limit we know about on the car route, with how far in it is.</p>
+            <div class="rp-restr">
+              <div class="rp-restr-item clearance">
+                <img src="assets/planner/height.svg" alt="">
+                <div><div class="t">LOW CLEARANCE</div><h4>13 ft 2 in — US-67 S overpass</h4><div class="meta">Mile 143 · 4 in under a standard rig</div></div>
+              </div>
+              <div class="rp-restr-item weight">
+                <img src="assets/planner/weight.svg" alt="">
+                <div><div class="t">WEIGHT LIMIT</div><h4>40,000 lbs — County Rd 341 bridge</h4><div class="meta">Mile 201 · half a standard load</div></div>
+              </div>
+              <div class="rp-restr-item clearance">
+                <img src="assets/planner/height.svg" alt="">
+                <div><div class="t">LOW CLEARANCE</div><h4>12 ft 9 in — Railroad underpass, MO-185</h4><div class="meta">Mile 268 · 9 in under a standard rig</div></div>
+              </div>
+              <div class="rp-restr-item clearance">
+                <img src="assets/planner/height.svg" alt="">
+                <div><div class="t">LOW CLEARANCE</div><h4>13 ft 4 in — I-35 S exit ramp bridge</h4><div class="meta">Mile 640 · 2 in under a standard rig</div></div>
+              </div>
+              <div class="rp-restr-item weight">
+                <img src="assets/planner/weight.svg" alt="">
+                <div><div class="t">WEIGHT LIMIT</div><h4>56,000 lbs — Old US-77 river bridge</h4><div class="meta">Mile 712 · posted per axle pair</div></div>
+              </div>
+              <div class="rp-restr-item clearance">
+                <img src="assets/planner/height.svg" alt="">
+                <div><div class="t">LOW CLEARANCE</div><h4>12 ft 6 in — Downtown tunnel, TX-114</h4><div class="meta">Mile 903 · 12 in under a standard rig</div></div>
+              </div>
+            </div>
+            <div class="rp-status-note">The truck-safe routes that avoid these are calculated in the Trucker Path app. <a href="#" onclick="return false" style="color:var(--tpl-blue)">GET THE APP</a></div>
+          </div>
+
+          <!-- places -->
+          <div class="rp-pane on" id="rp-pane-places">
+            <div class="rp-chips" id="rp-chips">
+              <button class="rp-chip on" data-cat="all">All <b>1,047</b></button>
+              <button class="rp-chip" data-cat="truckstops">Truck stops <b>214</b></button>
+              <button class="rp-chip" data-cat="parking">Truck parking <b>96</b></button>
+              <button class="rp-chip" data-cat="diesel">Diesel stations <b>143</b></button>
+              <button class="rp-chip" data-cat="rest">Rest areas <b>38</b></button>
+              <button class="rp-chip" data-cat="hotels">Hotels <b>58</b></button>
+              <button class="rp-chip" data-cat="walmart">Walmart <b>22</b></button>
+              <button class="rp-chip" data-cat="repair">Repair <b>31</b></button>
+              <button class="rp-chip" data-cat="tires">Tires <b>14</b></button>
+              <button class="rp-chip" data-cat="wash">Wash <b>9</b></button>
+              <button class="rp-chip" data-cat="weigh">Weigh stations <b>12</b></button>
+              <button class="rp-chip" data-cat="scales">Scales <b>7</b></button>
+            </div>
+
+            <div id="rp-paid-card" class="rp-paid">
+                <div class="row1"><span class="rp-badge-ad">SPONSORED</span></div>
+                <h4>Pilot Travel Center — Effingham, IL</h4>
+                <div class="sub">Mile 168 · 1.2 mi off exit 160 · Open 24 hours</div>
+                <div class="rp-amen"><span>Diesel</span><span>Showers</span><span>120 parking spots</span><span>Wendy’s</span><span>4.5 ★ (1,204)</span></div>
+                <div class="rp-actions">
+                  <button class="tp-site-button tp-site-button_component tp-site-button_variant-primary" type="button">Check</button>
+                  <button class="tp-site-button tp-site-button_component tp-site-button_variant-secondary" type="button">Call</button>
+                </div>
+              </div>
+            <div id="rp-list"></div>
+          </div>
+
+          <!-- road conditions -->
+          <div class="rp-pane" id="rp-pane-roads">
+            <div class="rp-pills">
+              <div class="rp-pill alert"><b id="rp-n-closure">1</b>Closure</div>
+              <div class="rp-pill"><b id="rp-n-cons">4</b>Construction zones</div>
+              <div class="rp-pill"><b id="rp-n-inc">9</b>Incidents</div>
+            </div>
+            <p class="rp-src">From IL · MO · OK · TX state DOT 511 feeds · Updated 8:52 AM CT</p>
+            <div id="rp-alerts"></div>
+            <div class="rp-locked" id="rp-roads-lock">
+              <span class="lk">🔒</span>
+              <h5>13 more alerts along this route</h5>
+              <p>Construction, crashes and road closures for every state you cross — with how far into your route each one sits.</p>
+              <button class="tp-site-button tp-site-button_component tp-site-button_variant-primary js-signup">Sign up free</button>
+              <a class="js-app">or open in the Trucker Path app</a>
+            </div>
+            <div class="rp-status-note rp-camnote">📷 Live camera views along this route are in the Trucker Path app. <a href="#" onclick="return false" style="color:var(--tpl-blue)">GET THE APP</a></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="rp-disclaimer">About this data. This check assumes a standard rig — 13 ft 6 in, 80,000 lbs, 5 axles. Restriction points are reported and verified by Trucker Path drivers. Places shown are from the Trucker Path directory. Road condition events come from state DOT 511 feeds and are not a guarantee of what you will find on the road. Always confirm posted signage.</p>
+    </div>
+  </div>
+</section>
+
+<!--@FOOTER@-->
+
+<!-- ============ PROTOTYPE: signup modal ============ -->
+<div class="rp-modal" id="rp-modal" role="dialog" aria-modal="true">
+  <div class="dim"></div>
+  <div class="rp-sheet">
+    <button class="x" aria-label="Close">✕</button>
+    <h3>See every place on your route</h3>
+    <p class="lede">One free account unlocks all 1,047 places and every 511 alert on this route.</p>
+    <ul>
+      <li>All places along your route, with reviews</li>
+      <li>Road conditions for every state you cross</li>
+      <li>Save routes and stops</li>
+    </ul>
+    <button class="rp-btn-google">⬤&nbsp; Continue with Google</button>
+    <button class="rp-btn-email">SIGN UP WITH EMAIL</button>
+    <div class="tiny">Already have an account? <a href="#" onclick="return false">Log in</a> · Free, no credit card.</div>
+    <div class="tiny" style="margin-top:6px">Prefer your phone? <a href="#" onclick="return false">Get the Trucker Path app</a></div>
+  </div>
+</div>
+
+<!-- ============ PROTOTYPE: review toolbar（说明区，不上线） ============ -->
+<div class="rp-bar">
+  <span class="lbl">原型控制（不上线）</span>
+  <span class="seg" data-seg="role">
+    <button data-v="guest" class="on">未登录</button>
+    <button data-v="free">免费账号</button>
+    <button data-v="member">会员</button>
+  </span>
+  <span class="lbl">设备:</span>
+  <span class="seg">
+    <button id="rp-dev-phone">手机预览</button>
+    <button id="rp-dev-exit">退出手机</button>
+  </span>
+</div>
+
+<div class="rp-phone-wrap"><div class="rp-phone-frame"><iframe id="rp-iframe" title="phone preview"></iframe></div></div>
+
+<script src="prototype.js"></script>
+</body>
+</html>
