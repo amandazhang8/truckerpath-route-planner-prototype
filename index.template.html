@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/planner-app.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<link rel="stylesheet" href="prototype.css?v=20261130k">
+<link rel="stylesheet" href="prototype.css?v=20261130p">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero" data-role="guest">
 
@@ -66,28 +66,69 @@
         </div>
       </div>
 
-      <div class="rp-card" id="rp-restr-card">
-        <div class="rp-cardhead">
-          <p class="rp-eyebrow" style="margin:0">Restriction check</p>
-          <span class="rp-shownchip">5 of 7 shown</span>
-        </div>
-        <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Clearance margin under 6 in</h4><p>~85 mi from start · I-90 E</p></div><div class="rp-right"><b>13’10”</b><span class="rp-tight">Tight fit</span></div></div>
-        <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Clearance margin under 6 in</h4><p>~860 mi from start · 47A</p></div><div class="rp-right"><b>13’10”</b><span class="rp-tight">Tight fit</span></div></div>
-        <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Clearance margin under 6 in</h4><p>~860 mi from start · 47A</p></div><div class="rp-right"><b>13’9”</b><span class="rp-tight">Tight fit</span></div></div>
-        <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Clearance margin under 6 in</h4><p>~865 mi from start · 17A</p></div><div class="rp-right"><b>13’8”</b><span class="rp-tight">Tight fit</span></div></div>
-        <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Clearance margin under 6 in</h4><p>~870 mi from start · 17A</p></div><div class="rp-right"><b>13’6”</b><span class="rp-tight">Tight fit</span></div></div>
-        <div class="rp-morebanner">+2 more on this route, including 1 that stops a standard rig — see them in the Trucker Path app.</div>
+      <div class="rp-layers" role="tablist">
+        <button type="button" class="on" data-layer="restr">Restrictions</button>
+        <button type="button" data-layer="places">Places</button>
+        <button type="button" data-layer="roads">Road conditions</button>
       </div>
 
-      <div class="rp-morelinks">
-        <a href="#places" data-open-places>
-          <span><b>Places along this route</b><small>Truck stops, parking, fuel — 1,047 on this drive</small></span>
-          <span class="go">View</span>
-        </a>
-        <a href="511.html">
-          <span><b>Road conditions · 511</b><small>1 closure on I-80 near Bloomsburg, PA</small></span>
-          <span class="go">View</span>
-        </a>
+      <div class="rp-panel" data-panel="restr">
+        <div class="rp-restr-row rp-stop"><img src="assets/planner/height.svg" alt=""><div><h4>Won’t clear a standard rig</h4><p>0 mi · US-27</p></div><div class="rp-right"><b>13’1”</b><span class="rp-tight">Stops you</span></div></div>
+        <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Tight fit</h4><p>85 mi · I-90 E</p></div><div class="rp-right"><b>13’10”</b></div></div>
+        <div class="rp-morebanner">+5 more tight fits on this route.</div>
+      </div>
+
+      <div class="rp-panel" data-panel="places" hidden>
+        <div class="rp-chips">
+          <button class="rp-chip on" data-cat="truckstops" type="button">Truck stops</button>
+          <button class="rp-chip" data-cat="parking" type="button">Parking</button>
+          <button class="rp-chip" data-cat="diesel" type="button">Diesel</button>
+          <button class="rp-chip" data-cat="rest" type="button">Rest areas</button>
+          <button class="rp-chip" data-cat="weigh" type="button">Weigh</button>
+        </div>
+        <div id="rp-paid-card" class="rp-paid">
+          <span class="rp-badge-ad">SPONSORED</span>
+          <div class="rp-paid-id">
+            <span class="tpl-nearby-card__icon tpl-nearby-card__icon--brand"><img src="assets/locations/brand-icons/pilot.svg" alt=""></span>
+            <div><h4>Pilot — Effingham, IL</h4><p class="rp-paid-sub">1.2 mi off exit 160 · Open 24 hours</p></div>
+          </div>
+        </div>
+        <div id="rp-list"></div>
+        <div class="rp-morebanner rp-wall" id="rp-places-lock">
+          <p class="rp-morebanner-t"></p>
+          <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up free</button>
+          <button class="rp-btn-main rp-btn-sm js-pay" type="button">See with membership</button>
+        </div>
+      </div>
+
+      <div class="rp-panel" data-panel="roads" hidden>
+        <div class="rp-511-lead">
+          <b>I-80 east is closed</b>
+          <p>All lanes near Bloomsburg, PA, mile 242. Detour via SR-487. Updated 8:41 AM ET.</p>
+        </div>
+        <p class="rp-eyebrow">Cameras on this route</p>
+        <div class="rp-cams">
+          <button class="rp-cam" type="button" data-cam="bloomsburg">
+            <span class="rp-cam-pic"></span>
+            <span class="rp-cam-meta"><b>I-80 mm 242</b><span>Bloomsburg, PA · looking east</span></span>
+            <span class="rp-cam-gate rp-gate-guest">Sign up to watch</span>
+            <span class="rp-cam-gate rp-gate-free">Members watch live</span>
+            <span class="rp-cam-gate rp-gate-member">Live</span>
+          </button>
+          <button class="rp-cam" type="button" data-cam="joliet">
+            <span class="rp-cam-pic rp-cam-pic--2"></span>
+            <span class="rp-cam-meta"><b>I-80 exit 187</b><span>Joliet, IL · ramp</span></span>
+            <span class="rp-cam-gate rp-gate-guest">Sign up to watch</span>
+            <span class="rp-cam-gate rp-gate-free">Members watch live</span>
+            <span class="rp-cam-gate rp-gate-member">Live</span>
+          </button>
+        </div>
+        <div id="rp-alerts"></div>
+        <div class="rp-counts" hidden><b id="rp-n-closure"></b><b id="rp-n-cons"></b><b id="rp-n-inc"></b><b id="rp-roads-chip"></b></div>
+        <div class="rp-morebanner rp-wall" id="rp-roads-lock">
+          <p class="rp-morebanner-t">7 more alerts on this drive.</p>
+          <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up to see them</button>
+        </div>
       </div>
     </div>
   </div>
@@ -128,8 +169,8 @@
         <button class="rp-btn-call" type="button">Call</button>
       </div>
     </div>
-    <div id="rp-list"></div>
-    <div class="rp-morebanner rp-locked" id="rp-places-lock">
+    <div id="rp-list-page"></div>
+    <div class="rp-morebanner rp-locked">
       <p class="rp-morebanner-t">+211 more truck stops on this route — see them in the Trucker Path app,</p>
       <p>or create a free account to see every place right here.</p>
       <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up free</button>
@@ -158,6 +199,7 @@
     </ul>
     <button class="rp-btn-google">⬤&nbsp; Continue with Google</button>
     <button class="rp-btn-email">SIGN UP WITH EMAIL</button>
+    <button class="rp-btn-email js-pay-cta" hidden>See membership</button>
     <div class="tiny">Already have an account? <a href="#" onclick="return false">Log in</a> · Free, no credit card.</div>
     <div class="tiny" style="margin-top:6px">Prefer your phone? <a href="#" onclick="return false">Get the Trucker Path app</a></div>
   </div>
@@ -180,6 +222,6 @@
 
 <div class="rp-phone-wrap"><div class="rp-phone-frame"><iframe id="rp-iframe" title="phone preview"></iframe></div></div>
 
-<script src="prototype.js?v=20261130k"></script>
+<script src="prototype.js?v=20261130p"></script>
 </body>
 </html>

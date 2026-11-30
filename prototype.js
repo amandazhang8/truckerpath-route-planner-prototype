@@ -182,11 +182,9 @@
       var rows=ROWS[c.id]||[];
       var free=rows.filter(function(r){return !r.x}).length;
       var extra=rows.filter(function(r){return r.x}).length;
-      var cap;
-      if(role==='guest'){cap=(c.id===curCat||curCat==='all')?(free===1?'showing the first 1 free':(free>1?'showing the first '+free+' free':'none free to show')):'hidden';}
-      else{cap='showing all'}
-      sec.innerHTML='<div class="rp-sec-h"><img src="'+c.icon+'" alt=""><div><h4>'+c.label+'</h4><span class="cnt">'+cap+'</span></div></div>';
-      var showRows=rows.filter(function(r){return role!=='guest'||!r.x});
+      var showRows=rows.filter(function(r){return !r.x});
+      if(role==='member') showRows=rows.slice();
+      else if(role==='guest') showRows=showRows.slice(0,1);
       if(curCat!=='all'&&curCat!==c.id) showRows=[];
       showRows.forEach(function(r){
         var ic=placeIcon(c,r.n);
@@ -208,12 +206,12 @@
     });
     // header chip + lock copy follow current filter
     var c=catById(curCat)||{label:'places',count:1047};
-    var chip=$('#rp-places-chip');
-    if(chip) chip.textContent=(role==='guest')?('3 of '+c.count+' shown'):('all of '+c.count+' shown');
     var lock=$('#rp-places-lock');
     if(lock){
       var t=lock.querySelector('.rp-morebanner-t');
-      if(t) t.textContent='+'+(c.count-3)+' more '+(curCat==='all'?'places':c.label.toLowerCase())+' on this route — see them in the Trucker Path app,';
+      if(t) t.textContent=role==='guest'
+        ? 'Sign up to see the other '+(c.count-1)+' '+(curCat==='all'?'places':c.label.toLowerCase())+' on this route.'
+        : 'The rest of these '+(curCat==='all'?'places':c.label.toLowerCase())+' are for members.';
     }
     applyFilter(curCat);
     bindSignups();
@@ -241,13 +239,28 @@
     var lock=$('#rp-roads-lock');
     if(lock){
       var t=lock.querySelector('.rp-morebanner-t');
-      if(t) t.textContent='+'+(ALERTS.length-1)+' more alerts along this route — see them in the Trucker Path app,';
-      lock.style.display=(role==='guest')?'block':'none';
+      if(t) t.textContent=(ALERTS.length-1)+' more alerts on this drive — sign up to read them.';
     }
     bindSignups();
   }
 
-  var liveMap;
+  var liveMap, mapLayers={}, layer='restr';
+  function syncMapLayers(){
+    if(!liveMap||!mapLayers.restr) return;
+    ['restr','places','roads'].forEach(function(k){
+      var on=k===layer;
+      if(on&&!liveMap.hasLayer(mapLayers[k])) mapLayers[k].addTo(liveMap);
+      if(!on&&liveMap.hasLayer(mapLayers[k])) liveMap.removeLayer(mapLayers[k]);
+    });
+  }
+  function setLayer(id){
+    layer=id;
+    $$('.rp-layers button').forEach(function(b){b.classList.toggle('on',b.dataset.layer===id)});
+    $$('.rp-panel').forEach(function(p){p.hidden=p.dataset.panel!==id});
+    syncMapLayers();
+    var tabs=$('.rp-layers'), side=$('.rp-side');
+    if(tabs&&side) side.scrollTop=Math.max(0, tabs.offsetTop-8);
+  }
   function initMap(){
     var el=$('#rp-map'); if(!el||!window.L) return;
     if(!liveMap){
@@ -258,11 +271,21 @@
       streets.addTo(liveMap);
       var line=[[42.271,-89.094],[41.525,-88.082],[41.593,-87.347],[41.652,-83.538],[41.499,-81.694],[41.004,-76.455],[40.713,-74.006]];
       L.polyline(line,{color:'#1a73e8',weight:5,opacity:0.95}).addTo(liveMap);
-      function dot(ll,html){return L.marker(ll,{icon:L.divIcon({className:'rp-mdot',html:html,iconSize:[28,28],iconAnchor:[14,14]})}).addTo(liveMap)}
-      dot(line[0],'<i class="st"></i>');
-      dot([41.85,-87.95],'<i class="hz">13\'10"</i>');
-      dot(line[line.length-1],'<i class="en"></i>');
-      function fit(){liveMap.invalidateSize();liveMap.fitBounds(line,{paddingTopLeft:[520,60],paddingBottomRight:[40,40]})}
+      function dot(ll,html){return L.marker(ll,{icon:L.divIcon({className:'rp-mdot',html:html,iconSize:[28,28],iconAnchor:[14,14]})})}
+      L.marker(line[0],{icon:L.divIcon({className:'rp-mdot',html:'<i class="st"></i>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(liveMap);
+      L.marker(line[line.length-1],{icon:L.divIcon({className:'rp-mdot',html:'<i class="en"></i>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(liveMap);
+      mapLayers.restr=L.layerGroup([dot([41.85,-87.95],'<i class="hz">13\'1"</i>')]);
+      mapLayers.places=L.layerGroup([
+        dot([41.50,-88.15],'<i class="st"></i>'),
+        dot([41.58,-87.18],'<i class="st"></i>'),
+        dot([41.65,-83.54],'<i class="st"></i>')
+      ]);
+      mapLayers.roads=L.layerGroup([
+        dot([41.00,-76.46],'<i class="hz">Closed</i>'),
+        dot([41.52,-88.08],'<i class="hz">Cam</i>')
+      ]);
+      mapLayers.restr.addTo(liveMap);
+      function fit(){liveMap.invalidateSize();var w=liveMap.getSize().x;liveMap.fitBounds(line,w>700?{paddingTopLeft:[520,60],paddingBottomRight:[40,40]}:{padding:[28,28]})}
       fit();
       $$('.rp-maptype button').forEach(function(b){
         b.addEventListener('click',function(){
@@ -272,7 +295,7 @@
         });
       });
     }
-    setTimeout(function(){liveMap.invalidateSize();liveMap.fitBounds([[42.271,-89.094],[41.525,-88.082],[41.593,-87.347],[41.652,-83.538],[41.499,-81.694],[41.004,-76.455],[40.713,-74.006]],{paddingTopLeft:[520,60],paddingBottomRight:[40,40]})},80);
+    setTimeout(function(){if(!liveMap)return;liveMap.invalidateSize();var w=liveMap.getSize().x;liveMap.fitBounds([[42.271,-89.094],[40.713,-74.006]],w>700?{paddingTopLeft:[520,60],paddingBottomRight:[40,40]}:{padding:[28,28]})},80);
   }
 
   /* ---------- chips ---------- */
@@ -290,9 +313,24 @@
   }
 
   /* ---------- modal ---------- */
-  function openModal(){$('#rp-modal').classList.add('on')}
+  function openWall(kind){
+    var h=$('#rp-modal h3'), p=$('#rp-modal .lede');
+    $('#rp-modal').classList.toggle('is-pay', kind==='pay');
+    if(h&&p){
+      if(kind==='pay'){
+        h.textContent='Live cameras and the rest of the list are for members';
+        p.textContent='A membership opens every camera on this route, and the places past the free ones.';
+      }else{
+        h.textContent='Create a free account to keep going';
+        p.textContent='You can already see the closure and one place. A free account opens the other alerts and places. Live cameras stay with members.';
+      }
+    }
+    $('#rp-modal').classList.add('on');
+  }
+  function openModal(){openWall('signup')}
   function bindSignups(){
-    $$('.js-signup').forEach(function(b){b.onclick=openModal});
+    $$('.js-signup').forEach(function(b){b.onclick=function(){openWall('signup')}});
+    $$('.js-pay').forEach(function(b){b.onclick=function(){openWall('pay')}});
     $$('.js-app').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
   }
   function closeModal(){$('#rp-modal').classList.remove('on')}
@@ -320,7 +358,9 @@
     if(backPlaces)backPlaces.addEventListener('click',function(){showResult()});
     $$('[data-open-places]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();showPlaces()})});
     $$('.rp-chip').forEach(function(ch){ch.addEventListener('click',function(){setChip(ch.dataset.cat)})});
-    $$('.rp-opt-locked').forEach(function(b){b.addEventListener('click',openModal)});
+    $$('.rp-opt-locked').forEach(function(b){b.addEventListener('click',function(){openWall('pay')})});
+    $$('.rp-layers button').forEach(function(b){b.addEventListener('click',function(){setLayer(b.dataset.layer)})});
+    $$('.rp-cam').forEach(function(b){b.addEventListener('click',function(){if(role==='guest')openWall('signup');else if(role==='free')openWall('pay')})});
     $$('.tp-site-header a,.tp-site-header button').forEach(function(a){
       var txt=(a.textContent||'').trim().toLowerCase();
       if(txt==='log in'||txt==='sign up'){a.addEventListener('click',function(e){e.preventDefault();openModal()})}
@@ -338,10 +378,15 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$$('.rp-mininav button').forEach(function(x){x.classList.toggle('on',x.dataset.gotoCard===e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
     ['rp-restr-card','rp-places-card','rp-roads-card'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
     bindSignups();
-    $('#rp-dev-phone').addEventListener('click',function(){document.body.classList.add('rp-phone-mode');$('#rp-iframe').src=location.href.split('#')[0]});
+    $('#rp-dev-phone').addEventListener('click',function(){document.body.classList.add('rp-phone-mode');$('#rp-iframe').src=location.href});
     $('#rp-dev-exit').addEventListener('click',function(){document.body.classList.remove('rp-phone-mode')});
     setRole('guest');
-    if(location.hash==='#result')goResult('Lexington-Cliffbreakers Riverside, 700 W Riverside Blvd, Rockford, IL 61103, United States','New York, NY, United States');
+    function openHashed(){
+      if(location.hash==='#result'&&$('#rp-result').hidden)goResult('Lexington-Cliffbreakers Riverside, 700 W Riverside Blvd, Rockford, IL 61103, United States','New York, NY, United States');
+    }
+    openHashed();
+    window.addEventListener('hashchange',openHashed);
+    window.addEventListener('load',openHashed);
   });
 
   function showResult(){
