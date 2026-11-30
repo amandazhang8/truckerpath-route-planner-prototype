@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="assets/site-design.min.css">
 <link rel="stylesheet" href="assets/planner.css">
 <link rel="stylesheet" href="assets/planner-app.css">
-<link rel="stylesheet" href="prototype.css?v=20261130h">
+<link rel="stylesheet" href="prototype.css?v=20261130i">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero" data-role="guest">
 
@@ -291,46 +291,6 @@ aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320
       </div>
     </div>
 
-    <!-- card 3: map — desktop stage, mobile stays in this spot in the stack -->
-    <div class="rp-stage"><div class="rp-mapcard">
-      <svg viewBox="0 0 1180 480" preserveAspectRatio="xMidYMid slice">
-        <rect width="1180" height="480" fill="#e8f0e4"/>
-        <path d="M0,80 C400,60 800,90 1180,70" stroke="#dde7da" stroke-width="2" fill="none"/>
-        <path d="M0,240 C400,220 800,250 1180,230" stroke="#dde7da" stroke-width="2" fill="none"/>
-        <path d="M0,400 C400,380 800,410 1180,390" stroke="#dde7da" stroke-width="2" fill="none"/>
-        <path d="M200,0 C210,160 190,320 210,480" stroke="#dde7da" stroke-width="2" fill="none"/>
-        <path d="M560,0 C570,160 550,320 570,480" stroke="#dde7da" stroke-width="2" fill="none"/>
-        <path d="M880,0 C890,160 870,320 890,480" stroke="#dde7da" stroke-width="2" fill="none"/>
-        <g font-family="Poppins" font-size="15" fill="#aebcae" letter-spacing="2">
-          <text x="40" y="60">ILLINOIS</text><text x="300" y="52">INDIANA</text><text x="620" y="46">OHIO</text>
-          <text x="880" y="120">PENNSYLVANIA</text><text x="1060" y="80">NEW JERSEY</text>
-        </g>
-        <!-- route: Rockford -> Joliet -> Gary -> Toledo -> Cleveland -> Bloomsburg -> NYC -->
-        <path d="M80,190 C120,220 130,240 170,255 C240,285 280,255 330,240 C430,215 500,230 560,215 C640,195 700,205 760,190 C830,172 880,180 920,160 C970,140 1010,130 1080,105"
-              stroke="#4b8fd4" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <circle cx="80" cy="190" r="8" fill="#011932" stroke="#fff" stroke-width="3"/>
-        <circle cx="1080" cy="105" r="8" fill="#e25303" stroke="#fff" stroke-width="3"/>
-        <g font-family="Poppins" font-size="12.5" fill="#525c66">
-          <text x="30" y="172">Rockford, IL</text>
-          <text x="1092" y="95">New York, NY</text>
-          <text x="180" y="280">Joliet · I-80</text>
-          <text x="500" y="248">Toledo · I-80/90</text>
-          <text x="760" y="215">Cleveland</text>
-          <text x="840" y="150">Bloomsburg · I-80</text>
-        </g>
-        <g id="rp-pins"></g>
-      </svg>
-      <span class="rp-maptype"><b class="on">Map</b><span>Satellite</span></span>
-      <span class="rp-zoom"><button type="button">+</button><button type="button">−</button></span>
-      <div class="rp-tip" id="rp-tip"></div>
-      <div class="rp-legend">
-        <span class="lg"><i style="background:#1688ca"></i>Featured stop</span>
-        <span class="lg"><i style="background:#1688ca;opacity:.55"></i>Free to view</span>
-        <span class="lg"><i style="background:#fff;border:1.5px solid #babfc4;width:8px;height:8px"></i>Sign up to view</span>
-        <span class="lg"><i style="background:#eb5200;width:9px;height:9px;border-radius:2px;transform:rotate(45deg)"></i>511 alert</span>
-      </div>
-    </div></div>
-
     <!-- card 4: restriction check (live data shape, verbatim copy) -->
     <div class="rp-card" id="rp-restr-card">
       <div class="rp-cardhead">
@@ -368,8 +328,13 @@ aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320
 
       <div id="rp-paid-card" class="rp-paid">
         <span class="rp-badge-ad">SPONSORED</span>
-        <h4>Pilot Travel Center — Effingham, IL</h4>
-        <p class="rp-paid-sub">I-74 · 1.2 mi off exit 160 · Open 24 hours</p>
+        <div class="rp-paid-id">
+          <span class="tpl-nearby-card__icon tpl-nearby-card__icon--brand"><img src="assets/locations/brand-icons/pilot.svg" alt=""></span>
+          <div>
+            <h4>Pilot Travel Center — Effingham, IL</h4>
+            <p class="rp-paid-sub">I-74 · 1.2 mi off exit 160 · Open 24 hours</p>
+          </div>
+        </div>
         <div class="rp-amen"><span>Diesel</span><span>Showers</span><span>120 parking spots</span><span>Wendy’s</span><span>4.5 ★ (1,204)</span></div>
         <div class="rp-actions">
           <button class="rp-btn-check" type="button">Check</button>
@@ -419,6 +384,46 @@ aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320
 
     <p class="rp-about"><b>About this data.</b> This check assumes a standard rig — 13 ft 6 in, 80,000 lbs, 5 axles. <b>It shows the restrictions we know about on the car route — not a guarantee that no others exist, and not a truck-safe route.</b> Places come from the Trucker Path directory; road condition events come from state DOT 511 feeds. Always confirm posted signage on the road.</p>
     </div>
+    <!-- card 3: map — desktop stage, mobile stays in this spot in the stack -->
+    <div class="rp-stage"><div class="rp-mapcard">
+      <svg viewBox="0 0 1180 480" preserveAspectRatio="xMidYMid slice">
+        <rect width="1180" height="480" fill="#e8f0e4"/>
+        <path d="M0,80 C400,60 800,90 1180,70" stroke="#dde7da" stroke-width="2" fill="none"/>
+        <path d="M0,240 C400,220 800,250 1180,230" stroke="#dde7da" stroke-width="2" fill="none"/>
+        <path d="M0,400 C400,380 800,410 1180,390" stroke="#dde7da" stroke-width="2" fill="none"/>
+        <path d="M200,0 C210,160 190,320 210,480" stroke="#dde7da" stroke-width="2" fill="none"/>
+        <path d="M560,0 C570,160 550,320 570,480" stroke="#dde7da" stroke-width="2" fill="none"/>
+        <path d="M880,0 C890,160 870,320 890,480" stroke="#dde7da" stroke-width="2" fill="none"/>
+        <g font-family="Poppins" font-size="15" fill="#aebcae" letter-spacing="2">
+          <text x="40" y="60">ILLINOIS</text><text x="300" y="52">INDIANA</text><text x="620" y="46">OHIO</text>
+          <text x="880" y="120">PENNSYLVANIA</text><text x="1060" y="80">NEW JERSEY</text>
+        </g>
+        <!-- route: Rockford -> Joliet -> Gary -> Toledo -> Cleveland -> Bloomsburg -> NYC -->
+        <path d="M80,190 C120,220 130,240 170,255 C240,285 280,255 330,240 C430,215 500,230 560,215 C640,195 700,205 760,190 C830,172 880,180 920,160 C970,140 1010,130 1080,105"
+              stroke="#4b8fd4" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="80" cy="190" r="8" fill="#011932" stroke="#fff" stroke-width="3"/>
+        <circle cx="1080" cy="105" r="8" fill="#e25303" stroke="#fff" stroke-width="3"/>
+        <g font-family="Poppins" font-size="12.5" fill="#525c66">
+          <text x="30" y="172">Rockford, IL</text>
+          <text x="1092" y="95">New York, NY</text>
+          <text x="180" y="280">Joliet · I-80</text>
+          <text x="500" y="248">Toledo · I-80/90</text>
+          <text x="760" y="215">Cleveland</text>
+          <text x="840" y="150">Bloomsburg · I-80</text>
+        </g>
+        <g id="rp-pins"></g>
+      </svg>
+      <span class="rp-maptype"><b class="on">Map</b><span>Satellite</span></span>
+      <span class="rp-zoom"><button type="button">+</button><button type="button">−</button></span>
+      <div class="rp-tip" id="rp-tip"></div>
+      <div class="rp-legend">
+        <span class="lg"><i style="background:#1688ca"></i>Featured stop</span>
+        <span class="lg"><i style="background:#1688ca;opacity:.55"></i>Free to view</span>
+        <span class="lg"><i style="background:#fff;border:1.5px solid #babfc4;width:8px;height:8px"></i>Sign up to view</span>
+        <span class="lg"><i style="background:#eb5200;width:9px;height:9px;border-radius:2px;transform:rotate(45deg)"></i>511 alert</span>
+      </div>
+    </div></div>
+
     </div>
   </div>
 </section>
@@ -465,6 +470,6 @@ aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320
 
 <div class="rp-phone-wrap"><div class="rp-phone-frame"><iframe id="rp-iframe" title="phone preview"></iframe></div></div>
 
-<script src="prototype.js?v=20261130h"></script>
+<script src="prototype.js?v=20261130i"></script>
 </body>
 </html>

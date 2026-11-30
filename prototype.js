@@ -6,18 +6,31 @@
 
   /* ---------- sample data (placeholder, not real) ---------- */
   var CATS=[
-    {id:'truckstops',label:'Truck stops',count:214},
-    {id:'parking',label:'Truck parking',count:96},
-    {id:'diesel',label:'Diesel stations',count:143},
-    {id:'rest',label:'Rest areas',count:38},
-    {id:'hotels',label:'Hotels with truck parking',count:58},
-    {id:'walmart',label:'Walmarts with truck parking',count:22},
-    {id:'repair',label:'Truck repair',count:31},
-    {id:'tires',label:'Truck tires',count:14},
-    {id:'wash',label:'Truck wash',count:9},
-    {id:'weigh',label:'Weigh stations',count:12},
-    {id:'scales',label:'Scales',count:7}
+    {id:'truckstops',label:'Truck stops',count:214,icon:'assets/locations/type-icons/truck-stops.svg'},
+    {id:'parking',label:'Truck parking',count:96,icon:'assets/locations/type-icons/truck-parking.svg'},
+    {id:'diesel',label:'Diesel stations',count:143,icon:'assets/locations/type-icons/fuel-stops.svg'},
+    {id:'rest',label:'Rest areas',count:38,icon:'assets/locations/type-icons/rest-areas.svg'},
+    {id:'hotels',label:'Hotels with truck parking',count:58,icon:'assets/locations/type-icons/hotels.svg'},
+    {id:'walmart',label:'Walmarts with truck parking',count:22,icon:'assets/locations/type-icons/walmart-stores.svg'},
+    {id:'repair',label:'Truck repair',count:31,icon:'assets/locations/type-icons/repair-shops.svg'},
+    {id:'tires',label:'Truck tires',count:14,icon:'assets/locations/type-icons/tire-shops.svg'},
+    {id:'wash',label:'Truck wash',count:9,icon:'assets/locations/type-icons/truck-washes.svg'},
+    {id:'weigh',label:'Weigh stations',count:12,icon:'assets/locations/type-icons/weigh-stations.svg'},
+    {id:'scales',label:'Scales',count:7,icon:'assets/locations/type-icons/truck-scales.svg'}
   ];
+  /* Brand marks used on the live location cards. Type icon is the fallback. */
+  var BRANDS=[
+    [/love/i,'assets/locations/brand-icons/loves.svg'],
+    [/pilot/i,'assets/locations/brand-icons/pilot.svg'],
+    [/flying j/i,'assets/locations/brand-icons/flying_j.svg'],
+    [/^ta\b/i,'assets/locations/brand-icons/ta.svg'],
+    [/casey/i,'assets/locations/brand-icons/caseys.svg'],
+    [/petro/i,'assets/locations/brand-icons/petro.svg']
+  ];
+  function placeIcon(cat,name){
+    for(var i=0;i<BRANDS.length;i++) if(BRANDS[i][0].test(name)) return {src:BRANDS[i][1],brand:true};
+    return {src:cat.icon,brand:false};
+  }
   var ROWS={
     truckstops:[
       {n:'Love’s — Joliet, IL',m:'mi 65 · 0.8 mi off'},
@@ -172,14 +185,15 @@
       var cap;
       if(role==='guest'){cap=(c.id===curCat||curCat==='all')?(free===1?'showing the first 1 free':(free>1?'showing the first '+free+' free':'none free to show')):'hidden';}
       else{cap='showing all'}
-      var h='<div class="rp-sec-h"><h4>'+c.label+'</h4><span class="cnt">'+cap+'</span></div>';
-      sec.innerHTML=h;
+      sec.innerHTML='<div class="rp-sec-h"><img src="'+c.icon+'" alt=""><div><h4>'+c.label+'</h4><span class="cnt">'+cap+'</span></div></div>';
       var showRows=rows.filter(function(r){return role!=='guest'||!r.x});
       if(curCat!=='all'&&curCat!==c.id) showRows=[];
       showRows.forEach(function(r){
-        var d=document.createElement('div');
-        d.className='rp-row'+(r.x?' rp-extra':'');
-        d.innerHTML='<span class="nm">'+r.n+'</span><span class="meta">'+r.m+'</span>';
+        var ic=placeIcon(c,r.n);
+        var d=document.createElement('a');
+        d.href='#'; d.className='tpl-nearby-card'+(r.x?' rp-extra':'');
+        d.innerHTML='<span class="tpl-nearby-card__icon'+(ic.brand?' tpl-nearby-card__icon--brand':'')+'"><img src="'+ic.src+'" alt=""></span><span class="tpl-nearby-card__copy"><span class="tpl-nearby-card__name">'+r.n+'</span><span class="tpl-nearby-card__address">'+r.m+'</span></span>';
+        d.addEventListener('click',function(e){e.preventDefault()});
         sec.appendChild(d);
       });
       if(showRows.length){

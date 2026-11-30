@@ -1,0 +1,14 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="24" height="24" fill="#E6E8EC"/>
+<g id="POIs">
+<g id="Filter &#38; List View">
+<rect width="2200" height="248" transform="translate(-208 -80)" fill="white"/>
+<g id="ic_list_ta">
+<circle id="poi_bg" cx="12" cy="12" r="11" fill="white"/>
+<path id="boder" d="M12 0C15.1826 0 18.2349 1.26421 20.4854 3.51465C22.7358 5.76508 24 8.8174 24 12C24 18.6274 18.6274 24 12 24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0ZM12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2Z" fill="#ED593B"/>
+<path id="Vector 2" d="M19.3604 17H16.3604L15.8896 15.2305H13.5596L13 17H10L12.4805 10.0996H14L15.5996 6L19.3604 17ZM13.5703 13.9297H15.6504L14.6504 11.1602L13.5703 13.9297Z" fill="#ED593B"/>
+<path id="Vector 1" d="M6.42 6.04001L5.5 9.10001H7.94L5.7 16.99H8.68L11.26 9.10001H13.22L14.59 6.04001H6.42Z" fill="#007FBA"/>
+</g>
+</g>
+</g>
+</svg>
