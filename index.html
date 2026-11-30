@@ -261,12 +261,25 @@ aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320
       </button>
       <button class="rp-opt rp-opt-locked" type="button" data-goto="unlock">
         <span class="rp-opt-ic">🚚</span><span>Truck Route 1</span>
-        <span class="rp-opt-lock">🔒</span>
+        <span class="rp-opt-lock">🔒</span><small class="rp-opt-members">Members only</small>
       </button>
       <button class="rp-opt rp-opt-locked" type="button" data-goto="unlock">
         <span class="rp-opt-ic">🚚</span><span>Truck Route 2</span>
-        <span class="rp-opt-lock">🔒</span>
+        <span class="rp-opt-lock">🔒</span><small class="rp-opt-members">Members only</small>
       </button>
+    </div>
+
+    <button class="rp-btn-save" type="button" id="rp-save">Save route</button>
+
+    <!-- verdict card (current structure) -->
+    <div class="rp-verdict">
+      <div class="rp-verdict-head"><span class="rp-verdict-ic">⚠️</span><h4>This route won’t clear a standard rig</h4><span class="rp-verdict-chip">Won’t clear</span></div>
+      <p>The car route passes 1 overpass a standard rig cannot clear, and 6 more with less than 6 in of margin.</p>
+      <div class="rp-verdict-stats">
+        <div><b>1</b><span>block a standard rig</span></div>
+        <div><b>6</b><span>tight fit, 6 in margin or less</span></div>
+        <div><b>791 mi</b><span>car route distance</span></div>
+      </div>
     </div>
 
     <!-- card 3: map -->

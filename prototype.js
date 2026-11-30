@@ -277,6 +277,7 @@
       if(txt==='log in'||txt==='sign up'){a.addEventListener('click',function(e){e.preventDefault();openModal()})}
     });
     $$('.rp-bottombar .js-signup').forEach(function(b){b.addEventListener('click',openModal)});
+    $('#rp-save').addEventListener('click',openModal);
     $('#rp-modal .x').addEventListener('click',closeModal);
     $('#rp-modal .dim').addEventListener('click',closeModal);
     document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});

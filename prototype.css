@@ -3,6 +3,19 @@
 
 /* ====== Prototype additions — consumes live --tpl-* tokens only ====== */
 
+/* ---------- save route + verdict (current structure) ---------- */
+.rp-btn-save{width:100%;background:var(--tpl-white);border:1.5px solid var(--tpl-blue);color:var(--tpl-blue-strong);border-radius:10px;padding:13px;font-family:"Poppins",sans-serif;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:-8px 0 16px;cursor:pointer}
+.rp-verdict{background:var(--tpl-warn-wash,#fff2ec);border:1px solid #f5d5c8;border-radius:12px;padding:16px;margin-bottom:16px}
+.rp-verdict-head{display:flex;align-items:center;gap:9px;margin-bottom:6px;flex-wrap:wrap}
+.rp-verdict-head h4{font-size:15.5px;font-weight:600;color:#a03000;margin:0;flex:1;min-width:0}
+.rp-verdict-chip{background:#fff;border:1px solid #f0b9a3;border-radius:14px;padding:3px 10px;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#a03000;text-transform:uppercase;white-space:nowrap}
+.rp-verdict > p{font-size:13px;color:#7a3a20;margin:0 0 12px;line-height:1.5}
+.rp-verdict-stats{display:flex;gap:10px}
+.rp-verdict-stats > div{flex:1;background:#ffffff9c;border-radius:8px;padding:8px 10px}
+.rp-verdict-stats b{display:block;font-family:"Outfit","Poppins",sans-serif;font-size:19px;font-weight:700;color:#a03000;line-height:1.15}
+.rp-verdict-stats span{font-size:10.5px;color:#7a3a20;line-height:1.25;display:block}
+.rp-opt-members{font-size:11px;color:var(--tpl-blue);font-weight:600}
+
 /* ---------- result screen shell ---------- */
 .rp-result-body{max-width:1170px;margin:0 auto;padding:86px 24px 48px;background:var(--tpl-white)}
 .rp-backlink{display:inline-flex;align-items:center;gap:6px;margin:18px 0 6px;color:var(--tpl-blue);font-size:17px;font-weight:600;text-decoration:none;cursor:pointer}
@@ -199,4 +212,8 @@ body.rp-phone-mode > :not(.rp-phone-wrap):not(.rp-bar):not(.rp-modal){display:no
   .rp-modal{align-items:flex-end;padding:0}
   .rp-sheet{width:100%;border-radius:16px 16px 0 0;padding:22px 18px calc(20px + env(safe-area-inset-bottom));max-height:86vh;overflow-y:auto}
 }
+
+  /* map full-bleed like the live mobile page */
+  .rp-mapcard{margin-left:-14px;margin-right:-14px;border-radius:0;border-left:none;border-right:none}
+  .rp-btn-save{margin-top:2px}
 @media (min-width:810px){.rp-mininav,.rp-bottombar{display:none}}
