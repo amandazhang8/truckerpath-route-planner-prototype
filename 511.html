@@ -31,6 +31,15 @@
     ]}
   ]}
   </script>
+  <style>
+  .rp-511-jump{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+  .rp-511-jump a{border:1px solid var(--tpl-line-strong);border-radius:16px;padding:5px 13px;font-size:12.5px;color:var(--tpl-blue-strong);text-decoration:none}
+  .rp-511-note{font-size:12.5px;color:var(--tpl-ink-muted);margin:8px 0 0}
+  .rp-511-links{margin:0;padding-left:18px}
+  .rp-511-links li{font-size:14px;padding:3px 0}
+  .rp-511-links a{color:var(--tpl-blue)}
+  .rp-cam-pic--3{background:linear-gradient(180deg,#9db8cc 0%,#5f7d92 55%,#3b5364 100%)}
+  </style>
 </head>
 <body class="tp-site-chrome">
 <header class="tp-site-header js-tp-site-header"
@@ -208,7 +217,11 @@ aria-label="Close menu" tabindex=-1></button></header>
 
 
   <div class="rp-511-map" id="rp-511-map" aria-label="Route map with road condition markers"></div>
-  <div class="rp-511-mapnote">Every alert on this page, on the route. Tap a marker to jump to its update. <b>Live camera views and the moving map are in the Trucker Path app.</b></div>
+  <div class="rp-511-mapnote">Every alert on this page, on the route. Tap a marker to jump to its update. <b>Live camera views and the moving map are in the Trucker Path app.</b>
+  <div class="rp-511-jump">
+    <a href="#s-pa">Pennsylvania</a><a href="#s-il">Illinois</a><a href="#s-in">Indiana</a><a href="#s-oh">Ohio</a><a href="#s-nj">New Jersey</a>
+  </div>
+</div>
 
   <section class="rp-511 rp-511-std">
     <h2>How these alerts are standardized</h2>
@@ -216,7 +229,7 @@ aria-label="Close menu" tabindex=-1></button></header>
   </section>
 
   <section class="rp-511">
-    <h2>Pennsylvania</h2>
+    <h2 id="s-pe">Pennsylvania</h2>
     <p class="rp-511-sum">The only closure on the route is here. A width restriction is also posted near Stroudsburg.</p>
     <article class="rp-alert" id="al-pa-closed">
       <div class="t">ROAD CLOSED</div>
@@ -234,7 +247,7 @@ aria-label="Close menu" tabindex=-1></button></header>
   </section>
 
   <section class="rp-511">
-    <h2>Illinois</h2>
+    <h2 id="s-il">Illinois</h2>
     <p class="rp-511-sum">No closure. One crash on the shoulder and one ramp closed at Joliet.</p>
     <article class="rp-alert info">
       <div class="t">INCIDENT</div>
@@ -249,7 +262,7 @@ aria-label="Close menu" tabindex=-1></button></header>
   </section>
 
   <section class="rp-511">
-    <h2>Indiana</h2>
+    <h2 id="s-in">Indiana</h2>
     <p class="rp-511-sum">No closure. A lane restriction on the Toll Road.</p>
     <article class="rp-alert info">
       <div class="t">CONSTRUCTION</div>
@@ -259,7 +272,7 @@ aria-label="Close menu" tabindex=-1></button></header>
   </section>
 
   <section class="rp-511">
-    <h2>Ohio</h2>
+    <h2 id="s-oh">Ohio</h2>
     <p class="rp-511-sum">No closure. A stalled vehicle in the right lane, and an overnight work zone.</p>
     <article class="rp-alert info">
       <div class="t">INCIDENT</div>
@@ -274,7 +287,7 @@ aria-label="Close menu" tabindex=-1></button></header>
   </section>
 
   <section class="rp-511">
-    <h2>New Jersey</h2>
+    <h2 id="s-ne">New Jersey</h2>
     <p class="rp-511-sum">The approach to the George Washington Bridge is blocked.</p>
     <article class="rp-alert info">
       <div class="t">INCIDENT</div>
@@ -284,6 +297,42 @@ aria-label="Close menu" tabindex=-1></button></header>
   </section>
 
   <p class="rp-about"><b>About this data.</b> These events are what the state 511 feeds reported on this car route. They are not a truck-safe routing decision, and they are not a guarantee of what is on the road when you get there. Always confirm posted signage. Low bridges and weight limits for this same drive are on the <a href="index.html#result">route check</a>.</p>
+
+  <section class="rp-511">
+    <h2>Live cameras along this route</h2>
+    <div class="rp-cams">
+      <button class="rp-cam" type="button"><span class="rp-cam-pic"></span><span class="rp-cam-meta"><b>I-80 mm 242</b><span>Bloomsburg, PA · looking east</span></span><span class="rp-cam-gate">Live</span></button>
+      <button class="rp-cam" type="button"><span class="rp-cam-pic rp-cam-pic--2"></span><span class="rp-cam-meta"><b>I-80 exit 187</b><span>Joliet, IL · ramp</span></span><span class="rp-cam-gate">Live</span></button>
+      <button class="rp-cam" type="button"><span class="rp-cam-pic rp-cam-pic--3"></span><span class="rp-cam-meta"><b>I-80 mm 310</b><span>Near Toledo, OH · roadway</span></span><span class="rp-cam-gate">Live</span></button>
+    </div>
+    <p class="rp-511-note">Snapshot stills from state DOT cameras. Live streams and the moving map are in the <a href="#" onclick="return false">Trucker Path app</a>.</p>
+  </section>
+
+  <section class="rp-511">
+    <h2>Weather alerts in these states</h2>
+    <p class="rp-511-sum">National Weather Service warnings that touch this drive. Road-condition alerts above are the ones on the road; these are the forecast behind them.</p>
+    <article class="rp-alert info">
+      <div class="t">HIGH WIND WATCH</div>
+      <h3>Gusts to 55 mph — central Pennsylvania</h3>
+      <p>Sunday afternoon through Monday night. Empty trailers and doubles are the most exposed — the same profile Wyoming and Kansas close roads for.</p>
+    </article>
+    <article class="rp-alert info">
+      <div class="t">WINTER STORM WATCH</div>
+      <h3>6–10 in of snow — northern Indiana</h3>
+      <p>Saturday night into Sunday. expect the Indiana Toll Road feeds to move to snow-covered and packed-snow alerts as it develops.</p>
+    </article>
+  </section>
+
+  <section class="rp-511">
+    <h2>Related on Trucker Path</h2>
+    <p class="rp-511-sum">The same engine covers every state. Family pages this one sits in:</p>
+    <ul class="rp-511-links">
+      <li><a href="#" onclick="return false">Road conditions by state — all 50</a></li>
+      <li><a href="#" onclick="return false">I-80 road conditions, coast to coast</a></li>
+      <li><a href="#" onclick="return false">Low bridges and weight limits on this route</a></li>
+      <li><a href="https://truckerpath.com/locations/truck-stops/i-80/">Truck stops on I-80</a></li>
+    </ul>
+  </section>
 
   <section class="rp-511 rp-faq">
     <h2>Frequently asked questions</h2>
@@ -329,8 +378,8 @@ aria-label="Close menu" tabindex=-1></button></header>
   tag(at(45),'Toll','hz','al-in-toll');
   tag(at(310),'Slow','hz','al-oh-stall');
   tag(at(300),'Work','hz','al-oh-work');
-  tag(at(860),'Crash','hz','al-nj-gwb');
-  map.fitBounds(line,{padding:[30,30]});
+  tag(at(850),'Crash','hz','al-nj-gwb');
+  map.fitBounds(line,{padding:[40,90]});
   setTimeout(function(){map.invalidateSize()},100);
 })();
 </script>
