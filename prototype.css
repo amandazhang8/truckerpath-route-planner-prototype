@@ -382,3 +382,7 @@ body[data-role="free"] #rp-roads-lock,body[data-role="member"] #rp-roads-lock{di
 .rp-panel .rp-chips{overflow-x:auto}
 .rp-paid{width:100%;box-sizing:border-box}
 .rp-morebanner{width:100%;box-sizing:border-box}
+
+/* chips: single scrollable row, natural widths */
+.rp-panel .rp-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.rp-panel .rp-chip{flex:0 0 auto}
