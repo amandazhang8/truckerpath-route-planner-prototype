@@ -389,7 +389,7 @@
     $$('.rp-chip').forEach(function(ch){ch.addEventListener('click',function(){setChip(ch.dataset.cat)})});
     $$('.rp-opt-locked').forEach(function(b){b.addEventListener('click',function(){openWall('pay')})});
     $$('.rp-layers button').forEach(function(b){b.addEventListener('click',function(){setLayer(b.dataset.layer)})});
-    $$('.rp-cam').forEach(function(b){b.addEventListener('click',function(){if(role==='guest')openWall('signup');else if(role==='free')openWall('pay')})});
+    $$('.rp-cam').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();if(role==='guest')openWall('signup');else if(role==='free')openWall('pay')})});
     $$('.tp-site-header a,.tp-site-header button').forEach(function(a){
       var txt=(a.textContent||'').trim().toLowerCase();
       if(txt==='log in'||txt==='sign up'){a.addEventListener('click',function(e){e.preventDefault();openModal()})}
