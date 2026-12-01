@@ -111,7 +111,22 @@
   function setRole(r){
     role=r; document.body.setAttribute('data-role',r);
     $$('.rp-bar .seg[data-seg=role] button').forEach(function(b){b.classList.toggle('on',b.dataset.v===r)});
-    renderPlaces(); renderRoads();
+    renderPlaces(); renderRoads(); renderRestr();
+  }
+  function renderRestr(){
+    var panel=$('.rp-panel[data-panel=restr]'); if(!panel) return;
+    var rows=$$('.rp-panel[data-panel=restr] .rp-restr-row');
+    var visible=role==='guest'?5:rows.length;
+    rows.forEach(function(r,i){r.style.display=(role==='guest'&&i>=visible)?'none':''});
+    var lock=$('#rp-restr-lock');
+    if(lock){
+      var hiddenN=Math.max(0,7-visible);
+      var t=lock.querySelector('.rp-morebanner-t');
+      if(t) t.textContent=role==='guest'
+        ? '+'+hiddenN+' more tight fits on this route — sign up free to see them.'
+        : '';
+      lock.style.display=(role==='guest'&&hiddenN>0)?'block':'none';
+    }
   }
 
   /* ---------- map pins ---------- */
