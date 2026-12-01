@@ -347,8 +347,8 @@
     $('#rp-modal').classList.toggle('is-pay', kind==='pay');
     if(h&&p){
       if(kind==='pay'){
-        h.textContent='Live cameras and the rest of the list are for members';
-        p.textContent='A membership opens every camera on this route, and the places past the free ones.';
+        h.textContent='Truck-safe routes are part of membership';
+        p.textContent='The car route check is free. The routes that actually avoid these restrictions are calculated in the app — with your specs.';
       }else{
         h.textContent='Create a free account to keep going';
         p.textContent='You can already see the closure and one place. A free account opens the other alerts and places. Live cameras stay with members.';
@@ -389,7 +389,7 @@
     $$('.rp-chip').forEach(function(ch){ch.addEventListener('click',function(){setChip(ch.dataset.cat)})});
     $$('.rp-opt-locked').forEach(function(b){b.addEventListener('click',function(){openWall('pay')})});
     $$('.rp-layers button').forEach(function(b){b.addEventListener('click',function(){setLayer(b.dataset.layer)})});
-    $$('.rp-cam').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();if(role==='guest')openWall('signup');else if(role==='free')openWall('pay')})});
+    $$('.rp-cam').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault()})});
     $$('.tp-site-header a,.tp-site-header button').forEach(function(a){
       var txt=(a.textContent||'').trim().toLowerCase();
       if(txt==='log in'||txt==='sign up'){a.addEventListener('click',function(e){e.preventDefault();openModal()})}
