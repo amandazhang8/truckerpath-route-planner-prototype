@@ -5,14 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>I-80 road conditions, Rockford to New York — 511 | Trucker Path</title>
 <meta name="description" content="Road conditions on the car route from Rockford, Illinois to New York: one closure on I-80 near Bloomsburg, Pennsylvania, plus construction and incidents from Illinois, Indiana, Ohio, Pennsylvania and New Jersey 511 feeds.">
-<meta name="robots" content="noindex">
+<meta name="robots" content="index,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site-chrome.css">
 <link rel="stylesheet" href="assets/site-design.min.css">
 <link rel="stylesheet" href="assets/planner.css">
-<link rel="stylesheet" href="prototype.css?v=20261130p">
+<link rel="stylesheet" href="prototype.css?v=20261201f">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Trucker Path","item":"https://truckerpath.com/"},
+      {"@type":"ListItem","position":2,"name":"Truck Route Planner","item":"https://truckerpath.com/truck-route-planner/"},
+      {"@type":"ListItem","position":3,"name":"Road conditions, Rockford to New York"}]},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Is I-80 closed right now?","acceptedAnswer":{"@type":"Answer","text":"Yes — I-80 east is closed near Bloomsburg, Pennsylvania (milepost 242) after a crash. All lanes are closed and the posted detour is SR-487. Every other road on the Rockford to New York drive is open."},
+      {"@type":"ListItem","position":1,"name":"Is I-80 closed right now?"}},
+      {"@type":"Question","name":"Which 511 feeds does this page use?","acceptedAnswer":{"@type":"Answer","text":"The Illinois, Indiana, Ohio, Pennsylvania and New Jersey state DOT 511 feeds, read every 15 minutes. Each event is parsed into one standard alert type — Icy Road, Black Ice, Snow-covered, Slippery, Travel Not Advised and more — with a risk level from Caution to Severe, so the wording is the same no matter which state posted it."}},
+      {"@type":"Question","name":"Do truck-specific restrictions show up?","acceptedAnswer":{"@type":"Answer","text":"Yes. State postings that bind trucks — high-profile vehicle closures, weight-based wind restrictions, width limits and tiered storm bans — are kept and shown with what they mean for a standard 13 ft 6 in, 80,000 lbs rig."}},
+      {"@type":"Question","name":"How do I get road condition alerts for my own route?","acceptedAnswer":{"@type":"Answer","text":"Run your start and end points through the Trucker Path route check. It lists every 511 alert along your specific route, with how far into the drive each one sits, and the app reads them aloud while you drive."}},
+      {"@type":"Question","name":"Where can I park if a road closes?","acceptedAnswer":{"@type":"Answer","text":"Every closure on this page links the truck parking nearest to it. Near the Bloomsburg closure, Trucker Path lists truck stops and paid lots along I-80 in Pennsylvania."}}
+    ]}
+  ]}
+  </script>
 </head>
 <body class="tp-site-chrome">
 <header class="tp-site-header js-tp-site-header"
@@ -188,6 +204,11 @@ aria-label="Close menu" tabindex=-1></button></header>
     <div class="rp-pill"><b>3</b>Incidents</div>
   </div>
 
+  <section class="rp-511 rp-511-std">
+    <h2>How these alerts are standardized</h2>
+    <p>Every state DOT writes road conditions its own way, so the same storm reads as three different warnings in three states. Trucker Path parses each state 511 feed and maps every event to one standard alert type — <b>Icy Road, Black Ice, Snow-covered, Packed Snow, Drifted Snow, Slushy Road, Slippery Road, Travel Not Advised</b> — and scores it on one risk scale from <b>Caution</b> to <b>Severe</b>. Postings that bind trucks, like weight-based wind closures and tiered storm bans, are kept and translated into what they mean for a 13 ft 6 in, 80,000 lbs rig.</p>
+  </section>
+
   <section class="rp-511">
     <h2>Pennsylvania</h2>
     <p class="rp-511-sum">The only closure on the route is here. A width restriction is also posted near Stroudsburg.</p>
@@ -201,6 +222,9 @@ aria-label="Close menu" tabindex=-1></button></header>
       <h3>I-80 E — width restriction 12 ft near Stroudsburg</h3>
       <p>A standard rig is 8 ft 6 in wide. 12 ft still clears, but the restriction is posted. Updated yesterday.</p>
     </article>
+    <div class="rp-511-park">
+      <b>Stopped by the closure?</b> Truck stops and paid lots near Bloomsburg are on the map below — <a href="https://truckerpath.com/locations/truck-parking-near-me/pennsylvania/">truck parking in Pennsylvania</a>, <a href="https://truckerpath.com/locations/truck-stops/i-80/">truck stops on I-80</a>.
+    </div>
   </section>
 
   <section class="rp-511">
@@ -254,6 +278,27 @@ aria-label="Close menu" tabindex=-1></button></header>
   </section>
 
   <p class="rp-about"><b>About this data.</b> These events are what the state 511 feeds reported on this car route. They are not a truck-safe routing decision, and they are not a guarantee of what is on the road when you get there. Always confirm posted signage. Low bridges and weight limits for this same drive are on the <a href="index.html#result">route check</a>.</p>
+
+  <section class="rp-511 rp-faq">
+    <h2>Frequently asked questions</h2>
+    <h3>Is I-80 closed right now?</h3>
+    <p>Yes — I-80 east is closed near Bloomsburg, Pennsylvania (milepost 242) after a crash. All lanes are closed; the posted detour is SR-487. Everything else on the Rockford to New York drive is open.</p>
+    <h3>Which 511 feeds does this page use?</h3>
+    <p>The Illinois, Indiana, Ohio, Pennsylvania and New Jersey state DOT 511 feeds, read every 15 minutes and standardized into one alert format with a Caution-to-Severe risk level.</p>
+    <h3>Do truck-specific restrictions show up?</h3>
+    <p>Yes — high-profile vehicle closures, weight-based wind restrictions, width limits and tiered storm bans are kept and translated for a standard 13 ft 6 in, 80,000 lbs rig.</p>
+    <h3>How do I get alerts for my own route?</h3>
+    <p>Run your start and end points through the <a href="https://truckerpath.com/truck-route-planner/">Trucker Path truck route planner</a>. It lists every 511 alert along your route with the mile it sits at, and the app keeps checking and reads alerts aloud while you drive.</p>
+    <h3>Where can I park if a road closes?</h3>
+    <p>Trucker Path lists <a href="https://truckerpath.com/locations/truck-parking-near-me/">truck parking</a> at every closure, including reservable spots when a storm shuts a corridor.</p>
+  </section>
+
+  <div class="rp-511-cta">
+    <b>Check your own route</b>
+    <p>Run any start and end point through the route check: truck restrictions, places along the way and road conditions, with how far into the drive each one sits.</p>
+    <a class="rp-btn-main rp-btn-sm" href="https://truckerpath.com/truck-route-planner/">Open the route planner</a>
+  </div>
+
 </main>
 
 <footer class=tp-site-footer><div class=tp-site-footer__inner><div class=tp-site-footer__grid><div class=tp-site-footer__column><h2>Services</h2><ul><li><a href="/services/search?service=truck-repair-near-me&amp;radius=50">Truck repair</a></li><li><a href="/services/search?service=truck-wash-near-me&amp;radius=50">Truck wash</a></li><li><a href="/services/search?service=truck-tires-near-me&amp;radius=50">Tire service</a></li><li><a href="/services/search?service=truck-stops&amp;radius=50">Truck stops</a></li><li><a href="/services/search?service=truck-parking-near-me&amp;radius=50">Truck parking</a></li><li><a href="/services/search?service=truck-scales-near-me&amp;radius=50">Scales</a></li><li><a href="/services/search?service=rest-area&amp;radius=50">Rest areas</a></li><li><a href="/services/search?service=diesel-stations-near-me&amp;radius=50">Fuel stops</a></li><li><a href="/services/search?service=walmarts-near-me-with-truck-parking&amp;radius=50">Walmart stores</a></li><li><a href="/services/search?service=hotels-near-me-with-truck-parking&amp;radius=50">Hotels</a></li><li><a href="/services/search?service=weigh-stations-near-me&amp;radius=50">Weigh stations</a></li></ul></div><div class=tp-site-footer__column><h2>For Drivers</h2><ul><li><a href="/trucker-path-app/truck-gps">Truck Navigation for Drivers</a></li><li><a href="/trucker-path-app">Over-the-Road Map</a></li><li><a href="https://truckloads.onelink.me/2573168296/cwgwebd1?utm_source=official_website&amp;utm_medium=web" target=_blank rel=noopener>Find Loads (Search Online)</a></li><li><a href="/trucker-path-app/diesel-station-near-me">Fuel Prices</a></li><li><a href="/trucker-path-app/truck-parking-near-me">Driver Community</a></li><li><a href="/insurance">Trucker Path Insurance</a></li><li><a href="/faq">Frequently Asked Questions</a></li><li><a href="/truck-route-planner">Map &amp; Routes <span class="tp-site-new-badge tp-site-new-badge--dark">NEW</span></a></li><li><a href="/compare">Compare Truck GPS</a></li></ul></div><div class=tp-site-footer__column><h2>For Fleets</h2><ul><li><a href="/navigation">Truck Navigation for Fleets</a></li><li><a href="/deals">Trucker Path Deals</a></li><li><a href="/reserved-parking"> Reserved Parking
