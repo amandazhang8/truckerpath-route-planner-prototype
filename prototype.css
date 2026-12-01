@@ -335,3 +335,38 @@ body[data-role="free"] #rp-roads-lock,body[data-role="member"] #rp-roads-lock{di
 .rp-511 h3{font-size:16px;font-weight:600;margin:0 0 4px}
 .rp-511 .rp-alert p{margin:0;font-size:13.5px;color:var(--tpl-ink-secondary)}
 .rp-about a{color:var(--tpl-blue);font-weight:600;text-decoration:none}
+
+/* ====== 2026-12-01 review round: results first, show-all gate, tighter type ====== */
+/* rail: results (layers) on top, meta cards below; rail scrolls its own column */
+.rp-side{display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.rp-layers{position:sticky;top:0;z-index:5;margin:0 0 2px}
+.rp-layers button{padding:9px 10px;font-size:13px}
+.rp-panel{margin:0}
+.rp-chip{font-size:12px;padding:4px 11px}
+.rp-eyebrow{font-size:11px;margin-bottom:10px}
+.rp-card{padding:16px 16px 14px;margin-bottom:0}
+.rp-card .rp-eyebrow{margin-bottom:10px}
+.rp-input{font-size:15px;padding:12px 14px 12px 38px}
+.rp-btn-main{font-size:15px;padding:12px}
+.rp-caption{font-size:12.5px}
+.rp-backlink{font-size:14px;margin:12px 0 2px}
+.rp-crumb{font-size:12px;margin-bottom:12px}
+.rp-morebanner{font-size:13px;padding:12px 14px;line-height:1.45}
+.rp-morebanner-s{font-size:12px;color:var(--tpl-go-text);opacity:.85;margin:2px 0 10px}
+.rp-morebanner .rp-btn-sm{padding:9px 18px;font-size:13px;margin-top:6px}
+.rp-verdict-head h4{font-size:14.5px}
+.rp-verdict > p{font-size:12.5px}
+.rp-verdict-stats b{font-size:17px}
+.rp-verdict-stats span{font-size:10px}
+.rp-restr-row h4{font-size:14px}
+.rp-restr-row p{font-size:12.5px}
+.rp-right b{font-size:18px}
+.rp-opt span{font-size:13px}
+.rp-opt-time{font-size:18px}
+.rp-btn-save{font-size:12.5px;padding:11px;margin:0 0 0 0}
+/* muted locked rows (all points visible, details gated) */
+.tpl-nearby-card.rp-row-locked{opacity:.62;background:var(--tpl-surface-alt)}
+.tpl-nearby-card.rp-row-locked .tpl-nearby-card__name{color:var(--tpl-ink-secondary)}
+.rp-row-lock{margin-left:auto;align-self:center;font-size:12px;opacity:.7}
+/* map dots for every place */
+.rp-mdot .pp{display:block;width:9px;height:9px;border-radius:50%;background:#1688ca;opacity:.55;box-shadow:0 0 0 3px rgba(22,136,202,.15)}

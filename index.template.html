@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/planner-app.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<link rel="stylesheet" href="prototype.css?v=20261130p">
+<link rel="stylesheet" href="prototype.css?v=20261201a">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero" data-role="guest">
 
@@ -30,6 +30,72 @@
     <div class="rp-side">
       <a class="rp-backlink" id="rp-back">‹ Back to search</a>
       <nav class="rp-crumb">Trucker Path <span>›</span> Truck Route Planner <span>›</span> <b>Truck Route Check</b></nav>
+
+      <div class="rp-layers" role="tablist">
+        <button type="button" class="on" data-layer="restr">Restrictions</button>
+        <button type="button" data-layer="places">Places</button>
+        <button type="button" data-layer="roads">Road conditions</button>
+      </div>
+
+      <div class="rp-panel" data-panel="restr">
+        <div class="rp-restr-row rp-stop"><img src="assets/planner/height.svg" alt=""><div><h4>Won’t clear a standard rig</h4><p>0 mi · US-27</p></div><div class="rp-right"><b>13’1”</b><span class="rp-tight">Stops you</span></div></div>
+        <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Tight fit</h4><p>85 mi · I-90 E</p></div><div class="rp-right"><b>13’10”</b></div></div>
+        <div class="rp-morebanner">+5 more tight fits on this route.</div>
+      </div>
+
+      <div class="rp-panel" data-panel="places" hidden>
+        <div class="rp-chips">
+          <button class="rp-chip on" data-cat="truckstops" type="button">Truck stops</button>
+          <button class="rp-chip" data-cat="parking" type="button">Parking</button>
+          <button class="rp-chip" data-cat="diesel" type="button">Diesel</button>
+          <button class="rp-chip" data-cat="rest" type="button">Rest areas</button>
+          <button class="rp-chip" data-cat="weigh" type="button">Weigh</button>
+        </div>
+        <div id="rp-paid-card" class="rp-paid">
+          <span class="rp-badge-ad">SPONSORED</span>
+          <div class="rp-paid-id">
+            <span class="tpl-nearby-card__icon tpl-nearby-card__icon--brand"><img src="assets/locations/brand-icons/pilot.svg" alt=""></span>
+            <div><h4>Pilot — Effingham, IL</h4><p class="rp-paid-sub">1.2 mi off exit 160 · Open 24 hours</p></div>
+          </div>
+        </div>
+        <div id="rp-list"></div>
+        <div class="rp-morebanner rp-wall" id="rp-places-lock">
+          <p class="rp-morebanner-t"></p>
+          <p class="rp-morebanner-s">Every place on this route is on the map and in this list. A free account opens details, reviews and amenities — live cameras stay with members.</p>
+          <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up free</button>
+          <button class="rp-btn-main rp-btn-sm js-pay" type="button">See with membership</button>
+        </div>
+      </div>
+
+      <div class="rp-panel" data-panel="roads" hidden>
+        <div class="rp-511-lead">
+          <b>I-80 east is closed</b>
+          <p>All lanes near Bloomsburg, PA, mile 242. Detour via SR-487. Updated 8:41 AM ET.</p>
+        </div>
+        <p class="rp-eyebrow">Cameras on this route</p>
+        <div class="rp-cams">
+          <button class="rp-cam" type="button" data-cam="bloomsburg">
+            <span class="rp-cam-pic"></span>
+            <span class="rp-cam-meta"><b>I-80 mm 242</b><span>Bloomsburg, PA · looking east</span></span>
+            <span class="rp-cam-gate rp-gate-guest">Sign up to watch</span>
+            <span class="rp-cam-gate rp-gate-free">Members watch live</span>
+            <span class="rp-cam-gate rp-gate-member">Live</span>
+          </button>
+          <button class="rp-cam" type="button" data-cam="joliet">
+            <span class="rp-cam-pic rp-cam-pic--2"></span>
+            <span class="rp-cam-meta"><b>I-80 exit 187</b><span>Joliet, IL · ramp</span></span>
+            <span class="rp-cam-gate rp-gate-guest">Sign up to watch</span>
+            <span class="rp-cam-gate rp-gate-free">Members watch live</span>
+            <span class="rp-cam-gate rp-gate-member">Live</span>
+          </button>
+        </div>
+        <div id="rp-alerts"></div>
+        <div class="rp-counts" hidden><b id="rp-n-closure"></b><b id="rp-n-cons"></b><b id="rp-n-inc"></b><b id="rp-roads-chip"></b></div>
+        <div class="rp-morebanner rp-wall" id="rp-roads-lock">
+          <p class="rp-morebanner-t">7 more alerts on this drive.</p>
+          <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up to see them</button>
+        </div>
+      </div>
 
       <div class="rp-card rp-check">
         <p class="rp-eyebrow">Truck Route Check</p>
@@ -66,70 +132,6 @@
         </div>
       </div>
 
-      <div class="rp-layers" role="tablist">
-        <button type="button" class="on" data-layer="restr">Restrictions</button>
-        <button type="button" data-layer="places">Places</button>
-        <button type="button" data-layer="roads">Road conditions</button>
-      </div>
-
-      <div class="rp-panel" data-panel="restr">
-        <div class="rp-restr-row rp-stop"><img src="assets/planner/height.svg" alt=""><div><h4>Won’t clear a standard rig</h4><p>0 mi · US-27</p></div><div class="rp-right"><b>13’1”</b><span class="rp-tight">Stops you</span></div></div>
-        <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Tight fit</h4><p>85 mi · I-90 E</p></div><div class="rp-right"><b>13’10”</b></div></div>
-        <div class="rp-morebanner">+5 more tight fits on this route.</div>
-      </div>
-
-      <div class="rp-panel" data-panel="places" hidden>
-        <div class="rp-chips">
-          <button class="rp-chip on" data-cat="truckstops" type="button">Truck stops</button>
-          <button class="rp-chip" data-cat="parking" type="button">Parking</button>
-          <button class="rp-chip" data-cat="diesel" type="button">Diesel</button>
-          <button class="rp-chip" data-cat="rest" type="button">Rest areas</button>
-          <button class="rp-chip" data-cat="weigh" type="button">Weigh</button>
-        </div>
-        <div id="rp-paid-card" class="rp-paid">
-          <span class="rp-badge-ad">SPONSORED</span>
-          <div class="rp-paid-id">
-            <span class="tpl-nearby-card__icon tpl-nearby-card__icon--brand"><img src="assets/locations/brand-icons/pilot.svg" alt=""></span>
-            <div><h4>Pilot — Effingham, IL</h4><p class="rp-paid-sub">1.2 mi off exit 160 · Open 24 hours</p></div>
-          </div>
-        </div>
-        <div id="rp-list"></div>
-        <div class="rp-morebanner rp-wall" id="rp-places-lock">
-          <p class="rp-morebanner-t"></p>
-          <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up free</button>
-          <button class="rp-btn-main rp-btn-sm js-pay" type="button">See with membership</button>
-        </div>
-      </div>
-
-      <div class="rp-panel" data-panel="roads" hidden>
-        <div class="rp-511-lead">
-          <b>I-80 east is closed</b>
-          <p>All lanes near Bloomsburg, PA, mile 242. Detour via SR-487. Updated 8:41 AM ET.</p>
-        </div>
-        <p class="rp-eyebrow">Cameras on this route</p>
-        <div class="rp-cams">
-          <button class="rp-cam" type="button" data-cam="bloomsburg">
-            <span class="rp-cam-pic"></span>
-            <span class="rp-cam-meta"><b>I-80 mm 242</b><span>Bloomsburg, PA · looking east</span></span>
-            <span class="rp-cam-gate rp-gate-guest">Sign up to watch</span>
-            <span class="rp-cam-gate rp-gate-free">Members watch live</span>
-            <span class="rp-cam-gate rp-gate-member">Live</span>
-          </button>
-          <button class="rp-cam" type="button" data-cam="joliet">
-            <span class="rp-cam-pic rp-cam-pic--2"></span>
-            <span class="rp-cam-meta"><b>I-80 exit 187</b><span>Joliet, IL · ramp</span></span>
-            <span class="rp-cam-gate rp-gate-guest">Sign up to watch</span>
-            <span class="rp-cam-gate rp-gate-free">Members watch live</span>
-            <span class="rp-cam-gate rp-gate-member">Live</span>
-          </button>
-        </div>
-        <div id="rp-alerts"></div>
-        <div class="rp-counts" hidden><b id="rp-n-closure"></b><b id="rp-n-cons"></b><b id="rp-n-inc"></b><b id="rp-roads-chip"></b></div>
-        <div class="rp-morebanner rp-wall" id="rp-roads-lock">
-          <p class="rp-morebanner-t">7 more alerts on this drive.</p>
-          <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up to see them</button>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -222,6 +224,6 @@
 
 <div class="rp-phone-wrap"><div class="rp-phone-frame"><iframe id="rp-iframe" title="phone preview"></iframe></div></div>
 
-<script src="prototype.js?v=20261130p"></script>
+<script src="prototype.js?v=20261201a"></script>
 </body>
 </html>

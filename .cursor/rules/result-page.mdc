@@ -1,0 +1,22 @@
+---
+description: Result page stays one screen, with places and road conditions gated on it
+alwaysApply: true
+---
+
+# Result page
+
+The product is one result screen: a 456px left rail and a full-bleed real map (Leaflet, Esri streets). Match the live result shell. Reuse nearby cards and the type and brand icons already in git. Do not invent a second visual system.
+
+Restrictions, Places, and Road conditions are layers on this page. Switching a layer swaps the rail panel and the map markers. The route line stays. Do not send Places or road conditions away as the only way to see them. `511.html` can remain as the indexable article.
+
+Keep restrictions short. Lead with the clearance that stops a standard rig, then one tight fit, then a more line. Shrink that list instead of letting it fill the rail.
+
+Places and road conditions follow the existing role switcher (`guest` / `free` / `member`, labeled 未登录 / 免费账号 / 会员):
+
+- guest: one place, then signup. Road conditions open with the closure in plain language. Cameras are blurred and open signup.
+- free: the free place rows, then a membership wall. Alerts are readable. Cameras say members watch live and open the membership wall.
+- member: the full place list, cameras marked Live.
+
+Camera frames are prototype stills, not a live DOT feed.
+
+Edit `index.html` and `index.template.html` together. Do not rerun `build.py` unless the `/tmp` chrome segments exist. Bump the `prototype.css` and `prototype.js` cache query. Check all three layers for all three roles in the browser before calling it done. Reply in Chinese. The review URL is https://amandazhang8.github.io/truckerpath-route-planner-prototype/#result

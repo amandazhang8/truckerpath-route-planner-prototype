@@ -182,16 +182,17 @@
       var rows=ROWS[c.id]||[];
       var free=rows.filter(function(r){return !r.x}).length;
       var extra=rows.filter(function(r){return r.x}).length;
-      var showRows=rows.filter(function(r){return !r.x});
-      if(role==='member') showRows=rows.slice();
-      else if(role==='guest') showRows=showRows.slice(0,1);
+      var showRows=rows.slice();
       if(curCat!=='all'&&curCat!==c.id) showRows=[];
+      // locked = past the free 3 (guest) / member-only tier (free account)
+      var lockedKind=role==='guest'?'signup':'pay';
       showRows.forEach(function(r){
         var ic=placeIcon(c,r.n);
+        var locked=r.x&&role!=='member';
         var d=document.createElement('a');
-        d.href='#'; d.className='tpl-nearby-card'+(r.x?' rp-extra':'');
-        d.innerHTML='<span class="tpl-nearby-card__icon'+(ic.brand?' tpl-nearby-card__icon--brand':'')+'"><img src="'+ic.src+'" alt=""></span><span class="tpl-nearby-card__copy"><span class="tpl-nearby-card__name">'+r.n+'</span><span class="tpl-nearby-card__address">'+r.m+'</span></span>';
-        d.addEventListener('click',function(e){e.preventDefault()});
+        d.href='#'; d.className='tpl-nearby-card'+(locked?' rp-row-locked':'');
+        d.innerHTML='<span class="tpl-nearby-card__icon'+(ic.brand?' tpl-nearby-card__icon--brand':'')+'"><img src="'+ic.src+'" alt=""></span><span class="tpl-nearby-card__copy"><span class="tpl-nearby-card__name">'+r.n+'</span><span class="tpl-nearby-card__address">'+r.m+'</span></span>'+(locked?'<span class="rp-row-lock">🔒</span>':'');
+        d.addEventListener('click',function(e){e.preventDefault();if(locked)openWall(lockedKind)});
         sec.appendChild(d);
       });
       if(showRows.length){
@@ -209,9 +210,7 @@
     var lock=$('#rp-places-lock');
     if(lock){
       var t=lock.querySelector('.rp-morebanner-t');
-      if(t) t.textContent=role==='guest'
-        ? 'Sign up to see the other '+(c.count-1)+' '+(curCat==='all'?'places':c.label.toLowerCase())+' on this route.'
-        : 'The rest of these '+(curCat==='all'?'places':c.label.toLowerCase())+' are for members.';
+      if(t) t.textContent='Showing all '+(curCat==='all'?c.count:c.count)+' '+(curCat==='all'?'places on this route':c.label.toLowerCase()+' on this route')+' — the first 3 in each category are free to open.';
     }
     applyFilter(curCat);
     bindSignups();
@@ -274,15 +273,32 @@
       function dot(ll,html){return L.marker(ll,{icon:L.divIcon({className:'rp-mdot',html:html,iconSize:[28,28],iconAnchor:[14,14]})})}
       L.marker(line[0],{icon:L.divIcon({className:'rp-mdot',html:'<i class="st"></i>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(liveMap);
       L.marker(line[line.length-1],{icon:L.divIcon({className:'rp-mdot',html:'<i class="en"></i>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(liveMap);
-      mapLayers.restr=L.layerGroup([dot([41.85,-87.95],'<i class="hz">13\'1"</i>')]);
-      mapLayers.places=L.layerGroup([
-        dot([41.50,-88.15],'<i class="st"></i>'),
-        dot([41.58,-87.18],'<i class="st"></i>'),
-        dot([41.65,-83.54],'<i class="st"></i>')
+      function pointAtMile(mi){ // interpolate along the car line (875 mi total)
+        var mileages=[0,65,125,183,290,415,875],segs=[],i;
+        for(i=0;i<line.length-1;i++)segs.push([line[i],line[i+1],mileages[i+1]-mileages[i]]);
+        var m=Math.max(0,Math.min(875,mi));
+        for(i=0;i<segs.length;i++){
+          if(m<=mileages[i+1]||i===segs.length-1){
+            var f=(m-mileages[i])/(segs[i][2]||1);
+            return [segs[i][0][0]+f*(segs[i][1][0]-segs[i][0][0]),segs[i][0][1]+f*(segs[i][1][1]-segs[i][0][1])];
+          }
+        }
+        return line[line.length-1];
+      }
+      function mileOf(meta){var m=/mi\s*(\d+)/i.exec(meta||'');return m?+m[1]:null}
+      var placeMarkers=[];
+      CATS.forEach(function(c){(ROWS[c.id]||[]).forEach(function(r){
+        var mi=mileOf(r.m); if(mi===null)return;
+        placeMarkers.push(dot(pointAtMile(mi),'<i class="pp"></i>'));
+      })});
+      mapLayers.restr=L.layerGroup([
+        dot(pointAtMile(0),'<i class="hz">13\'1"</i>'),
+        dot(pointAtMile(85),'<i class="hz">13\'10"</i>')
       ]);
+      mapLayers.places=L.layerGroup(placeMarkers);
       mapLayers.roads=L.layerGroup([
-        dot([41.00,-76.46],'<i class="hz">Closed</i>'),
-        dot([41.52,-88.08],'<i class="hz">Cam</i>')
+        dot(pointAtMile(645),'<i class="hz">Closed</i>'),
+        dot(pointAtMile(65),'<i class="hz">Cam</i>')
       ]);
       mapLayers.restr.addTo(liveMap);
       function fit(){liveMap.invalidateSize();var w=liveMap.getSize().x;liveMap.fitBounds(line,w>700?{paddingTopLeft:[520,60],paddingBottomRight:[40,40]}:{padding:[28,28]})}
