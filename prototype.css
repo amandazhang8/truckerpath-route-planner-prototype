@@ -386,3 +386,13 @@ body[data-role="free"] #rp-roads-lock,body[data-role="member"] #rp-roads-lock{di
 /* chips: single scrollable row, natural widths */
 .rp-panel .rp-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
 .rp-panel .rp-chip{flex:0 0 auto}
+
+/* ====== 511 page map + tab alert badges ====== */
+.rp-511-map{height:360px;border-radius:14px;border:1px solid var(--tpl-line);margin:16px 0 10px;position:relative;z-index:1;background:#e8f0e4}
+.rp-511-map .leaflet-container{height:100%;width:100%}
+.rp-511-mapnote{font-size:12.5px;color:var(--tpl-ink-muted);margin:0 0 18px;line-height:1.5}
+.rp-511-mapnote b{color:var(--tpl-ink)}
+/* tab badges: alert counts visible before you switch */
+.rp-layers button{position:relative}
+.rp-tabbadge{position:absolute;top:5px;right:8px;min-width:17px;height:17px;border-radius:9px;background:var(--tpl-warn);color:#fff;font-size:10.5px;font-weight:700;line-height:17px;text-align:center;padding:0 4px}
+body[data-role="free"] .rp-tabbadge,body[data-role="member"] .rp-tabbadge{background:var(--tpl-line-strong);color:var(--tpl-ink-secondary)}
