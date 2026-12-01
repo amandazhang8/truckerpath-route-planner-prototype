@@ -423,3 +423,35 @@ body[data-role="free"] .rp-tabbadge,body[data-role="member"] .rp-tabbadge{backgr
 .rp-511-cta-top .rp-btn-main{color:#fff}
 .rp-doc .rp-faq h3{font-size:14.5px;font-weight:600;margin:14px 0 4px}
 .rp-doc .rp-faq p{font-size:13.5px;color:var(--tpl-ink-secondary);margin:0 0 8px;line-height:1.6}
+
+/* ====== live traffic cams product page ====== */
+.rp-cam{max-width:1120px;margin:0 auto;padding:26px 24px 70px}
+.rp-cam-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;background:linear-gradient(180deg,var(--tpl-ink-deep) 0%,#021d35 100%);border-radius:18px;padding:40px 40px;color:#fff}
+.rp-cam-hero h1{font-size:clamp(28px,3.4vw,44px);font-weight:700;line-height:1.12;margin:8px 0 12px;color:#fff}
+.rp-cam-hero .rp-cam-sub{font-size:15.5px;line-height:1.6;color:#ffffffb3;margin:0 0 18px}
+.rp-cam-eyebrow{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tpl-blue-bright);margin:0}
+.rp-cam-hero__shot img{width:100%;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.4);border:1px solid #ffffff1f}
+.rp-store-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.rp-store{border-radius:9px;padding:11px 18px;font-size:13.5px;font-weight:600;text-decoration:none}
+.rp-store--ios{background:#fff;color:var(--tpl-ink)}
+.rp-store--gp{background:#fff;color:var(--tpl-ink)}
+.rp-store-link{color:var(--tpl-blue-bright);font-size:13px;text-decoration:none}
+.rp-cam-hero .rp-pills{display:flex;gap:10px}
+.rp-cam-hero .rp-pill{flex:1;border:1px solid #ffffff24;background:#ffffff14;color:#ffffffb3;font-size:11.5px}
+.rp-cam-hero .rp-pill b{color:#fff}
+.rp-cam-hero .rp-pill.alert{border-color:#eb520066}.rp-cam-hero .rp-pill.alert b{color:#ff9d5c}
+.rp-cam-band{margin-top:34px}
+.rp-cam-band--alt{background:var(--tpl-surface-alt);border-radius:16px;padding:8px 26px 26px;margin-top:34px}
+.rp-cam-feat{padding:22px 4px;border-bottom:1px solid var(--tpl-line)}
+.rp-cam-feat:last-child{border-bottom:none}
+.rp-cam-feat h2{font-size:22px;font-weight:600;margin:4px 0 8px;letter-spacing:-.2px}
+.rp-cam-feat p{font-size:14.5px;line-height:1.65;color:var(--tpl-ink-secondary);margin:0}
+.rp-cam-feat__flip{text-align:right}
+.rp-cam-h2{font-size:24px;font-weight:600;margin:26px 0 6px}
+.rp-cam-band h3{font-size:14.5px;font-weight:600;margin:14px 0 4px}
+.rp-cam-band p{font-size:13.5px;color:var(--tpl-ink-secondary);line-height:1.6;margin:0 0 8px}
+.rp-cam-cta{margin-top:40px;background:linear-gradient(180deg,var(--tpl-ink-deep),#021d35);border-radius:16px;padding:34px;text-align:center;color:#fff}
+.rp-cam-cta h2{font-size:24px;font-weight:600;margin:0 0 16px}
+.rp-cam-dir summary{cursor:pointer;padding:18px 4px 4px;font-size:16.5px}
+.rp-cam-dir summary span{display:block;font-size:12.5px;color:var(--tpl-ink-muted);margin-top:4px}
+@media (max-width:900px){.rp-cam-hero{grid-template-columns:1fr;padding:26px}}
