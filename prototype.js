@@ -420,9 +420,11 @@
     document.body.classList.remove('tp-site-chrome--dark-hero');
     window.scrollTo({top:0});
   }
+  var SAMPLE={o:'Lexington-Cliffbreakers Riverside, 700 W Riverside Blvd, Rockford, IL 61103, United States',d:'New York, NY, United States'};
   function goResult(o,d){
-    if(o&&$('#rp-origin'))$('#rp-origin').value=o;
-    if(d&&$('#rp-dest'))$('#rp-dest').value=d;
+    // the prototype carries one sample route — keep inputs and map consistent
+    if($('#rp-origin'))$('#rp-origin').value=SAMPLE.o;
+    if($('#rp-dest'))$('#rp-dest').value=SAMPLE.d;
     showResult();
   }
 })();
