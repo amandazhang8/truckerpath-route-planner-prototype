@@ -374,3 +374,11 @@ body[data-role="free"] #rp-roads-lock,body[data-role="member"] #rp-roads-lock{di
 /* ====== 2026-12-01 round 2: verdict merged into restrictions; places free ====== */
 .rp-restr-lead{font-size:13px;line-height:1.5;color:var(--tpl-ink-secondary);margin:0 0 6px;padding:10px 12px;background:var(--tpl-warn-wash,#fff2ec);border-radius:8px}
 .rp-restr-lead b{color:#a03000}
+
+/* rail overflow fix: cards must fit the 456px rail */
+.rp-side{min-width:0;max-width:456px}
+.rp-side *{min-width:0}
+.rp-panel .tpl-nearby-card{width:100%;box-sizing:border-box}
+.rp-panel .rp-chips{overflow-x:auto}
+.rp-paid{width:100%;box-sizing:border-box}
+.rp-morebanner{width:100%;box-sizing:border-box}
