@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/planner-app.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<link rel="stylesheet" href="prototype.css?v=20261201b">
+<link rel="stylesheet" href="prototype.css?v=20261201c">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero" data-role="guest">
 
@@ -259,24 +259,32 @@ aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320
 
 
       <div class="rp-layers" role="tablist">
-        <button type="button" class="on" data-layer="restr">Restrictions</button>
-        <button type="button" data-layer="places">Places</button>
+        <button type="button" class="on" data-layer="places">Places</button>
+        <button type="button" data-layer="restr">Restrictions</button>
         <button type="button" data-layer="roads">Road conditions</button>
       </div>
 
-      <div class="rp-panel" data-panel="restr">
+      <div class="rp-panel" data-panel="restr" hidden>
+        <p class="rp-restr-lead">This car route passes <b>1 overpass a standard rig cannot clear</b> and <b>6 more with less than 6 in</b> of margin.</p>
         <div class="rp-restr-row rp-stop"><img src="assets/planner/height.svg" alt=""><div><h4>Won’t clear a standard rig</h4><p>0 mi · US-27</p></div><div class="rp-right"><b>13’1”</b><span class="rp-tight">Stops you</span></div></div>
         <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Tight fit</h4><p>85 mi · I-90 E</p></div><div class="rp-right"><b>13’10”</b></div></div>
         <div class="rp-morebanner">+5 more tight fits on this route.</div>
       </div>
 
-      <div class="rp-panel" data-panel="places" hidden>
+      <div class="rp-panel" data-panel="places">
         <div class="rp-chips">
-          <button class="rp-chip on" data-cat="truckstops" type="button">Truck stops</button>
+          <button class="rp-chip on" data-cat="all" type="button">All</button>
+          <button class="rp-chip" data-cat="truckstops" type="button">Truck stops</button>
           <button class="rp-chip" data-cat="parking" type="button">Parking</button>
           <button class="rp-chip" data-cat="diesel" type="button">Diesel</button>
           <button class="rp-chip" data-cat="rest" type="button">Rest areas</button>
-          <button class="rp-chip" data-cat="weigh" type="button">Weigh</button>
+          <button class="rp-chip" data-cat="hotels" type="button">Hotels</button>
+          <button class="rp-chip" data-cat="walmart" type="button">Walmart</button>
+          <button class="rp-chip" data-cat="repair" type="button">Repair</button>
+          <button class="rp-chip" data-cat="tires" type="button">Tires</button>
+          <button class="rp-chip" data-cat="wash" type="button">Wash</button>
+          <button class="rp-chip" data-cat="weigh" type="button">Weigh stations</button>
+          <button class="rp-chip" data-cat="scales" type="button">Scales</button>
         </div>
         <div id="rp-paid-card" class="rp-paid">
           <span class="rp-badge-ad">SPONSORED</span>
@@ -286,11 +294,9 @@ aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320
           </div>
         </div>
         <div id="rp-list"></div>
-        <div class="rp-morebanner rp-wall" id="rp-places-lock">
-          <p class="rp-morebanner-t"></p>
-          <p class="rp-morebanner-s">Every place on this route is on the map and in this list. A free account opens details, reviews and amenities — live cameras stay with members.</p>
+        <div class="rp-morebanner" id="rp-places-lock">
+          <p class="rp-morebanner-s">Every place opens its own page with photos, reviews and amenities. Save places and get alerts with a free account.</p>
           <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up free</button>
-          <button class="rp-btn-main rp-btn-sm js-pay" type="button">See with membership</button>
         </div>
       </div>
 
@@ -341,109 +347,4 @@ aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320
 
       <button class="rp-btn-save" type="button" id="rp-save">Save route</button>
 
-      <div class="rp-verdict">
-        <div class="rp-verdict-head"><span class="rp-verdict-ic">⚠️</span><h4>This route won’t clear a standard rig</h4><span class="rp-verdict-chip">Won’t clear</span></div>
-        <p>The car route passes 1 overpass a standard rig cannot clear, and 6 more with less than 6 in of margin.</p>
-        <div class="rp-verdict-stats">
-          <div><b>1</b><span>block a standard rig</span></div>
-          <div><b>6</b><span>tight fit, 6 in margin or less</span></div>
-          <div><b>875 mi</b><span>car route distance</span></div>
-        </div>
-      </div>
 
-    </div>
-  </div>
-</section>
-
-<section id="rp-places-page" hidden>
-  <div class="rp-doc">
-    <a class="rp-backlink" id="rp-back-places">‹ Back to this route</a>
-    <nav class="rp-crumb">Trucker Path <span>›</span> Truck Route Planner <span>›</span> <b>Places on this route</b></nav>
-    <h1>Places along Rockford to New York</h1>
-    <p class="lede">The car route passes 1,047 Trucker Path places. A free account shows the first few in each category. The full list, with reviews, is in the app.</p>
-    <div class="rp-chips" id="rp-chips">
-      <button class="rp-chip" data-cat="all">All <b>1,047</b></button>
-      <button class="rp-chip on" data-cat="truckstops">Truck stops <b>214</b></button>
-      <button class="rp-chip" data-cat="parking">Truck parking <b>96</b></button>
-      <button class="rp-chip" data-cat="diesel">Diesel stations <b>143</b></button>
-      <button class="rp-chip" data-cat="rest">Rest areas <b>38</b></button>
-      <button class="rp-chip" data-cat="hotels">Hotels <b>58</b></button>
-      <button class="rp-chip" data-cat="walmart">Walmart <b>22</b></button>
-      <button class="rp-chip" data-cat="repair">Repair <b>31</b></button>
-      <button class="rp-chip" data-cat="tires">Tires <b>14</b></button>
-      <button class="rp-chip" data-cat="wash">Wash <b>9</b></button>
-      <button class="rp-chip" data-cat="weigh">Weigh stations <b>12</b></button>
-      <button class="rp-chip" data-cat="scales">Scales <b>7</b></button>
-    </div>
-    <div id="rp-paid-card" class="rp-paid">
-      <span class="rp-badge-ad">SPONSORED</span>
-      <div class="rp-paid-id">
-        <span class="tpl-nearby-card__icon tpl-nearby-card__icon--brand"><img src="assets/locations/brand-icons/pilot.svg" alt=""></span>
-        <div>
-          <h4>Pilot Travel Center — Effingham, IL</h4>
-          <p class="rp-paid-sub">I-74 · 1.2 mi off exit 160 · Open 24 hours</p>
-        </div>
-      </div>
-      <div class="rp-amen"><span>Diesel</span><span>Showers</span><span>120 parking spots</span><span>Wendy’s</span><span>4.5 ★ (1,204)</span></div>
-      <div class="rp-actions">
-        <button class="rp-btn-check" type="button">Check</button>
-        <button class="rp-btn-call" type="button">Call</button>
-      </div>
-    </div>
-    <div id="rp-list-page"></div>
-    <div class="rp-morebanner rp-locked">
-      <p class="rp-morebanner-t">+211 more truck stops on this route — see them in the Trucker Path app,</p>
-      <p>or create a free account to see every place right here.</p>
-      <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up free</button>
-    </div>
-  </div>
-</section>
-
-
-<footer class=tp-site-footer><div class=tp-site-footer__inner><div class=tp-site-footer__grid><div class=tp-site-footer__column><h2>Services</h2><ul><li><a href="/services/search?service=truck-repair-near-me&amp;radius=50">Truck repair</a></li><li><a href="/services/search?service=truck-wash-near-me&amp;radius=50">Truck wash</a></li><li><a href="/services/search?service=truck-tires-near-me&amp;radius=50">Tire service</a></li><li><a href="/services/search?service=truck-stops&amp;radius=50">Truck stops</a></li><li><a href="/services/search?service=truck-parking-near-me&amp;radius=50">Truck parking</a></li><li><a href="/services/search?service=truck-scales-near-me&amp;radius=50">Scales</a></li><li><a href="/services/search?service=rest-area&amp;radius=50">Rest areas</a></li><li><a href="/services/search?service=diesel-stations-near-me&amp;radius=50">Fuel stops</a></li><li><a href="/services/search?service=walmarts-near-me-with-truck-parking&amp;radius=50">Walmart stores</a></li><li><a href="/services/search?service=hotels-near-me-with-truck-parking&amp;radius=50">Hotels</a></li><li><a href="/services/search?service=weigh-stations-near-me&amp;radius=50">Weigh stations</a></li></ul></div><div class=tp-site-footer__column><h2>For Drivers</h2><ul><li><a href="/trucker-path-app/truck-gps">Truck Navigation for Drivers</a></li><li><a href="/trucker-path-app">Over-the-Road Map</a></li><li><a href="https://truckloads.onelink.me/2573168296/cwgwebd1?utm_source=official_website&amp;utm_medium=web" target=_blank rel=noopener>Find Loads (Search Online)</a></li><li><a href="/trucker-path-app/diesel-station-near-me">Fuel Prices</a></li><li><a href="/trucker-path-app/truck-parking-near-me">Driver Community</a></li><li><a href="/insurance">Trucker Path Insurance</a></li><li><a href="/faq">Frequently Asked Questions</a></li><li><a href="/truck-route-planner">Map &amp; Routes <span class="tp-site-new-badge tp-site-new-badge--dark">NEW</span></a></li><li><a href="/compare">Compare Truck GPS</a></li></ul></div><div class=tp-site-footer__column><h2>For Fleets</h2><ul><li><a href="/navigation">Truck Navigation for Fleets</a></li><li><a href="/deals">Trucker Path Deals</a></li><li><a href="/reserved-parking"> Reserved Parking
-<span class="tp-site-new-badge tp-site-new-badge--dark">NEW</span></a></li><li><a href="https://truckerpath.com/fleet/eld">ELD Integrations</a></li></ul></div><div class=tp-site-footer__column><h2>For Brokers</h2><ul><li><a href="https://shipment.truckerpath.com/broker/loads/multiple-post" target=_blank rel=noopener>Post Freight</a></li><li><a href="https://shipment.truckerpath.com/broker/truck-capacity/find-trucks" target=_blank rel=noopener>Find Carriers</a></li><li><a href="https://shipment.truckerpath.com/broker/tools/capacity-ratio" target=_blank rel=noopener>Freight Market Data</a></li><li><a href="/for-brokerages">Trucker Path for Brokerages</a></li></ul></div><div class=tp-site-footer__column><h2>Company</h2><ul><li><a href="https://truckerpath.com/company/">Our Story</a></li><li><a href="https://truckerpath.com/company/contacts/">Contact us</a></li><li><a href="https://truckerpath.com/press/">Press Release</a></li><li><a href="https://truckerpath.com/blog/">Blog</a></li><li><a href="https://helpcenter.truckerpath.com/hc/en-us" target=_blank rel=noopener>Help Center</a></li><li><a href="https://truckerpath.com/company/careers/">Careers</a></li></ul></div><div class=tp-site-footer__column><h2>Partners</h2><ul><li><a href="https://truckerpath.com/company/partnerships/">Integration Partners</a></li><li><a href="/truckerpath-business">Local Business Partners</a></li></ul></div></div><div class=tp-site-footer__contact-row><div class=tp-site-footer__identity><a class=tp-site-footer__logo href="/" aria-label="Trucker Path home"><img src="assets/svg/truckerpath_horizontal_white.svg" alt="Trucker Path" /></a><div class=tp-site-footer__contact-details><a class=tp-site-footer__contact-item href="mailto:support@truckerpath.com" target=_blank><svg viewBox="0 0 24 24" aria-hidden=true><path d="M3 5.5h18v13H3v-13Zm1.6 1.6 7.4 5.7 7.4-5.7H4.6Zm14.8 9.8V9.2L12 14.8 4.6 9.2v7.7h14.8Z" /></svg><span>support@truckerpath.com</span></a><span class=tp-site-footer__contact-item><svg viewBox="0 0 24 24" aria-hidden=true><path d="M12 2.5a7 7 0 0 0-7 7c0 5.1 7 12 7 12s7-6.9 7-12a7 7 0 0 0-7-7Zm0 10a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z" /></svg><span>45 W Buchanan St. Phoenix, AZ 85003</span></span></div></div><div class=tp-site-footer__social aria-label="Trucker Path social media"><a href="https://x.com/TruckerPathApp" target=_blank rel=noopener aria-label=X><img src="assets/img/site-chrome/footer-x.png" width=24 height=24 alt="" loading=lazy decoding=async></a><a href="https://www.linkedin.com/company/trucker-path" target=_blank rel=noopener aria-label=LinkedIn><img src="assets/img/site-chrome/footer-linkedin.png" width=24 height=24 alt="" loading=lazy decoding=async></a><a href="https://www.youtube.com/@truckerpath" target=_blank rel=noopener aria-label=YouTube><img src="assets/img/site-chrome/footer-youtube.png" width=24 height=24 alt="" loading=lazy decoding=async></a><a href="https://www.facebook.com/TruckerPath/" target=_blank rel=noopener aria-label=Facebook><img src="assets/img/site-chrome/footer-facebook.png" width=24 height=24 alt="" loading=lazy decoding=async></a><a href="https://www.instagram.com/trucker.path/" target=_blank rel=noopener aria-label=Instagram><img src="assets/img/site-chrome/footer-instagram.png" width=24 height=24 alt="" loading=lazy decoding=async></a></div></div><div class=tp-site-footer__legal><span>Copyright &copy; 2026 Trucker Path Inc All rights reserved.</span><div class=tp-site-footer__policy-links><a href="/" class=termly-display-preferences>Cookie Preferences</a><span aria-hidden=true>·</span><a href="https://truckerpath.com/cookie-policy">Cookie Policy</a><span aria-hidden=true>·</span><a href="https://truckerpath.com/privacy-policy">Privacy Policy</a><span aria-hidden=true>·</span><a href="https://truckerpath.com/terms-of-service">Terms of Service</a></div></div></div></footer>
-
-    <div class="rp-bottombar">
-      <button class="rp-btn-main js-signup" type="button">Sign up free</button>
-      <button class="rp-btn-app" type="button">Open in Trucker Path app</button>
-    </div>
-<!-- ============ PROTOTYPE: signup modal ============ -->
-<div class="rp-modal" id="rp-modal" role="dialog" aria-modal="true">
-  <div class="dim"></div>
-  <div class="rp-sheet">
-    <button class="x" aria-label="Close">✕</button>
-    <h3>See every place on your route</h3>
-    <p class="lede">One free account unlocks all 1,047 places and every 511 alert on this route.</p>
-    <ul>
-      <li>All places along your route, with reviews</li>
-      <li>Road conditions for every state you cross</li>
-      <li>Save routes and stops</li>
-    </ul>
-    <button class="rp-btn-google">⬤&nbsp; Continue with Google</button>
-    <button class="rp-btn-email">SIGN UP WITH EMAIL</button>
-    <button class="rp-btn-email js-pay-cta" hidden>See membership</button>
-    <div class="tiny">Already have an account? <a href="#" onclick="return false">Log in</a> · Free, no credit card.</div>
-    <div class="tiny" style="margin-top:6px">Prefer your phone? <a href="#" onclick="return false">Get the Trucker Path app</a></div>
-  </div>
-</div>
-
-<!-- ============ PROTOTYPE: review toolbar（说明区，不上线） ============ -->
-<div class="rp-bar">
-  <span class="lbl">原型控制（不上线）</span>
-  <span class="seg" data-seg="role">
-    <button data-v="guest" class="on">未登录</button>
-    <button data-v="free">免费账号</button>
-    <button data-v="member">会员</button>
-  </span>
-  <span class="lbl">设备:</span>
-  <span class="seg">
-    <button id="rp-dev-phone">手机预览</button>
-    <button id="rp-dev-exit">退出手机</button>
-  </span>
-</div>
-
-<div class="rp-phone-wrap"><div class="rp-phone-frame"><iframe id="rp-iframe" title="phone preview"></iframe></div></div>
-
-<script src="prototype.js?v=20261201b"></script>
-</body>
-</html>

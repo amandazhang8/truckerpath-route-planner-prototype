@@ -107,7 +107,7 @@
   ];
 
   /* ---------- state ---------- */
-  var role='guest', curCat='truckstops';
+  var role='guest', curCat='all';
   function setRole(r){
     role=r; document.body.setAttribute('data-role',r);
     $$('.rp-bar .seg[data-seg=role] button').forEach(function(b){b.classList.toggle('on',b.dataset.v===r)});
@@ -184,15 +184,13 @@
       var extra=rows.filter(function(r){return r.x}).length;
       var showRows=rows.slice();
       if(curCat!=='all'&&curCat!==c.id) showRows=[];
-      // locked = past the free 3 (guest) / member-only tier (free account)
-      var lockedKind=role==='guest'?'signup':'pay';
       showRows.forEach(function(r){
         var ic=placeIcon(c,r.n);
-        var locked=r.x&&role!=='member';
         var d=document.createElement('a');
-        d.href='#'; d.className='tpl-nearby-card'+(locked?' rp-row-locked':'');
-        d.innerHTML='<span class="tpl-nearby-card__icon'+(ic.brand?' tpl-nearby-card__icon--brand':'')+'"><img src="'+ic.src+'" alt=""></span><span class="tpl-nearby-card__copy"><span class="tpl-nearby-card__name">'+r.n+'</span><span class="tpl-nearby-card__address">'+r.m+'</span></span>'+(locked?'<span class="rp-row-lock">🔒</span>':'');
-        d.addEventListener('click',function(e){e.preventDefault();if(locked)openWall(lockedKind)});
+        d.href='#'; d.title='Opens the place page';
+        d.className='tpl-nearby-card';
+        d.innerHTML='<span class="tpl-nearby-card__icon'+(ic.brand?' tpl-nearby-card__icon--brand':'')+'"><img src="'+ic.src+'" alt=""></span><span class="tpl-nearby-card__copy"><span class="tpl-nearby-card__name">'+r.n+'</span><span class="tpl-nearby-card__address">'+r.m+'</span></span>';
+        d.addEventListener('click',function(e){e.preventDefault()});
         sec.appendChild(d);
       });
       if(showRows.length){
@@ -210,7 +208,7 @@
     var lock=$('#rp-places-lock');
     if(lock){
       var t=lock.querySelector('.rp-morebanner-t');
-      if(t) t.textContent='Showing all '+(curCat==='all'?c.count:c.count)+' '+(curCat==='all'?'places on this route':c.label.toLowerCase()+' on this route')+' — the first 3 in each category are free to open.';
+      if(t) t.textContent='';
     }
     applyFilter(curCat);
     bindSignups();
@@ -243,7 +241,7 @@
     bindSignups();
   }
 
-  var liveMap, mapLayers={}, layer='restr';
+  var liveMap, mapLayers={}, layer='places';
   function syncMapLayers(){
     if(!liveMap||!mapLayers.restr) return;
     ['restr','places','roads'].forEach(function(k){
@@ -300,7 +298,7 @@
         dot(pointAtMile(645),'<i class="hz">Closed</i>'),
         dot(pointAtMile(65),'<i class="hz">Cam</i>')
       ]);
-      mapLayers.restr.addTo(liveMap);
+      
       function fit(){liveMap.invalidateSize();var w=liveMap.getSize().x;liveMap.fitBounds(line,w>700?{paddingTopLeft:[520,60],paddingBottomRight:[40,40]}:{padding:[28,28]})}
       fit();
       $$('.rp-maptype button').forEach(function(b){

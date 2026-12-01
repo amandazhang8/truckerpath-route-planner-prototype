@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/planner-app.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<link rel="stylesheet" href="prototype.css?v=20261201b">
+<link rel="stylesheet" href="prototype.css?v=20261201c">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero" data-role="guest">
 
@@ -41,24 +41,32 @@
 
 
       <div class="rp-layers" role="tablist">
-        <button type="button" class="on" data-layer="restr">Restrictions</button>
-        <button type="button" data-layer="places">Places</button>
+        <button type="button" class="on" data-layer="places">Places</button>
+        <button type="button" data-layer="restr">Restrictions</button>
         <button type="button" data-layer="roads">Road conditions</button>
       </div>
 
-      <div class="rp-panel" data-panel="restr">
+      <div class="rp-panel" data-panel="restr" hidden>
+        <p class="rp-restr-lead">This car route passes <b>1 overpass a standard rig cannot clear</b> and <b>6 more with less than 6 in</b> of margin.</p>
         <div class="rp-restr-row rp-stop"><img src="assets/planner/height.svg" alt=""><div><h4>Won’t clear a standard rig</h4><p>0 mi · US-27</p></div><div class="rp-right"><b>13’1”</b><span class="rp-tight">Stops you</span></div></div>
         <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Tight fit</h4><p>85 mi · I-90 E</p></div><div class="rp-right"><b>13’10”</b></div></div>
         <div class="rp-morebanner">+5 more tight fits on this route.</div>
       </div>
 
-      <div class="rp-panel" data-panel="places" hidden>
+      <div class="rp-panel" data-panel="places">
         <div class="rp-chips">
-          <button class="rp-chip on" data-cat="truckstops" type="button">Truck stops</button>
+          <button class="rp-chip on" data-cat="all" type="button">All</button>
+          <button class="rp-chip" data-cat="truckstops" type="button">Truck stops</button>
           <button class="rp-chip" data-cat="parking" type="button">Parking</button>
           <button class="rp-chip" data-cat="diesel" type="button">Diesel</button>
           <button class="rp-chip" data-cat="rest" type="button">Rest areas</button>
-          <button class="rp-chip" data-cat="weigh" type="button">Weigh</button>
+          <button class="rp-chip" data-cat="hotels" type="button">Hotels</button>
+          <button class="rp-chip" data-cat="walmart" type="button">Walmart</button>
+          <button class="rp-chip" data-cat="repair" type="button">Repair</button>
+          <button class="rp-chip" data-cat="tires" type="button">Tires</button>
+          <button class="rp-chip" data-cat="wash" type="button">Wash</button>
+          <button class="rp-chip" data-cat="weigh" type="button">Weigh stations</button>
+          <button class="rp-chip" data-cat="scales" type="button">Scales</button>
         </div>
         <div id="rp-paid-card" class="rp-paid">
           <span class="rp-badge-ad">SPONSORED</span>
@@ -68,11 +76,9 @@
           </div>
         </div>
         <div id="rp-list"></div>
-        <div class="rp-morebanner rp-wall" id="rp-places-lock">
-          <p class="rp-morebanner-t"></p>
-          <p class="rp-morebanner-s">Every place on this route is on the map and in this list. A free account opens details, reviews and amenities — live cameras stay with members.</p>
+        <div class="rp-morebanner" id="rp-places-lock">
+          <p class="rp-morebanner-s">Every place opens its own page with photos, reviews and amenities. Save places and get alerts with a free account.</p>
           <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up free</button>
-          <button class="rp-btn-main rp-btn-sm js-pay" type="button">See with membership</button>
         </div>
       </div>
 
@@ -123,108 +129,4 @@
 
       <button class="rp-btn-save" type="button" id="rp-save">Save route</button>
 
-      <div class="rp-verdict">
-        <div class="rp-verdict-head"><span class="rp-verdict-ic">⚠️</span><h4>This route won’t clear a standard rig</h4><span class="rp-verdict-chip">Won’t clear</span></div>
-        <p>The car route passes 1 overpass a standard rig cannot clear, and 6 more with less than 6 in of margin.</p>
-        <div class="rp-verdict-stats">
-          <div><b>1</b><span>block a standard rig</span></div>
-          <div><b>6</b><span>tight fit, 6 in margin or less</span></div>
-          <div><b>875 mi</b><span>car route distance</span></div>
-        </div>
-      </div>
 
-    </div>
-  </div>
-</section>
-
-<section id="rp-places-page" hidden>
-  <div class="rp-doc">
-    <a class="rp-backlink" id="rp-back-places">‹ Back to this route</a>
-    <nav class="rp-crumb">Trucker Path <span>›</span> Truck Route Planner <span>›</span> <b>Places on this route</b></nav>
-    <h1>Places along Rockford to New York</h1>
-    <p class="lede">The car route passes 1,047 Trucker Path places. A free account shows the first few in each category. The full list, with reviews, is in the app.</p>
-    <div class="rp-chips" id="rp-chips">
-      <button class="rp-chip" data-cat="all">All <b>1,047</b></button>
-      <button class="rp-chip on" data-cat="truckstops">Truck stops <b>214</b></button>
-      <button class="rp-chip" data-cat="parking">Truck parking <b>96</b></button>
-      <button class="rp-chip" data-cat="diesel">Diesel stations <b>143</b></button>
-      <button class="rp-chip" data-cat="rest">Rest areas <b>38</b></button>
-      <button class="rp-chip" data-cat="hotels">Hotels <b>58</b></button>
-      <button class="rp-chip" data-cat="walmart">Walmart <b>22</b></button>
-      <button class="rp-chip" data-cat="repair">Repair <b>31</b></button>
-      <button class="rp-chip" data-cat="tires">Tires <b>14</b></button>
-      <button class="rp-chip" data-cat="wash">Wash <b>9</b></button>
-      <button class="rp-chip" data-cat="weigh">Weigh stations <b>12</b></button>
-      <button class="rp-chip" data-cat="scales">Scales <b>7</b></button>
-    </div>
-    <div id="rp-paid-card" class="rp-paid">
-      <span class="rp-badge-ad">SPONSORED</span>
-      <div class="rp-paid-id">
-        <span class="tpl-nearby-card__icon tpl-nearby-card__icon--brand"><img src="assets/locations/brand-icons/pilot.svg" alt=""></span>
-        <div>
-          <h4>Pilot Travel Center — Effingham, IL</h4>
-          <p class="rp-paid-sub">I-74 · 1.2 mi off exit 160 · Open 24 hours</p>
-        </div>
-      </div>
-      <div class="rp-amen"><span>Diesel</span><span>Showers</span><span>120 parking spots</span><span>Wendy’s</span><span>4.5 ★ (1,204)</span></div>
-      <div class="rp-actions">
-        <button class="rp-btn-check" type="button">Check</button>
-        <button class="rp-btn-call" type="button">Call</button>
-      </div>
-    </div>
-    <div id="rp-list-page"></div>
-    <div class="rp-morebanner rp-locked">
-      <p class="rp-morebanner-t">+211 more truck stops on this route — see them in the Trucker Path app,</p>
-      <p>or create a free account to see every place right here.</p>
-      <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up free</button>
-    </div>
-  </div>
-</section>
-
-
-<!--@FOOTER@-->
-
-    <div class="rp-bottombar">
-      <button class="rp-btn-main js-signup" type="button">Sign up free</button>
-      <button class="rp-btn-app" type="button">Open in Trucker Path app</button>
-    </div>
-<!-- ============ PROTOTYPE: signup modal ============ -->
-<div class="rp-modal" id="rp-modal" role="dialog" aria-modal="true">
-  <div class="dim"></div>
-  <div class="rp-sheet">
-    <button class="x" aria-label="Close">✕</button>
-    <h3>See every place on your route</h3>
-    <p class="lede">One free account unlocks all 1,047 places and every 511 alert on this route.</p>
-    <ul>
-      <li>All places along your route, with reviews</li>
-      <li>Road conditions for every state you cross</li>
-      <li>Save routes and stops</li>
-    </ul>
-    <button class="rp-btn-google">⬤&nbsp; Continue with Google</button>
-    <button class="rp-btn-email">SIGN UP WITH EMAIL</button>
-    <button class="rp-btn-email js-pay-cta" hidden>See membership</button>
-    <div class="tiny">Already have an account? <a href="#" onclick="return false">Log in</a> · Free, no credit card.</div>
-    <div class="tiny" style="margin-top:6px">Prefer your phone? <a href="#" onclick="return false">Get the Trucker Path app</a></div>
-  </div>
-</div>
-
-<!-- ============ PROTOTYPE: review toolbar（说明区，不上线） ============ -->
-<div class="rp-bar">
-  <span class="lbl">原型控制（不上线）</span>
-  <span class="seg" data-seg="role">
-    <button data-v="guest" class="on">未登录</button>
-    <button data-v="free">免费账号</button>
-    <button data-v="member">会员</button>
-  </span>
-  <span class="lbl">设备:</span>
-  <span class="seg">
-    <button id="rp-dev-phone">手机预览</button>
-    <button id="rp-dev-exit">退出手机</button>
-  </span>
-</div>
-
-<div class="rp-phone-wrap"><div class="rp-phone-frame"><iframe id="rp-iframe" title="phone preview"></iframe></div></div>
-
-<script src="prototype.js?v=20261201b"></script>
-</body>
-</html>
