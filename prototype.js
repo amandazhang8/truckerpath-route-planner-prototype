@@ -693,12 +693,12 @@
     if(kind==='truck'){
       return {
         sheetTitle:'Become a Trucker Path Member',
-        sheetLede:'This car route goes under a bridge with 13 ft 1 in of clearance. A standard rig is 13 ft 6 in tall and does not clear that bridge. Truck Route 1 goes around it.',
+        sheetLede:'This car route goes under a bridge with 13 ft 1 in of clearance. A standard rig is 13 ft 6 in tall and does not clear that bridge. The truck route goes around it.',
         orderH:'Become a Trucker Path Member',
-        orderP:'This car route goes under a bridge with 13 ft 1 in of clearance. A standard rig is 13 ft 6 in tall and does not clear that bridge. Truck Route 1 goes around it.',
-        doneP:'Truck Route 1 goes around the US-30 bridge in Joliet. That bridge has 13 ft 1 in of clearance.',
+        orderP:'This car route goes under a bridge with 13 ft 1 in of clearance. A standard rig is 13 ft 6 in tall and does not clear that bridge. The truck route goes around it.',
+        doneP:'The truck route goes around the US-30 bridge in Joliet. That bridge has 13 ft 1 in of clearance.',
         haveH:'You\'re a Member',
-        haveP:'Truck Route 1 goes around the US-30 bridge in Joliet. That bridge has 13 ft 1 in of clearance.'
+        haveP:'The truck route goes around the US-30 bridge in Joliet. That bridge has 13 ft 1 in of clearance.'
       };
     }
     if(kind==='avoid'){
@@ -784,13 +784,13 @@
     if(h&&p){
       if(kind==='pay'){
         h.textContent='The truck route around this bridge is part of membership';
-        p.textContent='Membership calculates Truck Route 1 so a standard rig misses the 13 ft 1 in bridge on US-30. Drive it in the Trucker Path app.';
+        p.textContent='The truck route goes around the bridge on US-30. A standard rig does not clear it.';
       }else if(kind==='have'){
-        h.textContent='Truck Route 1 is included with your membership';
+        h.textContent='The truck route is included with your membership';
         p.textContent='It avoids the 13 ft 1 in bridge on US-30. Drive it in the Trucker Path app.';
       }else if(kind==='saved'){
         h.textContent='This route is saved to your account';
-        p.textContent='It is in Saved, with your places and cameras. Truck Route 1 and Truck Route 2 stay with membership.';
+        p.textContent='It is in Saved, with your places and cameras. The truck routes stay with membership.';
       }else if(kind==='saveplace'){
         h.textContent='Save This Place';
         p.textContent='An account saves it, the same way it saves a camera. It is in the Trucker Path app, in Address Book.';

@@ -7,7 +7,7 @@
 - 原型：https://amandazhang8.github.io/truckerpath-route-planner-prototype/index.html
 - 本文：https://github.com/amandazhang8/truckerpath-route-planner-prototype/blob/main/docs/prd-route-planner.md
 
-打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「Truck Route 1 avoids this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209g`，脚本是 `prototype.js?v=20261209s`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
+打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209g`，脚本是 `prototype.js?v=20261209t`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
 
 本文只写路线规划。相机、路况、高速聚合在《网页 511 / 相机》里，这里只写从结果页链出去的那一下。
 
@@ -64,11 +64,11 @@ Mixpanel 项目：`Trucker Path All Projects`（775201）。沿用已经在 truc
 
 ### Restrictions
 
-先写会挡住标准车的那一座：Joliet 的 US-30，净空 13 ft 1 in，标准车高 13 ft 6 in。页面上写 `The US-30 bridge in Joliet has 13 ft 1 in of clearance, 58 miles from Rockford. A standard rig is 13 ft 6 in tall.` 标题是 `A standard rig does not clear this car route`。然后是「Truck Route 1 avoids this bridge.」不写封路。封路是 app 里的 511 alert，网页没有接到同一条状态之前不写。
+先写会挡住标准车的那一座：Joliet 的 US-30，净空 13 ft 1 in，标准车高 13 ft 6 in。页面上写 `The US-30 bridge in Joliet has 13 ft 1 in of clearance, 58 miles from Rockford. A standard rig is 13 ft 6 in tall.` 标题是 `A standard rig does not clear this car route`。然后是「The truck route goes around this bridge.」不写封路。封路是 app 里的 511 alert，网页没有接到同一条状态之前不写。
 
 未登录只渲染 3 条，下面不留多余的半行。第一条的标高可读。后两条的标高盖住，盖住的数字不能是真标高。地图上的钉和悬停也不露出被盖住的标高。地图不标 Closed，这一页不报封路。Tab 和统计都写 6，按钮写 `See all 6 clearances`，点开注册墙。不要灰徽章、灰说明，也不要只写「See 3 more」。免费账号和会员看这一页上的全部 6 条。
 
-会员卖的是卡车路线，在 app 里开。网页只做按钮。点 Truck Route 1、Truck Route 2，或「Truck Route 1 avoids this bridge.」，走下面同一道会员墙，不另做一面只有说明、没有注册的弹窗。
+会员卖的是卡车路线，在 app 里开。网页只做按钮。点 Truck Route 1、Truck Route 2，或「The truck route goes around this bridge.」，走下面同一道会员墙，不另做一面只有说明、没有注册的弹窗。
 
 ### Places
 
@@ -102,11 +102,11 @@ Tab 的名字是 Cameras。不是 Road conditions，也不是 511。
 
 ### 会员墙
 
-卡车路线和过路费是同一道会员墙。落地页的 `Start 7 days free` 不进这面墙，句子已经写在页面上。结果页的入口是 Truck Route 1、Truck Route 2、「Truck Route 1 avoids this bridge.」、`See the tolls`、收费卡、Avoid。弹的仍是现有 signup/signin，不要先弹一面只有说明、没有注册按钮的窗。结果页上的 Truck Route 1 才用 Joliet 这座桥。
+卡车路线和过路费是同一道会员墙。落地页的 `Start 7 days free` 不进这面墙，句子已经写在页面上。结果页的入口是 Truck Route 1、Truck Route 2、「The truck route goes around this bridge.」、`See the tolls`、收费卡、Avoid。弹的仍是现有 signup/signin，不要先弹一面只有说明、没有注册按钮的窗。结果页的会员墙才写 Joliet 这座桥。说明句写 the truck route，不写 Truck Route 1。
 
 标题都是 `Become a Trucker Path Member`。那一句按入口，不写 Unlock / Get：
 
-- 卡车路线：`This car route goes under a bridge with 13 ft 1 in of clearance. A standard rig is 13 ft 6 in tall and does not clear that bridge. Truck Route 1 goes around it.`
+- 卡车路线：`This car route goes under a bridge with 13 ft 1 in of clearance. A standard rig is 13 ft 6 in tall and does not clear that bridge. The truck route goes around it.` 句子里不写 `Truck Route 1`。那两个名字只出现在结果页的两张路线卡上。
 - `See the tolls`：`Membership shows the toll for this run by transponder, cash, or video. It also shows a route around the booths, and the time and miles that route adds.`
 - 收费卡上那一行：`The toll for this run, by transponder, cash, or video. Also a route around the booths, and the time and miles that route adds.`
 - Avoid：`Membership shows a route around the booths on this run, and what that changes in the toll, the time, and the miles.`
@@ -227,7 +227,7 @@ FAQ 的问法按司机和搜索会问的句子写。页面上的答案和 FAQ �
 | `add_stop` | utility | `hero_form` | 多一个空途经点 | |
 | `remove_stop` | utility | `hero_form` | 删一个途经点 | |
 | `select_car_route` | navigation | `route_choices` | 保持小车路线 | |
-| `select_truck_route` | conversion | `route_choices` | 未登录先开 signup/signin，点继续去 signup，`utm_content=tpw_planner_inline`。免费账号不弹墙，去 checkout。会员去 app。`CTA Text` 区分 `truck_route_1`、`truck_route_2` 和 `avoids_bridge`。最后这个是「Truck Route 1 avoids this bridge.」，用 Joliet 那句。 | 未登录点继续后是 `signup`，免费账号是 `checkout`，会员是 `app` |
+| `select_truck_route` | conversion | `route_choices` | 未登录先开 signup/signin，点继续去 signup，`utm_content=tpw_planner_inline`。免费账号不弹墙，去 checkout。会员去 app。`CTA Text` 区分 `truck_route_1`、`truck_route_2` 和 `avoids_bridge`。最后这个是「The truck route goes around this bridge.」，用 Joliet 那句。 | 未登录点继续后是 `signup`，免费账号是 `checkout`，会员是 `app` |
 | `membership_pitch` | conversion | `membership_pitch` | 落地页 `Start 7 days free`。未登录去 signup，`utm_content=tpw_planner_membership`。免费账号去 `/checkout?seats=1`。已是会员的按钮是 `Open in the app`。这一下不是 `start_trial`。 | 未登录是 `signup`，免费账号是 `checkout`，会员是 `app` |
 | `see_cameras` | conversion | `camera_cards` | 落地页和 `/traffic-cameras/` 卡片上的 `See cameras`。未登录开免费账号墙，标题 `See the {road} cameras`，那一句 `These traffic cameras open in the Trucker Path app.` 已登录去 app。点路名仍进高速页，不打这一下。 | 未登录是 `account`，已登录是 `app` |
 | `save_route` | conversion | `route_choices` | 未登录开注册墙；已登录只出「已保存」 | 未登录是 `account`，已登录空 |
