@@ -7,9 +7,15 @@
 - 原型：https://amandazhang8.github.io/truckerpath-route-planner-prototype/index.html
 - PRD：https://truckerpath.atlassian.net/wiki/spaces/Truckerpath/pages/4695326835
 
-打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209k`，脚本是 `prototype.js?v=20261209ac`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
+打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209l`，脚本是 `prototype.js?v=20261209ac`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
 
-本文只写路线规划。相机、路况、高速聚合在《网页 511 / 相机》里，这里只写从结果页链出去的那一下。
+落地页其余照 https://truckerpath.com/truck-route-planner 。这一份只写和线上不一样的。
+
+第一屏标题是 `Will your truck clear? Check it before you roll.` 问的是车过不过得去。不写 `Will your route clear?`，路线不会 clear。第一句是 `You see the route a car GPS would give you, and the low bridges and weight limits we know about on it.` 不写 verified。按钮下比线上多一句 `Free to check. No account needed.` 标准车写成 `Checked against a standard rig: 13 ft 6 in tall, 80,000 lbs, 5 axles.`
+
+第一屏加上这一版多出来的三件：`Truck stops, parking, and diesel on that route.` `Cameras on that route.` `The truck route and the tolls, with membership.` 表单比线上多最多 3 个途经点。车道按钮是 `Use this lane`，只填表。
+
+结果页是线上没有的，规格从第 4 节起。相机、路况在《网页 511 / 相机》里，这里只写从结果页链出去的那一下。
 
 Mixpanel 项目：`Trucker Path All Projects`（775201）。沿用已经在 truckerpath.com 上跑的网页事件，不新开项目，不平行再起一套事件名。
 
@@ -135,7 +141,7 @@ Tab 的名字是 Cameras。不是 Road conditions，也不是 511。
 
 ## 6. 搜索
 
-这一页只承接 `truck route planner`。搜索结果里的标题是 `Truck Route Planner — Check Low Bridges | Trucker Path`。页面上的 H1 是 `Check the route before you roll.` 眉题是 `Truck route planner`，查询词留在标题和眉题上，不拿产品名当大标题。第一句是 `You see the route a car GPS would give you, and the low bridges and weight limits we know about on it.` 停靠、停车、柴油留在下一屏。按钮下面：`Free to check. No account needed.` 以及 `Checked against a standard rig: 13 ft 6 in tall, 80,000 lbs, 5 axles.` 不写 verified。按钮仍是 `Check this route`。顶栏 `Get a Demo` 是现有站点头，和 truckerpath.com 这一页一样，这一版不改头。
+这一页只承接 `truck route planner`。搜索结果里的标题是 `Truck Route Planner — Check Low Bridges | Trucker Path`。页面上的 H1 是 `Will your truck clear? Check it before you roll.` 眉题是 `Truck route planner`，查询词留在标题和眉题上，不拿产品名当大标题。第一句是 `You see the route a car GPS would give you, and the low bridges and weight limits we know about on it.` 沿途卡车停、停车、柴油、相机，以及会员里的卡车路线和过路费，写在第一页标题下面的那一节，不写进标题块。按钮下面：`Free to check. No account needed.` 以及 `Checked against a standard rig: 13 ft 6 in tall, 80,000 lbs, 5 axles.` 不写 verified。按钮仍是 `Check this route`。顶栏 `Get a Demo` 是现有站点头，和 truckerpath.com 这一页一样，这一版不改头。
 
 FAQ 的问法按司机和搜索会问的句子写。页面上的答案和 FAQ 结构化数据是同一句。能被引用的事实只有这几条：Google Maps 在美国没有卡车模式，也没有身高和体重栏；这一页列出汽车路线上的限高、限重、卡车停和相机；它不画卡车路线；检查本身不要账号；免费账号看完这一页的限高、地点和相机位置；`Membership includes the truck route.` 试用 7 天，从开始会员那一步起算，不是建免费账号的那一步。这一页不写价格。线上已经在答的问句留下，答案按这一页能兑现的写。`How do I avoid low bridges on my route?` 的答案是 `This check shows the low bridges on the car route, with the height on the sign. A free account shows every low bridge on this page. The truck route around those bridges comes with membership.`不写这一页本身是一条 truck-safe route。
 
