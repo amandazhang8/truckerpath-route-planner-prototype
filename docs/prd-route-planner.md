@@ -9,13 +9,27 @@
 
 打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209l`，脚本是 `prototype.js?v=20261209ac`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
 
-落地页其余照 https://truckerpath.com/truck-route-planner 。这一份只写和线上不一样的。
+落地页对照 https://truckerpath.com/truck-route-planner 。下表没写到的，照线上做。结果页线上没有，从第 4 节起，整页是新的。
 
-第一屏标题是 `Will your truck clear? Check it before you roll.` 问的是车过不过得去。不写 `Will your route clear?`，路线不会 clear。第一句是 `You see the route a car GPS would give you, and the low bridges and weight limits we know about on it.` 不写 verified。按钮下比线上多一句 `Free to check. No account needed.` 标准车写成 `Checked against a standard rig: 13 ft 6 in tall, 80,000 lbs, 5 axles.`
+| 块 | 处理 | 这一版 |
+| --- | --- | --- |
+| 页头、Get a Demo | 复用 | 不动 |
+| 眉题 Truck route planner | 复用 | 不动 |
+| H1 | 改 | `Will your truck clear? Check it before you roll.` 不写 `Will your route clear?` |
+| 标题下第一句 | 改 | 去掉 `Enter a start and end point`。写成 `You see the route a car GPS would give you, and the low bridges and weight limits we know about on it.` |
+| Start、Destination、Check this route | 复用 | 不动 |
+| 途经点 | 加 | 最多 3 个，线上没有 |
+| 按钮下的标准车 | 改一句 | 事实照线上：`Checked against a standard rig: 13 ft 6 in tall, 80,000 lbs, 5 axles.` 删掉 `Restrictions reported and verified`。加 `Free to check. No account needed.` |
+| 蓝框 A car GPS routes you… | 复用 | 原文，含 13 ft 6 in 和 80,000 lbs |
+| How it works 三步 | 复用 | 原文：Enter your route、We check it against a standard rig、See what’s in the way |
+| What we check 两张卡 | 改 | 换成 What the Check Shows。低桥和限重留下，加上这一趟的地点和相机。不要和线上那两张卡并排再做一套 |
+| Google Maps 对照 | 事实复用 | 美国没有卡车模式，没有身高和体重栏。句子按原型，加上地点、相机，以及卡车路线要会员 |
+| Check a common lane 的城市 | 复用 | 同一批车道。按钮改成 `Use this lane`，只把城市填进表单 |
+| Find places along your route | 复用 | 页脚同一排链接，原文 |
+| About this data | 改 | 留下不是保证、要看路上的牌子。删掉 verified 和 truck-safe。卡车路线写成 come with membership |
+| Traffic Cameras、Membership | 加 | 线上没有。文案按原型 |
 
-第一屏加上这一版多出来的三件：`Truck stops, parking, and diesel on that route.` `Cameras on that route.` `The truck route and the tolls, with membership.` 表单比线上多最多 3 个途经点。车道按钮是 `Use this lane`，只填表。
-
-结果页是线上没有的，规格从第 4 节起。相机、路况在《网页 511 / 相机》里，这里只写从结果页链出去的那一下。
+相机和路况在《网页 511 / 相机》里。这里只写从结果页链出去的那一下。
 
 Mixpanel 项目：`Trucker Path All Projects`（775201）。沿用已经在 truckerpath.com 上跑的网页事件，不新开项目，不平行再起一套事件名。
 
@@ -43,7 +57,7 @@ Mixpanel 项目：`Trucker Path All Projects`（775201）。沿用已经在 truc
 
 做：
 
-- 落地页：起点、终点，最多 3 个途经点，检查路线。表单就是检查本身，不再用一段 How it works 把表单重讲一遍。标准车写在首屏和表单上，不在下一屏再写第三次。下一屏是这次检查列出什么：低桥、限重、地点、相机。然后是和 Google Maps 的对照。Check a common lane 的格子只把起点终点填进表单并滚到表单，不另开一条算好的路线。Check this route 才出结果。
+- 落地页：起点、终点，最多 3 个途经点，检查路线。表单下面照线上留两块：车载导航那一段，和 How it works 三步。再下面才是这一版多出来的：低桥、限重、地点、相机。然后是和 Google Maps 的对照。Check a common lane 的格子只把起点终点填进表单并滚到表单，不另开一条算好的路线。Check this route 才出结果。
 - 结果页：左栏 456px，右侧通栏地图。检查之后，小车路线和两条卡车路线一直留在表格下面、沿途 Tab 上面。只有下面的列表滚动。
 - 四个沿途层：Restrictions、Places、Cameras、Toll。Restrictions 是默认。
 - 未登录的列表墙。卡车路线和过路费：未登录先看弹窗再去 signup，免费账号先看弹窗再去 checkout，会员去 app。Check 和 Call 直接开 app。
