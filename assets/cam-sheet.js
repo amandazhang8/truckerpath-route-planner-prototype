@@ -183,7 +183,11 @@
     if (foot) foot.hidden = app || !!opts.hideFoot;
     if (!opts.hideFoot) setFoot(member, opts.footText || '');
     var art = sheet.querySelector('.tp-wall__art');
-    if (art) art.hidden = opts.art === false;
+    if (art) {
+      if (!art.getAttribute('data-art')) art.setAttribute('data-art', art.getAttribute('src'));
+      art.hidden = opts.art === false;
+      art.setAttribute('src', opts.artSrc || art.getAttribute('data-art'));
+    }
     var signup = document.getElementById('tp-join-signup');
     if (signup) signup.href = signupHref;
     if (go) {

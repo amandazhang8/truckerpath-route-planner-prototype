@@ -7,7 +7,7 @@
 - 原型：https://amandazhang8.github.io/truckerpath-route-planner-prototype/index.html
 - PRD：https://truckerpath.atlassian.net/wiki/spaces/Truckerpath/pages/4695326835
 
-打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209j`，脚本是 `prototype.js?v=20261209z`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
+打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209j`，脚本是 `prototype.js?v=20261209aa`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
 
 本文只写路线规划。相机、路况、高速聚合在《网页 511 / 相机》里，这里只写从结果页链出去的那一下。
 
@@ -106,7 +106,7 @@ Tab 的名字是 Cameras。不是 Road conditions，也不是 511。
 
 落地页 `Start 7 days free` 不弹窗，去 signup，`utm_content=tpw_planner_membership`。
 
-结果页这张窗和 `Save this route` 是同一张账号框：同一张图，居中，一句正文，下面是账号按钮。脚注说明这些按钮是去会员，不写 Free。不把一座桥写成所有卡车路线的理由。
+结果页这张窗和 `Save this route` 是同一张账号框：居中，一句正文，下面是账号按钮。图按点的事换，画法同一套。保存是书签。卡车路线是路线终点。过路费是收费杆。脚注说明这些按钮是去会员，不写 Free。不把一座桥写成所有卡车路线的理由。
 
 | 点的 | 标题 | 正文 |
 | --- | --- | --- |

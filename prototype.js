@@ -683,23 +683,27 @@
     if(kind==='bridge'){
       return {
         sheetTitle:'Plan the route for your truck',
+        sheetArt:'assets/planner/route-illustration.webp',
         sheetLede:'This route goes around the 13 ft 1 in bridge on US-30 in Joliet. It comes with membership in the Trucker Path app.'
       };
     }
     if(kind==='truck'||kind==='pitch'){
       return {
         sheetTitle:'Plan the route for your truck',
+        sheetArt:'assets/planner/route-illustration.webp',
         sheetLede:'Your truck’s height and weight, and turn-by-turn directions, come with membership in the Trucker Path app.'
       };
     }
     if(kind==='avoid'){
       return {
         sheetTitle:'Go around the tolls',
+        sheetArt:'assets/planner/toll-illustration.webp',
         sheetLede:'The extra time and distance if you go around the tolls on this run come with membership in the Trucker Path app.'
       };
     }
     return {
       sheetTitle:'See the tolls on this run',
+      sheetArt:'assets/planner/toll-illustration.webp',
       sheetLede:'The estimated tolls for this run, and the extra time and distance if you go around them, come with membership in the Trucker Path app.'
     };
   }
@@ -728,6 +732,7 @@
     window.tpOpenJoin({
       title: title,
       lede: lede,
+      artSrc: paid ? copy.sheetArt : '',
       footText: paid ? (guest ? 'Sign in or create an account to continue to membership.' : 'This continues to membership options.') : '',
       continueText: paid && !guest ? 'Continue to membership' : '',
       continueHref: paid && !guest ? membershipUrl() : '',
