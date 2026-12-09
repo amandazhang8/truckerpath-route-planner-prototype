@@ -35,7 +35,7 @@
     passwordStep.className = 'tp-wall__step';
     passwordStep.id = 'tp-join-password';
     passwordStep.hidden = true;
-    passwordStep.innerHTML = '<label for="tp-join-password-input">Password</label><input id="tp-join-password-input" type="password" name="password" autocomplete="current-password" placeholder="Enter your password" required><button class="tp-wall__btn" type="submit">Sign in</button><a class="tp-wall__text" id="tp-join-signup" href="https://truckerpath.com/signup">New here? Sign up</a>';
+    passwordStep.innerHTML = '<label for="tp-join-password-input">Password</label><input id="tp-join-password-input" type="password" name="password" autocomplete="current-password" placeholder="Enter your password" required><button class="tp-wall__btn" type="submit">Sign in</button><button class="tp-wall__text" type="button" data-back="email">Use a different email</button><a class="tp-wall__text" id="tp-join-signup" href="https://truckerpath.com/signup">New here? Sign up</a>';
     providers.insertAdjacentElement('afterend', passwordStep);
     providers.insertAdjacentElement('afterend', emailStep);
     emailStep.addEventListener('submit', function (e) {
@@ -43,7 +43,7 @@
       var email = (emailStep.querySelector('input').value || '').trim();
       if (!email) return;
       showStep('password');
-      if (title) title.textContent = 'Welcome back';
+      if (title) title.textContent = 'Enter your password';
       if (lede) lede.textContent = email;
     });
     passwordStep.addEventListener('submit', function (e) {
@@ -60,7 +60,8 @@
       var back = e.target.closest('[data-back]');
       if (!back) return;
       e.preventDefault();
-      if (back.getAttribute('data-back') === 'wall') showStep('wall');
+      var where = back.getAttribute('data-back');
+      if (where === 'wall' || where === 'email') showStep(where);
     });
   }
 

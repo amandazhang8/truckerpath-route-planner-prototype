@@ -103,11 +103,11 @@
   };
   var RESTR=[
     {mi:58,where:'US-30, Joliet',h:"13'1\"",stop:1,t:'Won’t clear a standard rig'},
-    {mi:85,where:'I-80, Gary, IN',h:"13'10\"",t:'Tight fit'},
-    {mi:143,where:'I-80, east of Gary',h:"13'9\"",t:'Tight fit'},
-    {mi:268,where:'I-80, west of Cleveland',h:"13'8\"",t:'Tight fit'},
-    {mi:340,where:'I-80, eastern Ohio',h:"13'6\"",t:'At the limit'},
-    {mi:512,where:'I-80, Stroudsburg, PA',h:"13'6\"",t:'At the limit'}
+    {mi:85,where:'I-80, Gary, IN',h:"13'2\"",t:'Won’t clear a standard rig'},
+    {mi:143,where:'I-80, east of Gary',h:"13'4\"",t:'Won’t clear a standard rig'},
+    {mi:268,where:'I-80, west of Cleveland',h:"13'5\"",t:'Won’t clear a standard rig'},
+    {mi:340,where:'I-80, eastern Ohio',h:"13'6\"",limit:1,t:'At the limit'},
+    {mi:512,where:'I-80, Stroudsburg, PA',h:"13'6\"",limit:1,t:'At the limit'}
   ];
   var CAMS=[
     {mi:65,w:'I-80 · Joliet, IL',g:1},
@@ -188,7 +188,8 @@
         var row=document.createElement(cover?'button':'div');
         if(cover) row.type='button';
         row.className='rp-restr-row'+(r.stop?' rp-stop':'')+(cover?' rp-restr-row--cover':'');
-        row.innerHTML='<img src="assets/planner/height.svg" alt=""><div><h4>'+r.t+'</h4><p>'+r.mi+' mi · '+r.where+'</p></div><div class="rp-right"><b'+(cover?' class="rp-cover" aria-hidden="true">00\'0"':' >'+r.h)+'</b><span class="rp-tight">'+(r.stop?'Stops you':'Tight fit')+'</span></div>';
+        var chip=r.stop?'Stops you':(r.limit?'At the limit':'Won’t clear');
+        row.innerHTML='<img src="assets/planner/height.svg" alt=""><div><h4>'+r.t+'</h4><p>'+r.mi+' mi · '+r.where+'</p></div><div class="rp-right"><b'+(cover?' class="rp-cover" aria-hidden="true">00\'0"':' >'+r.h)+'</b><span class="rp-tight">'+chip+'</span></div>';
         if(cover) row.addEventListener('click',function(){openWall('signup')});
         host.appendChild(row);
       });
@@ -209,7 +210,7 @@
     var h=wall&&wall.querySelector('h3');
     var p=wall&&wall.querySelector('.rp-along-sub');
     if(h) h.textContent='See What This Run Costs in Tolls';
-    if(p) p.textContent='The toll for this run, by transponder, cash, or video. Also a route around the booths, and the time and miles that route adds.';
+    if(p) p.textContent='The toll for this run, and a route around the booths.';
     var btn=$('#rp-toll-see');
     if(btn) btn.textContent=member?'Check your toll in the app':'See the tolls';
     buildTollLayer();
@@ -682,9 +683,9 @@
     if(kind==='pitch'){
       return {
         sheetTitle:'Become a Trucker Path Member',
-        sheetLede:'A standard rig is 13 ft 6 in tall. You take the truck route around the bridge that rig does not clear. You see the toll for the run, by transponder, cash, or video, and a route around the booths with the time and miles it adds.',
+        sheetLede:'A standard rig is 13 ft 6 in tall. You take the truck route around the bridge that rig does not clear. The toll for this run is there too, with a route around the booths.',
         orderH:'Become a Trucker Path Member',
-        orderP:'A standard rig is 13 ft 6 in tall. You take the truck route around the bridge that rig does not clear. You see the toll for the run, by transponder, cash, or video, and a route around the booths with the time and miles it adds.',
+        orderP:'A standard rig is 13 ft 6 in tall. You take the truck route around the bridge that rig does not clear. The toll for this run is there too, with a route around the booths.',
         doneP:'You have the truck route around that bridge, and the toll for the run.',
         haveH:'You\'re a Member',
         haveP:'You have the truck route around that bridge, and the toll for the run.'
@@ -693,9 +694,9 @@
     if(kind==='truck'){
       return {
         sheetTitle:'Become a Trucker Path Member',
-        sheetLede:'This car route goes under a bridge with 13 ft 1 in of clearance. A standard rig is 13 ft 6 in tall and does not clear that bridge. The truck route goes around it.',
+        sheetLede:'The truck route around the 13 ft 1 in bridge on US-30 in Joliet is in the Trucker Path app.',
         orderH:'Become a Trucker Path Member',
-        orderP:'This car route goes under a bridge with 13 ft 1 in of clearance. A standard rig is 13 ft 6 in tall and does not clear that bridge. The truck route goes around it.',
+        orderP:'The truck route around the 13 ft 1 in bridge on US-30 in Joliet is in the Trucker Path app.',
         doneP:'The truck route goes around the US-30 bridge in Joliet. That bridge has 13 ft 1 in of clearance.',
         haveH:'You\'re a Member',
         haveP:'The truck route goes around the US-30 bridge in Joliet. That bridge has 13 ft 1 in of clearance.'
@@ -704,9 +705,9 @@
     if(kind==='avoid'){
       return {
         sheetTitle:'Become a Trucker Path Member',
-        sheetLede:'Membership shows a route around the booths on this run, and what that changes in the toll, the time, and the miles.',
+        sheetLede:'A route around the booths is in the Trucker Path app.',
         orderH:'Become a Trucker Path Member',
-        orderP:'Membership shows a route around the booths on this run, and what that changes in the toll, the time, and the miles.',
+        orderP:'A route around the booths is in the Trucker Path app.',
         doneP:'You have a route around the booths on this run, with the time and miles.',
         haveH:'You\'re a Member',
         haveP:'You have a route around the booths on this run, with the time and miles.'
@@ -714,9 +715,9 @@
     }
     return {
       sheetTitle:'Become a Trucker Path Member',
-      sheetLede:'Membership shows the toll for this run by transponder, cash, or video. It also shows a route around the booths, and the time and miles that route adds.',
+      sheetLede:'The toll for this run is in the Trucker Path app, with a route around the booths.',
       orderH:'Become a Trucker Path Member',
-      orderP:'Membership shows the toll for this run by transponder, cash, or video. It also shows a route around the booths, and the time and miles that route adds.',
+      orderP:'The toll for this run is in the Trucker Path app, with a route around the booths.',
       doneP:'You have the toll cost for this run, and a route around the booths.',
       haveH:'You\'re a Member',
       haveP:'You have the toll cost for this run, and a route around the booths.'
@@ -750,7 +751,6 @@
       paid: paid,
       footText: paid ? 'Already have an account? These sign you in.' : '',
       onDone: function(){
-        var hop=pendingSave&&pendingSave.kind!=='route'?pendingSave.kind:'';
         var savedRoute=pendingSave&&pendingSave.kind==='route';
         if(pendingSave){rememberSave(pendingSave); pendingSave=null}
         if(paid){
@@ -759,7 +759,6 @@
         }
         if(role==='guest') setRole('free');
         if(savedRoute) paintSaveRoute();
-        if(hop) window.location.href='/account/saved/#'+(hop==='place'?'places':'cameras');
       },
       onClose: function(){ if(paid) tollPending=false; }
     });
@@ -861,7 +860,6 @@
     if(p) p.textContent=copy.orderP;
   }
   function accountSuccess(){
-    var hop=pendingSave&&pendingSave.kind!=='route'?pendingSave.kind:'';
     var savedRoute=pendingSave&&pendingSave.kind==='route';
     if(pendingSave){rememberSave(pendingSave); pendingSave=null}
     if(tollPending){
@@ -871,7 +869,6 @@
     if(role==='guest') setRole('free');
     closeModal();
     if(savedRoute) paintSaveRoute();
-    if(hop) window.location.href='/account/saved/#'+(hop==='place'?'places':'cameras');
   }
   function confirmOrder(){
     promoteToFreeOnOrderClose=false;
@@ -1062,7 +1059,7 @@
       btn.textContent=on?'Saved':'Save route';
       btn.setAttribute('aria-pressed', on?'true':'false');
     }
-    if(note) note.hidden=true;
+    if(note) note.hidden=!on;
   }
   function showResult(){
     var p=$('#rp-places-page'); if(p)p.hidden=true;
