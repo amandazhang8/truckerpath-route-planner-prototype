@@ -710,7 +710,7 @@
       return {
         sheetTitle:'Plan the route for your truck',
         sheetArt:'assets/planner/route-illustration.webp',
-        sheetLede:'Your truck’s height and weight, and turn-by-turn directions, come with membership in the Trucker Path app.'
+        sheetLede:'The truck route and turn-by-turn directions come with membership in the Trucker Path app.'
       };
     }
     if(kind==='avoid'){

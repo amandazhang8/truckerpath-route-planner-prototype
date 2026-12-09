@@ -7,7 +7,7 @@
 - 原型：https://amandazhang8.github.io/truckerpath-route-planner-prototype/index.html
 - PRD：https://truckerpath.atlassian.net/wiki/spaces/Truckerpath/pages/4695326835
 
-打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209l` 和 `prototype.css?v=20261209o`，脚本是 `prototype.js?v=20261209ae`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
+打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209l` 和 `prototype.css?v=20261209o`，脚本是 `prototype.js?v=20261209af`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
 
 落地页对照 https://truckerpath.com/truck-route-planner 。下表没写到的，照线上做。结果页线上没有，从第 4 节起，整页是新的。
 
@@ -134,7 +134,7 @@ Tab 的名字是 Cameras。不是 Road conditions，也不是 511。
 
 | 点的 | 标题 | 正文 |
 | --- | --- | --- |
-| Truck Route 1、Truck Route 2 | `Plan the route for your truck` | `Your truck’s height and weight, and turn-by-turn directions, come with membership in the Trucker Path app.` |
+| Truck Route 1、Truck Route 2 | `Plan the route for your truck` | `The truck route and turn-by-turn directions come with membership in the Trucker Path app.` |
 | The truck route goes around this bridge | 同上 | `This route goes around the 13 ft 1 in bridge on US-30 in Joliet. It comes with membership in the Trucker Path app.` 只有算出来的路线确实绕开这座桥才写。 |
 | See the tolls、收费卡 | `See the tolls on this run` | `The estimated tolls for this run, and the extra time and distance if you go around them, come with membership in the Trucker Path app.` |
 | Avoid | `Go around the tolls` | `The extra time and distance if you go around the tolls on this run come with membership in the Trucker Path app.` |
@@ -165,7 +165,7 @@ FAQ 的问法按司机和搜索会问的句子写。页面上的答案和 FAQ �
 
 结果页要能被引用的句子是 Joliet 这座桥的标高。不写封路。相机页负责公路本身，不负责这一趟封没封。
 
-落地页会员区不写某一座桥，也不写 this run。眉题 `Membership`。标题 `Plan the route for your truck.` 正文 `Your truck’s height and weight, the tolls, and turn-by-turn directions come with membership in the Trucker Path app.` 不写成 `You set… see… and follow…`，也不写 `Membership does that.` 右栏 `Included with membership`。三项：`A route for your truck’s height and weight.` `Estimated tolls, and the extra time and distance if you go around them.` `Directions as you drive, in the Trucker Path app.` 按钮 `Start 7 days free`。
+落地页会员区不写某一座桥，也不写 this run。眉题 `Membership`。标题 `The truck route`。正文 `The truck route, the tolls, and turn-by-turn directions come with membership in the Trucker Path app.` 主语是路线、收费和导航，不是车高和车重。不写成 `You set… see… and follow…`，也不写 `Membership does that.` 不写 `Your truck. Your route.` 右栏 `Included with membership`。三项：`A route for the height and weight of the truck.` `Estimated tolls, and the extra time and distance if you go around the toll booths.` `Directions for the truck route.` 按钮 `Start 7 days free`。
 
 ## 7. 埋点
 
