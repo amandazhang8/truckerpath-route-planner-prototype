@@ -16,7 +16,7 @@
 | 页头、Get a Demo | 复用 | 不动 |
 | 眉题 Truck route planner | 复用 | 不动 |
 | H1 | 改 | `Will your truck clear? Check it before you roll.` 不写 `Will your route clear?` |
-| 标题下第一句 | 改 | 去掉 `Enter a start and end point`，也不写 `You see`。写成 `The car route goes under low bridges your truck does not clear.` |
+| 标题下第一句 | 改 | 只删 `Enter a start and end point`，表单已经写了起点和终点。其余照线上：`We show you the route a car GPS would give you, and the low bridges and weight limits we know about on it.` 不写成更短的一句，不写 `You see`。 |
 | Start、Destination、Check this route | 复用 | 不动 |
 | 途经点 | 加 | 最多 3 个，线上没有 |
 | 按钮下的标准车 | 改一句 | 事实照线上：`Checked against a standard rig: 13 ft 6 in tall, 80,000 lbs, 5 axles.` 删掉 `Restrictions reported and verified`。加 `Free to check. No account needed.` |
@@ -155,7 +155,7 @@ Tab 的名字是 Cameras。不是 Road conditions，也不是 511。
 
 ## 6. 搜索
 
-这一页只承接 `truck route planner`。搜索结果里的标题是 `Truck Route Planner — Check Low Bridges | Trucker Path`。页面上的 H1 是 `Will your truck clear? Check it before you roll.` 眉题是 `Truck route planner`，查询词留在标题和眉题上，不拿产品名当大标题。第一句是 `The car route goes under low bridges your truck does not clear.` 不写 `You see`。问句用司机会搜的那句，答案第一句就是能被引用的事实，和 FAQ 结构化数据同一句。沿途卡车停、停车、柴油、相机，以及会员里的卡车路线和过路费，写在第一页标题下面的那一节，不写进标题块。按钮下面：`Free to check. No account needed.` 以及 `Checked against a standard rig: 13 ft 6 in tall, 80,000 lbs, 5 axles.` 不写 verified。按钮仍是 `Check this route`。顶栏 `Get a Demo` 是现有站点头，和 truckerpath.com 这一页一样，这一版不改头。
+这一页只承接 `truck route planner`。搜索结果里的标题是 `Truck Route Planner — Check Low Bridges | Trucker Path`。页面上的 H1 是 `Will your truck clear? Check it before you roll.` 眉题是 `Truck route planner`，查询词留在标题和眉题上，不拿产品名当大标题。第一句是 `We show you the route a car GPS would give you, and the low bridges and weight limits we know about on it.` 只比线上少了 `Enter a start and end point`。不写 `You see`，也不缩成只剩一座桥的一句。问句用司机会搜的那句，答案第一句就是能被引用的事实，和 FAQ 结构化数据同一句。沿途卡车停、停车、柴油、相机，以及会员里的卡车路线和过路费，写在第一页标题下面的那一节，不写进标题块。按钮下面：`Free to check. No account needed.` 以及 `Checked against a standard rig: 13 ft 6 in tall, 80,000 lbs, 5 axles.` 不写 verified。按钮仍是 `Check this route`。顶栏 `Get a Demo` 是现有站点头，和 truckerpath.com 这一页一样，这一版不改头。
 
 FAQ 的问法按司机和搜索会问的句子写。页面上的答案和 FAQ 结构化数据是同一句。能被引用的事实只有这几条：Google Maps 在美国没有卡车模式，也没有身高和体重栏；这一页列出汽车路线上的限高、限重、卡车停和相机；它不画卡车路线；检查本身不要账号；免费账号看完这一页的限高、地点和相机位置；`Membership includes the truck route.` 试用 7 天，从开始会员那一步起算，不是建免费账号的那一步。这一页不写价格。线上已经在答的问句留下，答案按这一页能兑现的写。`How do I avoid low bridges on my route?` 的答案是 `This check shows the low bridges on the car route, with the height on the sign. A free account shows every low bridge on this page. The truck route around those bridges comes with membership.` `What truck size is this checked against?` 的答案是 `A standard rig: 13 ft 6 in tall, 80,000 lbs, 5 axles.` `What does the truck route planner check?` 的答案第一句是 `The truck route planner lists the low bridges and weight limits on the car route, and the truck stops, parking, diesel, and cameras along it.` 不写这一页本身是一条 truck-safe route。不写 `You see`。
 
