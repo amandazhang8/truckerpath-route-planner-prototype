@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="assets/planner-app.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<link rel="stylesheet" href="prototype.css?v=20261209n">
+<link rel="stylesheet" href="prototype.css?v=20261209o">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero" data-role="guest">
 
@@ -286,19 +286,35 @@ document.querySelectorAll(".tp-cam-pick").forEach(function (pick) {
       </div>
 
 
-      <div class="rp-routes">
-        <button type="button" class="on">
-          <span class="rp-route-name"><span class="rp-route-dot" aria-hidden="true"></span><b>Car Route</b></span>
-          <span class="time">13h 48m</span><small>875 mi</small>
+      <div class="tp-planner-island rp-route-island">
+      <div class="flex flex-none flex-row gap-2 overflow-x-auto overflow-y-hidden rounded-lg border border-border bg-card p-2 leading-[normal] shadow-tp-xs" role="group" aria-label="Route options">
+        <button type="button" class="flex flex-1 flex-col items-center gap-0 rounded-md p-[14px] text-center min-w-[120px] border border-primary bg-tp-brand-tint" aria-current="true">
+          <span class="flex items-center gap-[6px] text-primary">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="block flex-none"><path d="M5 15.8337V17.5003H2.5V10.0003L4.54167 4.16699H15.4583L17.5 10.0003V17.5003H15V15.8337H5ZM4.83333 8.33366H15.1667L14.2917 5.83366H5.70833L4.83333 8.33366ZM6.25 13.3337C6.59722 13.3337 6.89222 13.212 7.135 12.9687C7.37833 12.7259 7.5 12.4309 7.5 12.0837C7.5 11.7364 7.37833 11.4414 7.135 11.1987C6.89222 10.9553 6.59722 10.8337 6.25 10.8337C5.90278 10.8337 5.60778 10.9553 5.365 11.1987C5.12167 11.4414 5 11.7364 5 12.0837C5 12.4309 5.12167 12.7259 5.365 12.9687C5.60778 13.212 5.90278 13.3337 6.25 13.3337ZM13.75 13.3337C14.0972 13.3337 14.3922 13.212 14.635 12.9687C14.8783 12.7259 15 12.4309 15 12.0837C15 11.7364 14.8783 11.4414 14.635 11.1987C14.3922 10.9553 14.0972 10.8337 13.75 10.8337C13.4028 10.8337 13.1078 10.9553 12.865 11.1987C12.6217 11.4414 12.5 11.7364 12.5 12.0837C12.5 12.4309 12.6217 12.7259 12.865 12.9687C13.1078 13.212 13.4028 13.3337 13.75 13.3337Z" fill="currentColor"/></svg>
+            <span class="text-[12px] leading-[normal] font-medium whitespace-nowrap">Car Route</span>
+          </span>
+          <span class="mt-[10px] flex h-[26px] items-center justify-center text-[19px] leading-[normal] font-bold tracking-[-.01em] text-tp-row-text tabular-nums">13h 48m</span>
+          <span class="mt-[4px] flex h-[20px] items-center justify-center text-[11.5px] leading-[normal] font-normal text-muted-foreground tabular-nums">875 mi</span>
         </button>
-        <button type="button" class="rp-opt-locked">
-          <span class="rp-route-name"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Truck Route 1</b></span>
-          <span class="mem">Members only</span>
+        <button type="button" class="rp-opt-locked flex flex-1 flex-col items-center gap-0 rounded-md p-[14px] text-center min-w-[128px] cursor-pointer bg-transparent no-underline transition-[background] duration-[120ms] ease-[ease] hover:bg-muted">
+          <span class="flex items-center gap-[6px] whitespace-nowrap text-muted-foreground">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="block flex-none"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.74416 9.756C2.58788 9.91228 2.50008 10.1242 2.50008 10.3453V17.5001C2.50008 17.9603 2.87318 18.3334 3.33341 18.3334H4.16675C4.62699 18.3334 5.00008 17.9603 5.00008 17.5001V15.8334H15.0001V17.5001C15.0001 17.9603 15.3732 18.3334 15.8334 18.3334H16.6667C17.127 18.3334 17.5001 17.9603 17.5001 17.5001V10.3453C17.5001 10.1242 17.4123 9.91228 17.256 9.756L15.8334 8.33341V4.16675L15.19 2.23656C15.0766 1.89627 14.7581 1.66675 14.3994 1.66675H5.60071C5.24202 1.66675 4.92357 1.89627 4.81014 2.23656L4.16675 4.16675V8.33341L2.74416 9.756ZM14.1667 5.00008H5.83341V8.33341H14.1667V5.00008ZM5.00008 10.8334H7.50008V13.3334H5.00008V10.8334ZM15.0001 10.8334H12.5001V13.3334H15.0001V10.8334Z" fill="currentColor"/><path d="M1.66675 5.00008C1.66675 4.53984 2.03984 4.16675 2.50008 4.16675C2.96032 4.16675 3.33341 4.53984 3.33341 5.00008V7.50008C3.33341 7.96032 2.96032 8.33341 2.50008 8.33341C2.03984 8.33341 1.66675 7.96032 1.66675 7.50008V5.00008Z" fill="currentColor"/><path d="M17.5001 4.16675C17.0398 4.16675 16.6667 4.53984 16.6667 5.00008V7.50008C16.6667 7.96032 17.0398 8.33341 17.5001 8.33341C17.9603 8.33341 18.3334 7.96032 18.3334 7.50008V5.00008C18.3334 4.53984 17.9603 4.16675 17.5001 4.16675Z" fill="currentColor"/></svg>
+            <span class="text-[12px] leading-[normal] font-medium whitespace-nowrap">Truck Route 1</span>
+          </span>
+          <span class="rp-lock mt-[10px] flex h-[26px] items-center justify-center"><img src="assets/planner/route-lock.svg" alt="Locked" width="26" height="26" class="block h-[26px] w-[26px] max-w-none"></span>
+          <span class="rp-open mt-[10px] flex h-[26px] items-center justify-center text-[14px] leading-[normal] font-semibold text-primary" hidden>Open</span>
+          <span class="mem mt-[6px] flex h-[20px] items-center justify-center text-[12.5px] leading-[normal] font-semibold text-primary">Members only</span>
         </button>
-        <button type="button" class="rp-opt-locked">
-          <span class="rp-route-name"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Truck Route 2</b></span>
-          <span class="mem">Members only</span>
+        <button type="button" class="rp-opt-locked flex flex-1 flex-col items-center gap-0 rounded-md p-[14px] text-center min-w-[128px] cursor-pointer bg-transparent no-underline transition-[background] duration-[120ms] ease-[ease] hover:bg-muted">
+          <span class="flex items-center gap-[6px] whitespace-nowrap text-muted-foreground">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="block flex-none"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.74416 9.756C2.58788 9.91228 2.50008 10.1242 2.50008 10.3453V17.5001C2.50008 17.9603 2.87318 18.3334 3.33341 18.3334H4.16675C4.62699 18.3334 5.00008 17.9603 5.00008 17.5001V15.8334H15.0001V17.5001C15.0001 17.9603 15.3732 18.3334 15.8334 18.3334H16.6667C17.127 18.3334 17.5001 17.9603 17.5001 17.5001V10.3453C17.5001 10.1242 17.4123 9.91228 17.256 9.756L15.8334 8.33341V4.16675L15.19 2.23656C15.0766 1.89627 14.7581 1.66675 14.3994 1.66675H5.60071C5.24202 1.66675 4.92357 1.89627 4.81014 2.23656L4.16675 4.16675V8.33341L2.74416 9.756ZM14.1667 5.00008H5.83341V8.33341H14.1667V5.00008ZM5.00008 10.8334H7.50008V13.3334H5.00008V10.8334ZM15.0001 10.8334H12.5001V13.3334H15.0001V10.8334Z" fill="currentColor"/><path d="M1.66675 5.00008C1.66675 4.53984 2.03984 4.16675 2.50008 4.16675C2.96032 4.16675 3.33341 4.53984 3.33341 5.00008V7.50008C3.33341 7.96032 2.96032 8.33341 2.50008 8.33341C2.03984 8.33341 1.66675 7.96032 1.66675 7.50008V5.00008Z" fill="currentColor"/><path d="M17.5001 4.16675C17.0398 4.16675 16.6667 4.53984 16.6667 5.00008V7.50008C16.6667 7.96032 17.0398 8.33341 17.5001 8.33341C17.9603 8.33341 18.3334 7.96032 18.3334 7.50008V5.00008C18.3334 4.53984 17.9603 4.16675 17.5001 4.16675Z" fill="currentColor"/></svg>
+            <span class="text-[12px] leading-[normal] font-medium whitespace-nowrap">Truck Route 2</span>
+          </span>
+          <span class="rp-lock mt-[10px] flex h-[26px] items-center justify-center"><img src="assets/planner/route-lock.svg" alt="Locked" width="26" height="26" class="block h-[26px] w-[26px] max-w-none"></span>
+          <span class="rp-open mt-[10px] flex h-[26px] items-center justify-center text-[14px] leading-[normal] font-semibold text-primary" hidden>Open</span>
+          <span class="mem mt-[6px] flex h-[20px] items-center justify-center text-[12.5px] leading-[normal] font-semibold text-primary">Members only</span>
         </button>
+      </div>
       </div>
 
       <button class="rp-btn-save" type="button" id="rp-save">Save route</button>
@@ -491,6 +507,6 @@ document.querySelectorAll(".tp-cam-pick").forEach(function (pick) {
 
 <div class="rp-phone-wrap"><div class="rp-phone-frame"><iframe id="rp-iframe" title="phone preview"></iframe></div></div>
 
-<script src="prototype.js?v=20261209ad"></script>
+<script src="prototype.js?v=20261209ae"></script>
 </body>
 </html>

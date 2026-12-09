@@ -7,7 +7,7 @@
 - 原型：https://amandazhang8.github.io/truckerpath-route-planner-prototype/index.html
 - PRD：https://truckerpath.atlassian.net/wiki/spaces/Truckerpath/pages/4695326835
 
-打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209l`，脚本是 `prototype.js?v=20261209ad`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
+打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209l` 和 `prototype.css?v=20261209o`，脚本是 `prototype.js?v=20261209ae`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
 
 落地页对照 https://truckerpath.com/truck-route-planner 。下表没写到的，照线上做。结果页线上没有，从第 4 节起，整页是新的。
 
@@ -82,7 +82,7 @@ Mixpanel 项目：`Trucker Path All Projects`（775201）。沿用已经在 truc
 
 起点和终点各一行城市，才能放进 456px。Tab 上的数字贴在词旁边，不能压住词。数字对所有身份都用警告色。
 
-三条路线卡片照线上结果页。选中的小车路线是蓝点、`Car Route`、时间和里程。两条卡车路线是一把锁和名字。未登录和免费账号写 `Members only`，会员写 `In the app`，都是灰色。卡片和 `Save route` 之间不写字。Joliet 那座桥只出现在下面的限高区。
+三条路线用线上结果页那一整条托盘，不要拆成三张各自描边的卡片。选中的小车路线是小车图标、`Car Route`、蓝边和浅蓝底，时间和里程居中。两条卡车路线是卡车图标、26px 的锁、`Members only`，这四个字是站点蓝、半粗，不是灰色。会员不显示锁，写成 `Open` 和 `In the app`，也都是站点蓝。不要蓝点，不要名字旁边的线框锁。卡片和 `Save route` 之间不写字。Joliet 那座桥只出现在下面的限高区。
 
 ### Restrictions
 

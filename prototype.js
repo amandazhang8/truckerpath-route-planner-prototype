@@ -173,7 +173,14 @@
   }
   function renderRoutes(){
     var member=role==='member';
-    $$('.rp-opt-locked .mem').forEach(function(el){el.textContent=member?'In the app':'Members only'});
+    $$('.rp-opt-locked').forEach(function(el){
+      var lock=el.querySelector('.rp-lock');
+      var open=el.querySelector('.rp-open');
+      var mem=el.querySelector('.mem');
+      if(lock) lock.hidden=member;
+      if(open) open.hidden=!member;
+      if(mem) mem.textContent=member?'In the app':'Members only';
+    });
   }
   function renderRestr(){
     var host=$('#rp-restr-rows'), lock=$('#rp-restr-lock'), guest=role==='guest';
