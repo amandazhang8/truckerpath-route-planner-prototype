@@ -3,18 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Truck Route Planner — Interactive Prototype | Trucker Path</title>
+<title>Truck Route Planner — Check Low Bridges | Trucker Path</title>
+<meta name="description" content="Check a route for a 13 ft 6 in tall, 80,000 lb rig. The page lists reported low bridges, weight limits, truck stops, parking, and cameras. It does not draw the truck route.">
 <meta name="robots" content="noindex">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+  {"@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Trucker Path","item":"https://truckerpath.com/"},
+    {"@type":"ListItem","position":2,"name":"Truck Route Planner","item":"https://truckerpath.com/truck-route-planner/"}
+  ]},
+  {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Google Maps have a truck route option?","acceptedAnswer":{"@type":"Answer","text":"No. Google Maps has no truck mode in the United States, and no field for height or weight."}},{"@type":"Question","name":"How do I avoid low bridges on my route?","acceptedAnswer":{"@type":"Answer","text":"This check shows the low bridges on the car route, with the height on the sign. A free account shows every low bridge on this page. The truck route around those bridges comes with membership."}},{"@type":"Question","name":"What does the truck route planner check?","acceptedAnswer":{"@type":"Answer","text":"This check shows the car route, the low bridges and weight limits drivers reported, and the truck stops, parking, and cameras on that route. It uses a standard rig: 13 ft 6 in tall, 80,000 lbs, and 5 axles. It does not draw the truck route."}},{"@type":"Question","name":"Is the truck route planner free?","acceptedAnswer":{"@type":"Answer","text":"Yes. You run the check with no account. A free account shows every low bridge, place, and camera location on this page. Membership includes the truck route. The trial is 7 days, and it starts when you start the membership."}},{"@type":"Question","name":"Where is the truck route?","acceptedAnswer":{"@type":"Answer","text":"In the Trucker Path app, with membership. This page shows the bridge or the weight limit that stops a standard rig."}},{"@type":"Question","name":"What if my truck is taller or heavier?","acceptedAnswer":{"@type":"Answer","text":"This check uses a standard rig: 13 ft 6 in tall, 80,000 lbs, and 5 axles. You set your height and weight in the Trucker Path app before you roll."}},{"@type":"Question","name":"Can I add a stop?","acceptedAnswer":{"@type":"Answer","text":"Yes. You add up to 3 stops."}},{"@type":"Question","name":"Where do I watch the cameras on the route?","acceptedAnswer":{"@type":"Answer","text":"This page lists the cameras on the route. You watch them in the Trucker Path app with a free account."}}]}
+]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site-chrome.css">
 <link rel="stylesheet" href="assets/site-design.min.css">
-<link rel="stylesheet" href="assets/planner.css">
+<link rel="stylesheet" href="assets/planner.css?v=20261209g">
 <link rel="stylesheet" href="assets/planner-app.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<link rel="stylesheet" href="prototype.css?v=20261201k">
+<link rel="stylesheet" href="prototype.css?v=20261209m">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero" data-role="guest">
 
@@ -179,164 +189,103 @@ src="assets/svg/icon-arrow-right-bold-white.svg" alt="" aria-hidden=true /></but
 aria-expanded=false aria-controls=tp-site-navigation aria-label="Open menu"><span></span><span></span><span></span></button></div></div><button class="tp-site-header__backdrop js-tp-site-nav-backdrop" type=button
 aria-label="Close menu" tabindex=-1></button></header>
 
-<main id=tp-main tabindex=-1 data-ssr-navigation=true data-locations-ssr=true data-locations-transitions=true><div class=tp-planner><a class=tp-planner-skip href="#tp-check">Skip to the route check</a><section class=tp-planner-hero><div class=tp-site-container><nav class=tp-planner-breadcrumb aria-label=Breadcrumb><ol><li><a href="/">Trucker Path</a></li><li aria-hidden=true class=tp-planner-breadcrumb__sep>›</li><li aria-current=page>Truck Route Planner</li></ol></nav><div class=tp-planner-hero__grid><div class=tp-planner-hero__copy><p class="tp-planner-eyebrow tp-planner-hero__eyebrow">Truck route planner</p><h1 class="tp-site-type-gradient-on-dark tp-planner-h1">Will your route clear? Check it before you roll.</h1><p class=tp-planner-hero__intro>Enter a start and end point. We show you the route a car GPS would give you — and the low bridges and weight limits we know about on it.</p></div><div id=tp-check><div data-trp-form-static class="tp-planner-card tp-planner-hero__form"><form class=tp-planner-form id=tp-planner-landing method=get
+<main id=tp-main tabindex=-1 data-ssr-navigation=true data-locations-ssr=true data-locations-transitions=true><div class=tp-planner><a class=tp-planner-skip href="#tp-check">Skip to the route check</a><section class=tp-planner-hero><div class=tp-site-container><nav class=tp-planner-breadcrumb aria-label=Breadcrumb><ol><li><a href="/">Trucker Path</a></li><li aria-hidden=true class=tp-planner-breadcrumb__sep>›</li><li aria-current=page>Truck Route Planner</li></ol></nav><div class=tp-planner-hero__grid><div class=tp-planner-hero__copy><p class="tp-planner-eyebrow tp-planner-hero__eyebrow">Truck route planner</p><h1 class="tp-site-type-gradient-on-dark tp-planner-h1">Will your route clear? Check it before you roll.</h1><p class=tp-planner-hero__intro>This check shows the car route, the low bridges and weight limits drivers reported, and the truck stops, parking, and cameras on that route. A standard rig is 13 ft 6 in tall, 80,000 lbs, and 5 axles.</p></div><div id=tp-check><div data-trp-form-static class="tp-planner-card tp-planner-hero__form"><form class=tp-planner-form id=tp-planner-landing method=get
 action="/truck-route-planner/result" data-planner-form><div class=tp-planner-form__fields><div class=tp-site-field><label class=tp-site-field__label for=trp-static-origin>Start</label><input class=tp-site-input id=trp-static-origin name=o type=text data-trp-static-field=origin
-maxlength=120 autocomplete=off placeholder="Starting city, state or ZIP"></div><div class=tp-site-field><label class=tp-site-field__label for=trp-static-destination>Destination</label><input class=tp-site-input id=trp-static-destination name=d type=text data-trp-static-field=destination
+maxlength=120 autocomplete=off placeholder="Starting city, state or ZIP"></div><div id="tp-stops"></div><button class="tp-addstop" id="tp-add-stop" type="button">+ Add a stop</button><div class=tp-site-field><label class=tp-site-field__label for=trp-static-destination>Destination</label><input class=tp-site-input id=trp-static-destination name=d type=text data-trp-static-field=destination
 maxlength=120 autocomplete=off placeholder="Destination city, state or ZIP"></div></div><button class="tp-site-button tp-site-button_component tp-site-button_size-landing tp-site-button_variant-primary tp-site-button_surface-light tp-planner-form__submit" type=submit
 ><span>Check this route</span></button><p class="tp-planner-form__free tp-site-type-caption">Restrictions reported and verified by Trucker Path drivers</p><p class="tp-planner-form__assumption tp-site-type-caption"> Checked against a
 <strong>standard rig</strong> — 13 ft 6 in tall, 80,000 lbs, 5 axles.
-</p></form></div><div data-trp-form-island data-planner-island=landing-form></div></div></div></div></section><div class=tp-planner-band><div class="tp-site-container tp-planner-stack"><p class=tp-planner-note>A car GPS routes you by distance and time. It does not know your truck is <strong>13 ft 6 in</strong> tall or weighs <strong>80,000 lbs</strong>, so it will send you under bridges you cannot clear and across bridges you are not rated for. This page checks any route against the restrictions Trucker Path drivers report, and shows you exactly where the car route breaks down.</p><section><h2 class=tp-planner-h2>How it works</h2><p class=tp-planner-intro>Three steps, no setup.</p><ol class=tp-planner-cards><li class=tp-planner-tile><span class=tp-planner-step aria-hidden=true>1</span><h3 class=tp-planner-card__title>Enter your route</h3><p class=tp-planner-card__body>City, state, ZIP, address or highway exit. Both ends.</p></li><li class=tp-planner-tile><span class=tp-planner-step aria-hidden=true>2</span><h3 class=tp-planner-card__title>We check it against a standard rig</h3><p class=tp-planner-card__body>13′6″ tall, 80,000 lbs, 5 axles — no setup needed.</p></li><li class=tp-planner-tile><span class=tp-planner-step aria-hidden=true>3</span><h3 class=tp-planner-card__title>See what’s in the way</h3><p class=tp-planner-card__body>Every low bridge and weight limit we know about on the car route, with how far in it is and the exact clearance or limit.</p></li></ol></section><section><h2 class=tp-planner-h2>What we check on your route</h2><p class=tp-planner-intro>Two kinds of problem, each shown with its exact location along your route.</p><ul class=tp-planner-cards><li class=tp-planner-tile><img class=tp-planner-sign src="assets/planner/height.svg"
-alt="" width=40 height=40 loading=lazy><h3 class=tp-planner-card__title>Low clearance</h3><p class=tp-planner-card__body>Overpasses and tunnels below 13 ft 6 in, with the posted clearance and how much margin is left.</p></li><li class=tp-planner-tile><img class=tp-planner-sign src="assets/planner/weight.svg"
-alt="" width=40 height=40 loading=lazy><h3 class=tp-planner-card__title>Weight limits</h3><p class=tp-planner-card__body>Posted bridge and road weight limits below 80,000 lbs anywhere on the route.</p></li></ul></section><section><h2 class=tp-planner-h2>Why Google Maps gets truck routes wrong</h2><p class=tp-planner-intro>Google Maps has no truck mode in the United States. It has no field for your height or weight, so it cannot avoid what it does not know about:</p><ul class=tp-planner-points><li>Low overpasses — a 13 ft 2 in bridge is a safe road for a car and a stopped truck for you</li><li>Posted bridge weight limits — routinely below 80,000 lbs on county roads and older spans</li></ul></section></div></div><div class="tp-planner-band tp-planner-band_dark"><div class=tp-site-container><section class=tp-planner-comparison><header><p class="tp-planner-eyebrow tp-planner-comparison__eyebrow">Car route vs. truck route</p><h2 class="tp-planner-h2 tp-planner-on-dark">The same road, checked two very different ways</h2><p class=tp-planner-on-dark-muted>Google Maps has no truck mode in the United States, so it cannot avoid what it does not know about. This page checks the identical route against the restrictions that stop a rig.</p></header><div class=tp-planner-compare><div class=tp-planner-compare__col><p class=tp-planner-compare__source>Google Maps</p><h3 class=tp-planner-compare__verdict>No truck mode</h3><ul><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_close tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+</p></form></div><div data-trp-form-island data-planner-island=landing-form></div></div></div></div></section><div class=tp-planner-band><div class="tp-site-container tp-planner-stack"><section><h2 class=tp-planner-h2>What the Check Shows</h2><p class=tp-planner-intro>Low bridges, weight limits, places, and cameras. Each one shows how far it is along the route.</p><ul class=tp-planner-cards><li class=tp-planner-tile><img class=tp-planner-sign src="assets/planner/height.svg"
+alt="" width=40 height=40 loading=lazy><h3 class=tp-planner-card__title>Low clearance</h3><p class=tp-planner-card__body>Overpasses with less than 13 ft 6 in of clearance, and the height on the sign.</p></li><li class=tp-planner-tile><img class=tp-planner-sign src="assets/planner/weight.svg"
+alt="" width=40 height=40 loading=lazy><h3 class=tp-planner-card__title>Weight limits</h3><p class=tp-planner-card__body>Posted bridge and road limits below 80,000 lbs.</p></li><li class=tp-planner-tile><img class=tp-planner-sign src="assets/locations/type-icons/truck-stops.svg" alt="" width=40 height=40 loading=lazy><h3 class=tp-planner-card__title>Places on the route</h3><p class=tp-planner-card__body>Truck stops, diesel, and parking on that route, and how far along it each one is.</p></li><li class=tp-planner-tile><span class=rp-camdot aria-hidden=true><b>Cam</b></span><h3 class=tp-planner-card__title>Cameras on the route</h3><p class=tp-planner-card__body>Cameras on that route. <a class=tp-site-link href="/traffic-cameras/">Traffic cameras</a></p></li></ul></section></div></div><div class="tp-planner-band tp-planner-band_dark"><div class=tp-site-container><section class=tp-planner-comparison><header><p class="tp-planner-eyebrow tp-planner-comparison__eyebrow">The car route</p><h2 class="tp-planner-h2 tp-planner-on-dark">Google Maps</h2><p class=tp-planner-on-dark-muted>Google Maps has no truck mode in the United States, and no field for height or weight. You see the height and weight limits, the places, and the cameras on that route. The truck route comes with membership.</p></header><div class=tp-planner-compare><div class=tp-planner-compare__col><p class=tp-planner-compare__source>Google Maps</p><h3 class=tp-planner-compare__verdict>No truck mode</h3><ul><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_close tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
 aria-hidden=true focusable=false><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
-/></svg></span><span class=tp-planner-compare__text><strong>No height or weight input</strong><span>There is nowhere to tell it what your rig is.</span></span></li><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_close tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+/></svg></span><span class=tp-planner-compare__text><strong>No height or weight input</strong></span></li><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_close tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
 aria-hidden=true focusable=false><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
-/></svg></span><span class=tp-planner-compare__text><strong>Routes you under low overpasses</strong><span>A 13 ft 2 in bridge is a safe road for a car.</span></span></li><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_close tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
+/></svg></span><span class=tp-planner-compare__text><strong>Low bridge</strong><span>A car fits under a bridge a standard rig does not.</span></span></li><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_close tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
 aria-hidden=true focusable=false><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
-/></svg></span><span class=tp-planner-compare__text><strong>Ignores posted weight limits</strong><span>County roads and older spans are routinely under 80,000 lbs.</span></span></li></ul></div><div class="tp-planner-compare__col tp-planner-compare__col_ours"><p class=tp-planner-compare__source>This route check</p><h3 class=tp-planner-compare__verdict>Built for your rig</h3><ul><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_check tp-site-icon_size-sm tp-site-icon_source-framer tp-site-icon_style-custom" viewBox="0 0 16 16"
+/></svg></span><span class=tp-planner-compare__text><strong>Posted weight</strong><span>The limit is on the sign.</span></span></li></ul></div><div class="tp-planner-compare__col tp-planner-compare__col_ours"><p class=tp-planner-compare__source>This route check</p><h3 class=tp-planner-compare__verdict>This check</h3><ul><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_check tp-site-icon_size-sm tp-site-icon_source-framer tp-site-icon_style-custom" viewBox="0 0 16 16"
 aria-hidden=true focusable=false><path d="M3.25 8.25 6.5 11.5 12.75 4.75"
-/></svg></span><span class=tp-planner-compare__text><strong>Checked against a standard rig</strong><span>13 ft 6 in tall, 80,000 lbs, 5 axles — no setup needed.</span></span></li><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_check tp-site-icon_size-sm tp-site-icon_source-framer tp-site-icon_style-custom" viewBox="0 0 16 16"
+/></svg></span><span class=tp-planner-compare__text><strong>Posted height, and how far along the route</strong><span>The height on the sign for each low bridge drivers reported on the car route.</span></span></li><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_check tp-site-icon_size-sm tp-site-icon_source-framer tp-site-icon_style-custom" viewBox="0 0 16 16"
 aria-hidden=true focusable=false><path d="M3.25 8.25 6.5 11.5 12.75 4.75"
-/></svg></span><span class=tp-planner-compare__text><strong>Every low overpass on the route</strong><span>With the posted clearance and how much margin is left.</span></span></li><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_check tp-site-icon_size-sm tp-site-icon_source-framer tp-site-icon_style-custom" viewBox="0 0 16 16"
+/></svg></span><span class=tp-planner-compare__text><strong>Posted weight limits</strong><span>Bridge and road limits below 80,000 lbs, and how far along the route.</span></span></li><li><span class=tp-planner-compare__mark aria-hidden=true><svg class="tp-site-icon tp-site-icon_check tp-site-icon_size-sm tp-site-icon_source-framer tp-site-icon_style-custom" viewBox="0 0 16 16"
 aria-hidden=true focusable=false><path d="M3.25 8.25 6.5 11.5 12.75 4.75"
-/></svg></span><span class=tp-planner-compare__text><strong>Every posted weight limit</strong><span>Bridge and road limits below 80,000 lbs, located by distance from your start.</span></span></li></ul></div></div></section></div></div><div class=tp-planner-band><div class=tp-site-container><section><h2 class=tp-planner-h2>Check a common lane</h2><p class=tp-planner-intro>Major freight corridors, ready to run.</p><ul class=tp-planner-lanes><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Newark%2C+NJ&amp;olat=40.7357&amp;olng=-74.1724&amp;d=Chicago%2C+IL&amp;dlat=41.8781&amp;dlng=-87.6298"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Newark, NJ</span><span>Chicago, IL</span></span></span><span class=tp-planner-lane__cta>Check this lane
-<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
-aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Chicago%2C+IL&amp;olat=41.8781&amp;olng=-87.6298&amp;d=Atlanta%2C+GA&amp;dlat=33.749&amp;dlng=-84.388"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Chicago, IL</span><span>Atlanta, GA</span></span></span><span class=tp-planner-lane__cta>Check this lane
-<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
-aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Dallas%2C+TX&amp;olat=32.7767&amp;olng=-96.797&amp;d=Houston%2C+TX&amp;dlat=29.7604&amp;dlng=-95.3698"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Dallas, TX</span><span>Houston, TX</span></span></span><span class=tp-planner-lane__cta>Check this lane
-<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
-aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Dallas%2C+TX&amp;olat=32.7767&amp;olng=-96.797&amp;d=San+Antonio%2C+TX&amp;dlat=29.4241&amp;dlng=-98.4936"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Dallas, TX</span><span>San Antonio, TX</span></span></span><span class=tp-planner-lane__cta>Check this lane
-<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
-aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Jacksonville%2C+FL&amp;olat=30.3322&amp;olng=-81.6557&amp;d=Richmond%2C+VA&amp;dlat=37.5407&amp;dlng=-77.436"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Jacksonville, FL</span><span>Richmond, VA</span></span></span><span class=tp-planner-lane__cta>Check this lane
-<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
-aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Chicago%2C+IL&amp;olat=41.8781&amp;olng=-87.6298&amp;d=Memphis%2C+TN&amp;dlat=35.1495&amp;dlng=-90.049"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Chicago, IL</span><span>Memphis, TN</span></span></span><span class=tp-planner-lane__cta>Check this lane
-<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
-aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Boston%2C+MA&amp;olat=42.3601&amp;olng=-71.0589&amp;d=New+York%2C+NY&amp;dlat=40.7128&amp;dlng=-74.006"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Boston, MA</span><span>New York, NY</span></span></span><span class=tp-planner-lane__cta>Check this lane
-<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
-aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Philadelphia%2C+PA&amp;olat=39.9526&amp;olng=-75.1652&amp;d=Baltimore%2C+MD&amp;dlat=39.2904&amp;dlng=-76.6122"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Philadelphia, PA</span><span>Baltimore, MD</span></span></span><span class=tp-planner-lane__cta>Check this lane
-<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
-aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Baltimore%2C+MD&amp;olat=39.2904&amp;olng=-76.6122&amp;d=Richmond%2C+VA&amp;dlat=37.5407&amp;dlng=-77.436"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Baltimore, MD</span><span>Richmond, VA</span></span></span><span class=tp-planner-lane__cta>Check this lane
-<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
-aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Chicago%2C+IL&amp;olat=41.8781&amp;olng=-87.6298&amp;d=Detroit%2C+MI&amp;dlat=42.3314&amp;dlng=-83.0458"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Chicago, IL</span><span>Detroit, MI</span></span></span><span class=tp-planner-lane__cta>Check this lane
-<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
-aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=New+York%2C+NY&amp;olat=40.7128&amp;olng=-74.006&amp;d=Philadelphia%2C+PA&amp;dlat=39.9526&amp;dlng=-75.1652"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>New York, NY</span><span>Philadelphia, PA</span></span></span><span class=tp-planner-lane__cta>Check this lane
-<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
-aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-/></svg></span></a></li><li><a class=tp-planner-lane href="/truck-route-planner/result?o=Chicago%2C+IL&amp;olat=41.8781&amp;olng=-87.6298&amp;d=Indianapolis%2C+IN&amp;dlat=39.7684&amp;dlng=-86.1581"><span class=tp-planner-lane__route><span class=tp-planner-lane__track aria-hidden=true><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class=tp-planner-lane__line></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class=tp-planner-lane__cities><span>Chicago, IL</span><span>Indianapolis, IN</span></span></span><span class=tp-planner-lane__cta>Check this lane
-<svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp" viewBox="0 -960 960 960"
-aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"
-/></svg></span></a></li></ul></section></div></div><div class="tp-planner-band tp-planner-band_alt"><div class=tp-site-container><section><h2 class=tp-planner-h2>Truck route planning — FAQ</h2><dl class=tp-planner-faq><div><dt>Does Google Maps have a truck route option?</dt><dd>No. Google Maps has no truck mode in the United States and no way to account for your height or weight, so it cannot route around low bridges or posted weight limits. This page shows you exactly where that becomes a problem on your route.</dd></div><div><dt>How do I avoid low bridges on my route?</dt><dd>Enter your route above. Every overpass on the car route that sits below 13 ft 6 in that we know about is listed with its posted clearance and how far into the route it is. The truck-safe routes in the Trucker Path app are calculated to avoid them.</dd></div><div><dt>What truck size is this checked against?</dt><dd>A standard tractor-trailer — 13 ft 6 in tall, 80,000 lbs, 5 axles. That covers most rigs on the road. There is nothing to set up.</dd></div><div><dt>My load is over-height or over-weight. Can I still use this?</dt><dd>The results here will understate your risk, because they are calculated for a standard rig. Set your exact specs in the Trucker Path app and re-check before you plan the trip.</dd></div><div><dt>Is this free? Do I need an account?</dt><dd>The route check is free and needs no account. Every low clearance and weight limit we know about on the route is listed. The truck-safe routes themselves are in the Trucker Path app.</dd></div></dl><p class=tp-planner-account-entry><a class=tp-site-link href="/signup?utm_campaign=tpweb_planner&amp;utm_content=tpw_planner_inline"
->Create a free account to save routes</a></p></section></div></div><div class="tp-planner-band tp-planner-band_foot"><div class="tp-site-container tp-planner-stack"><section><h2 class="tp-planner-eyebrow tp-planner-foot__label">Find places along your route</h2><ul class=tp-planner-places><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/truck-stops/">Truck stops</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/rest-area/">Rest areas</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/truck-parking-near-me/">Truck parking</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/diesel-stations-near-me/">Diesel stations</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/weigh-stations-near-me/">Weigh stations</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/truck-wash-near-me/">Truck wash</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/truck-repair-near-me/">Truck repair</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/truck-tires-near-me/">Truck tires</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/hotels-near-me-with-truck-parking/">Hotels with truck parking</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/walmarts-near-me-with-truck-parking/">Walmarts with truck parking</a></li></ul></section><p class=tp-planner-disclaimer><strong>About this data.</strong> This check assumes a standard rig — 13 ft 6 in tall, 80,000 lbs, 5 axles. Restriction points are reported and verified by the Trucker Path driver community.
-<strong>This page shows the restrictions we know about on the car route — it is not a guarantee that no others exist, and it is not a truck-safe route.</strong> The truck-safe routes in the app are calculated to avoid them. Always confirm posted signage on the road.
-</p></div></div></div></main>
+/></svg></span><span class=tp-planner-compare__text><strong>Places and cameras</strong><span>Truck stops, parking, and cameras on that route.</span></span></li></ul></div></div></section></div></div><div class="tp-planner-band tp-planner-band_alt tp-planner-band_snug"><div class="tp-site-container"><section><h2 class="tp-planner-h2">Check a common lane</h2><p class="tp-planner-intro">A lane fills the form.</p><ul class="tp-planner-lanes tp-planner-lanes_dense"><li><a class="tp-planner-lane" href="#tp-check" data-from="Newark, NJ" data-to="Chicago, IL"><span class="tp-planner-lane__route"><span class="tp-planner-lane__track" aria-hidden="true"><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class="tp-planner-lane__line"></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class="tp-planner-lane__cities"><span>Newark, NJ</span><span>Chicago, IL</span></span></span><span class="tp-planner-lane__cta">Check this lane <svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane" href="#tp-check" data-from="Chicago, IL" data-to="Atlanta, GA"><span class="tp-planner-lane__route"><span class="tp-planner-lane__track" aria-hidden="true"><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class="tp-planner-lane__line"></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class="tp-planner-lane__cities"><span>Chicago, IL</span><span>Atlanta, GA</span></span></span><span class="tp-planner-lane__cta">Check this lane <svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane" href="#tp-check" data-from="Dallas, TX" data-to="Houston, TX"><span class="tp-planner-lane__route"><span class="tp-planner-lane__track" aria-hidden="true"><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class="tp-planner-lane__line"></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class="tp-planner-lane__cities"><span>Dallas, TX</span><span>Houston, TX</span></span></span><span class="tp-planner-lane__cta">Check this lane <svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane" href="#tp-check" data-from="Dallas, TX" data-to="San Antonio, TX"><span class="tp-planner-lane__route"><span class="tp-planner-lane__track" aria-hidden="true"><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class="tp-planner-lane__line"></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class="tp-planner-lane__cities"><span>Dallas, TX</span><span>San Antonio, TX</span></span></span><span class="tp-planner-lane__cta">Check this lane <svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane" href="#tp-check" data-from="Jacksonville, FL" data-to="Richmond, VA"><span class="tp-planner-lane__route"><span class="tp-planner-lane__track" aria-hidden="true"><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class="tp-planner-lane__line"></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class="tp-planner-lane__cities"><span>Jacksonville, FL</span><span>Richmond, VA</span></span></span><span class="tp-planner-lane__cta">Check this lane <svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane" href="#tp-check" data-from="Chicago, IL" data-to="Memphis, TN"><span class="tp-planner-lane__route"><span class="tp-planner-lane__track" aria-hidden="true"><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class="tp-planner-lane__line"></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class="tp-planner-lane__cities"><span>Chicago, IL</span><span>Memphis, TN</span></span></span><span class="tp-planner-lane__cta">Check this lane <svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane" href="#tp-check" data-from="Boston, MA" data-to="New York, NY"><span class="tp-planner-lane__route"><span class="tp-planner-lane__track" aria-hidden="true"><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class="tp-planner-lane__line"></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class="tp-planner-lane__cities"><span>Boston, MA</span><span>New York, NY</span></span></span><span class="tp-planner-lane__cta">Check this lane <svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane" href="#tp-check" data-from="Philadelphia, PA" data-to="Baltimore, MD"><span class="tp-planner-lane__route"><span class="tp-planner-lane__track" aria-hidden="true"><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class="tp-planner-lane__line"></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class="tp-planner-lane__cities"><span>Philadelphia, PA</span><span>Baltimore, MD</span></span></span><span class="tp-planner-lane__cta">Check this lane <svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane" href="#tp-check" data-from="Baltimore, MD" data-to="Richmond, VA"><span class="tp-planner-lane__route"><span class="tp-planner-lane__track" aria-hidden="true"><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class="tp-planner-lane__line"></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class="tp-planner-lane__cities"><span>Baltimore, MD</span><span>Richmond, VA</span></span></span><span class="tp-planner-lane__cta">Check this lane <svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane" href="#tp-check" data-from="Chicago, IL" data-to="Detroit, MI"><span class="tp-planner-lane__route"><span class="tp-planner-lane__track" aria-hidden="true"><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class="tp-planner-lane__line"></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class="tp-planner-lane__cities"><span>Chicago, IL</span><span>Detroit, MI</span></span></span><span class="tp-planner-lane__cta">Check this lane <svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane" href="#tp-check" data-from="New York, NY" data-to="Philadelphia, PA"><span class="tp-planner-lane__route"><span class="tp-planner-lane__track" aria-hidden="true"><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class="tp-planner-lane__line"></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class="tp-planner-lane__cities"><span>New York, NY</span><span>Philadelphia, PA</span></span></span><span class="tp-planner-lane__cta">Check this lane <svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane" href="#tp-check" data-from="Chicago, IL" data-to="Indianapolis, IN"><span class="tp-planner-lane__route"><span class="tp-planner-lane__track" aria-hidden="true"><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class="tp-planner-lane__line"></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class="tp-planner-lane__cities"><span>Chicago, IL</span><span>Indianapolis, IN</span></span></span><span class="tp-planner-lane__cta">Check this lane <svg class="tp-site-icon tp-site-icon_arrow-forward tp-site-icon_size-sm" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li></ul></section></div></div><div class="tp-planner-band tp-planner-band_alt"><div class="tp-site-container"><section><h2 class="tp-planner-h2">Traffic Cameras</h2><p class="tp-planner-intro tp-planner-intro_read">You get interstate cameras by highway or by state, as of <span class="tp-planner-date">December 7, 2026</span>.</p><div class="tp-cam-pick tp-cam-pick_list"><div class="tp-cam-switch" role="tablist" aria-label="List cameras by"><button type="button" class="on" role="tab" aria-selected="true" data-cam-view="highways">Highways</button><button type="button" role="tab" aria-selected="false" data-cam-view="states">States</button></div><ul class="tp-planner-lanes tp-planner-lanes_thirds tp-planner-lanes_dense" data-cam-panel="highways"><li><a class="tp-planner-lane tp-planner-lane_road" href="/traffic-cameras/i-80/"><span class="tp-planner-lane__photo" aria-hidden="true"></span><span class="tp-planner-lane__name">I-80</span><span class="tp-planner-lane__meta">74 in California, 30 in Nevada, 33 in Utah, 95 in Iowa, 14 in Illinois, and 12 in Indiana.</span><span class="tp-planner-lane__cta">See cameras <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane tp-planner-lane_road" href="/traffic-cameras/i-5/"><span class="tp-planner-lane__photo" aria-hidden="true"></span><span class="tp-planner-lane__name">I-5</span><span class="tp-planner-lane__meta">196 in California and 289 in Washington.</span><span class="tp-planner-lane__cta">See cameras <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane tp-planner-lane_road" href="/traffic-cameras/i-90/"><span class="tp-planner-lane__photo" aria-hidden="true"></span><span class="tp-planner-lane__name">I-90</span><span class="tp-planner-lane__meta">122 in Washington, 9 in Idaho, 18 in Wisconsin, 6 in Illinois, 1 in Indiana, and 33 in Ohio.</span><span class="tp-planner-lane__cta">See cameras <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane tp-planner-lane_road" href="/traffic-cameras/i-15/"><span class="tp-planner-lane__photo" aria-hidden="true"></span><span class="tp-planner-lane__name">I-15</span><span class="tp-planner-lane__meta">102 in California, 10 in Nevada, 2 in Arizona, 116 in Utah, and 10 in Idaho.</span><span class="tp-planner-lane__cta">See cameras <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane tp-planner-lane_road" href="/traffic-cameras/i-10/"><span class="tp-planner-lane__photo" aria-hidden="true"></span><span class="tp-planner-lane__name">I-10</span><span class="tp-planner-lane__meta">74 in California, 56 in Arizona, and 102 in Louisiana.</span><span class="tp-planner-lane__cta">See cameras <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane tp-planner-lane_road" href="/traffic-cameras/i-70/"><span class="tp-planner-lane__photo" aria-hidden="true"></span><span class="tp-planner-lane__name">I-70</span><span class="tp-planner-lane__meta">16 in Utah, 11 in Illinois, 97 in Indiana, 34 in Ohio, and 16 in Maryland.</span><span class="tp-planner-lane__cta">See cameras <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li></ul><ul class="tp-planner-lanes tp-planner-lanes_thirds tp-planner-lanes_dense" data-cam-panel="states" hidden><li><a class="tp-planner-lane tp-planner-lane_road" href="/traffic-cameras/ohio/"><span class="tp-planner-lane__photo" aria-hidden="true"></span><span class="tp-planner-lane__name">Ohio</span><span class="tp-planner-lane__meta">51 on I-75, 43 on I-71, 34 on I-70, and 4 more interstates.</span><span class="tp-planner-lane__cta">See cameras <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane tp-planner-lane_road" href="/traffic-cameras/california/"><span class="tp-planner-lane__photo" aria-hidden="true"></span><span class="tp-planner-lane__name">California</span><span class="tp-planner-lane__meta">196 on I-5, 102 on I-15, 74 on I-80, and 2 more interstates.</span><span class="tp-planner-lane__cta">See cameras <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane tp-planner-lane_road" href="/traffic-cameras/indiana/"><span class="tp-planner-lane__photo" aria-hidden="true"></span><span class="tp-planner-lane__name">Indiana</span><span class="tp-planner-lane__meta">185 on I-65, 136 on I-69, 97 on I-70, and 5 more interstates.</span><span class="tp-planner-lane__cta">See cameras <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane tp-planner-lane_road" href="/traffic-cameras/washington/"><span class="tp-planner-lane__photo" aria-hidden="true"></span><span class="tp-planner-lane__name">Washington</span><span class="tp-planner-lane__meta">289 on I-5, 122 on I-90, and 10 on I-82.</span><span class="tp-planner-lane__cta">See cameras <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane tp-planner-lane_road" href="/traffic-cameras/utah/"><span class="tp-planner-lane__photo" aria-hidden="true"></span><span class="tp-planner-lane__name">Utah</span><span class="tp-planner-lane__meta">116 on I-15, 33 on I-80, 29 on I-84, and 16 on I-70.</span><span class="tp-planner-lane__cta">See cameras <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li><li><a class="tp-planner-lane tp-planner-lane_road" href="/traffic-cameras/iowa/"><span class="tp-planner-lane__photo" aria-hidden="true"></span><span class="tp-planner-lane__name">Iowa</span><span class="tp-planner-lane__meta">95 on I-80, 45 on I-35, 42 on I-29, and 7 on I-74.</span><span class="tp-planner-lane__cta">See cameras <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li></ul></div><p class="tp-planner-intro">You get the full list on <a class="tp-site-link" href="/traffic-cameras/">Traffic Cameras</a>.</p><p class="tp-planner-intro"><a class="tp-site-link" href="/traffic/">Traffic and road conditions</a> are in the Trucker Path app.</p></section></div></div><div class="tp-planner-band tp-planner-band_dark"><div class=tp-site-container><section class=tp-planner-offer aria-labelledby=tp-pitch-title><div class=tp-planner-offer__main><p class=tp-planner-offer__eyebrow>Membership</p><h2 class="tp-planner-h2 tp-planner-on-dark" id=tp-pitch-title>The Truck Route Around the Low Bridge</h2><p class=tp-planner-offer__lede>A standard rig is 13 ft 6 in tall. You take the truck route around the bridge that rig does not clear.</p><button class="tp-site-button tp-site-button_component tp-site-button_size-landing tp-site-button_variant-primary tp-site-button_surface-light js-pitch" type=button>Start 7 days free</button></div><div class=tp-planner-offer__side><p class=tp-planner-offer__sidelabel>On a membership</p><ul class=tp-planner-offer__list><li class=tp-planner-offer__lead><strong>Truck route</strong><span>Around the bridge a standard rig does not clear, and the time and miles that route takes.</span></li><li class=tp-planner-offer__lead><strong>Tolls</strong><span>The toll by transponder, cash, or video, and a route around the booths with the time and miles it adds.</span></li><li><strong>Turn-by-turn</strong><span>You drive that route.</span></li></ul><p class=tp-planner-offer__also>Also on the plan: parking prediction, trips with more than 3 stops, CarPlay, offline maps, a fuel plan, and HOS reminders.</p></div></section></div></div><div class="tp-planner-band tp-planner-band_alt"><div class=tp-site-container><section class=tpl-faq aria-labelledby=tp-planner-faq-title><h2 class=tp-planner-h2 id=tp-planner-faq-title>Frequently Asked Questions</h2><details open><summary>Does Google Maps have a truck route option?<span class=tpl-faq-icon aria-hidden=true></span></summary><div class=tpl-faq-answer><p>No. Google Maps has no truck mode in the United States, and no field for height or weight.</p></div></details><details><summary>How do I avoid low bridges on my route?<span class=tpl-faq-icon aria-hidden=true></span></summary><div class=tpl-faq-answer><p>This check shows the low bridges on the car route, with the height on the sign. A free account shows every low bridge on this page. The truck route around those bridges comes with membership.</p></div></details><details><summary>What does the truck route planner check?<span class=tpl-faq-icon aria-hidden=true></span></summary><div class=tpl-faq-answer><p>This check shows the car route, the low bridges and weight limits drivers reported, and the truck stops, parking, and cameras on that route. It uses a standard rig: 13 ft 6 in tall, 80,000 lbs, and 5 axles. It does not draw the truck route.</p></div></details><details><summary>Is the truck route planner free?<span class=tpl-faq-icon aria-hidden=true></span></summary><div class=tpl-faq-answer><p>Yes. You run the check with no account. A free account shows every low bridge, place, and camera location on this page. Membership includes the truck route. The trial is 7 days, and it starts when you start the membership.</p></div></details><details><summary>Where is the truck route?<span class=tpl-faq-icon aria-hidden=true></span></summary><div class=tpl-faq-answer><p>In the Trucker Path app, with membership. This page shows the bridge or the weight limit that stops a standard rig.</p></div></details><details><summary>What if my truck is taller or heavier?<span class=tpl-faq-icon aria-hidden=true></span></summary><div class=tpl-faq-answer><p>This check uses a standard rig: 13 ft 6 in tall, 80,000 lbs, and 5 axles. You set your height and weight in the Trucker Path app before you roll.</p></div></details><details><summary>Can I add a stop?<span class=tpl-faq-icon aria-hidden=true></span></summary><div class=tpl-faq-answer><p>Yes. You add up to 3 stops.</p></div></details><details><summary>Where do I watch the cameras on the route?<span class=tpl-faq-icon aria-hidden=true></span></summary><div class=tpl-faq-answer><p>This page lists the cameras on the route. You watch them in the Trucker Path app with a free account.</p></div></details></section></div></div><div class="tp-planner-band tp-planner-band_foot"><div class="tp-site-container tp-planner-stack"><section><h2 class="tp-planner-eyebrow tp-planner-foot__label">Find places along your route</h2><ul class=tp-planner-places><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/truck-stops/">Truck stops</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/rest-area/">Rest areas</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/truck-parking-near-me/">Truck parking</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/diesel-stations-near-me/">Diesel stations</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/weigh-stations-near-me/">Weigh stations</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/truck-wash-near-me/">Truck wash</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/truck-repair-near-me/">Truck repair</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/truck-tires-near-me/">Truck tires</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/hotels-near-me-with-truck-parking/">Hotels with truck parking</a></li><li><a class=tp-planner-places__link href="https://truckerpath.com/locations/walmarts-near-me-with-truck-parking/">Walmarts with truck parking</a></li></ul></section><p class=tp-planner-disclaimer><strong>About this data.</strong> This check assumes a standard rig — 13 ft 6 in tall, 80,000 lbs, 5 axles. Restriction points are reported and verified by the Trucker Path driver community.
+<strong>This page lists the restrictions, places, and cameras we know about on the car route. It is not a guarantee that no other restriction exists, and it does not draw the truck route.</strong> The truck route comes with membership. Always confirm posted signage on the road.
+</p></div></div>
+<div class="rp-modal" id="tp-join-modal" role="dialog" aria-modal="true" aria-labelledby="tp-join-title">
+  <div class="dim"></div>
+  <div class="tp-wall">
+    <button class="tp-wall__x js-join-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <img class="tp-wall__art" src="/assets/planner/save-stop-illustration.webp" alt="" width="240" height="160">
+    <h3 id="tp-join-title">6th Street</h3>
+    <p class="tp-wall__lede" id="tp-join-lede">This traffic camera opens in the Trucker Path app.</p>
+    <div class="tp-wall__providers" id="tp-join-providers">
+      <a class="tp-wall__btn js-join-go" href="https://truckerpath.com/signup"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1C3.4 21.4 7.4 24 12 24z"/><path fill="#FBBC05" d="M5.4 14.4c-.2-.7-.4-1.4-.4-2.4s.1-1.7.4-2.4V6.5H1.4C.5 8.3 0 10.1 0 12s.5 3.7 1.4 5.5l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4C17.9 1.1 15.2 0 12 0 7.4 0 3.4 2.6 1.4 6.5l4 3.1C6.3 6.8 8.9 4.8 12 4.8z"/></svg>Continue with Google</a>
+      <a class="tp-wall__btn js-join-go" href="https://truckerpath.com/signup"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.7 12.5c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.8-1.4-.1-2.7.8-3.4.8s-1.8-.8-2.9-.8c-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.6 2.2 2.8 2.2 1.1 0 1.5-.7 2.9-.7s1.7.7 2.9.7 2-.1 2.8-2.1c.6-1 1.1-1.9 1.4-3-3.7-1.4-3.6-5.2-1.6-6.2z"/><path fill="currentColor" d="M14.5 6.3c.6-.8 1-1.8.9-2.8-1 .1-2 .6-2.7 1.3-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.7-1.2z"/></svg>Continue with Apple</a>
+      <a class="tp-wall__btn js-join-go" href="https://truckerpath.com/signup"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 7.2 12 13l8.5-5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Continue with Email</a>
+    </div>
+    <a class="tp-wall__app tp-site-button tp-site-button_component tp-site-button_size-compact tp-site-button_variant-primary tp-site-button_surface-light" id="tp-join-go" href="https://truckerpath.com/trucker-path-app" hidden>Watch in the app</a>
+    <p class="tp-wall__foot" id="tp-join-foot">Free. Already have an account? These sign you in.</p>
+  </div>
+</div>
+<script src="/assets/cam-sheet.js?v=20261209m"></script><script>
+document.querySelectorAll(".tp-cam-pick").forEach(function (pick) {
+  pick.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b || !pick.contains(b)) return;
+    var view = b.getAttribute("data-cam-view");
+    if (!view) return;
+    pick.querySelectorAll(".tp-cam-switch button").forEach(function (x) {
+      var on = x === b;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    pick.querySelectorAll("[data-cam-panel]").forEach(function (p) {
+      p.hidden = p.getAttribute("data-cam-panel") !== view;
+    });
+  });
+});
+</script>
+
+
+</div></main>
 
 <!-- ============ PROTOTYPE: result screen — desktop split, mobile stack ============ -->
 <section id="rp-result" hidden>
   <div class="rp-frame">
     <div class="rp-map" id="rp-map"></div>
+    <div class="rp-maptools" id="rp-maptools">
+      <div class="rp-mapfocus" id="rp-mapfocus" role="group" aria-label="Show on the map">
+        <button type="button" class="on" data-focus="all">All</button>
+        <button type="button" data-focus="restr">Restrictions <span>6</span></button>
+        <button type="button" data-focus="places">Places <span>38</span></button>
+        <button type="button" data-focus="roads">Cameras <span>8</span></button>
+      </div>
+      <div class="rp-mapfilter" id="rp-mapfilter">
+        <button class="rp-ff-btn" type="button" aria-expanded="false" aria-haspopup="listbox">
+          <img class="rp-ff-ico" alt="" hidden>
+          <span class="rp-ff-label">All places</span>
+          <b class="rp-ff-n">38</b>
+        </button>
+        <div class="rp-ff-menu" hidden></div>
+      </div>
+    </div>
     <div class="rp-maptype"><button type="button" class="on" data-layer="map">Map</button><button type="button" data-layer="sat">Satellite</button></div>
     <div class="rp-side">
+      <div class="rp-rail-fixed">
       <a class="rp-backlink" id="rp-back">‹ Back to search</a>
       <nav class="rp-crumb">Trucker Path <span>›</span> Truck Route Planner <span>›</span> <b>Truck Route Check</b></nav>
 
       <div class="rp-card rp-check">
         <p class="rp-eyebrow">Truck Route Check</p>
-        <div class="rp-field"><span class="rp-dot" style="background:var(--tpl-blue)"></span><input class="rp-input" id="rp-origin" value="Lexington-Cliffbreakers Riverside, 700 W Riverside Blvd, Rockford, IL 61103, United States"></div>
+        <div class="rp-field"><span class="rp-dot" style="background:var(--tpl-blue)"></span><input class="rp-input" id="rp-origin" value="Rockford, IL, United States"></div>
+        <div id="rp-stops"></div>
+        <button class="rp-addstop" id="rp-add-stop" type="button">+ Add a stop</button>
         <div class="rp-field"><span class="rp-dot" style="background:var(--tpl-warn)"></span><input class="rp-input" id="rp-dest" value="New York, NY, United States"></div>
         <button class="rp-btn-main" type="button" id="rp-recheck">Check this route</button>
-        <p class="rp-caption">Checked against a <b>standard rig</b> — 13 ft 6 in, 80,000 lbs, 5 axles.</p>
+        <p class="rp-caption">Checked against a <b>standard rig</b> — 13 ft 6 in tall, 80,000 lbs, 5 axles.</p>
       </div>
 
-
-      <div class="rp-layers" role="tablist">
-        <button type="button" class="on" data-layer="places">Places</button>
-        <button type="button" data-layer="restr">Restrictions <span class="rp-tabbadge">7</span></button>
-        <button type="button" data-layer="roads">Road conditions <span class="rp-tabbadge">8</span></button>
-      </div>
-
-      <div class="rp-panel" data-panel="restr" hidden>
-        <p class="rp-restr-lead">This car route passes <b>1 overpass a standard rig cannot clear</b> and <b>6 more with less than 6 in</b> of margin.</p>
-        <div class="rp-restr-row rp-stop"><img src="assets/planner/height.svg" alt=""><div><h4>Won’t clear a standard rig</h4><p>0 mi · US-27</p></div><div class="rp-right"><b>13’1”</b><span class="rp-tight">Stops you</span></div></div>
-        <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Tight fit</h4><p>85 mi · I-90 E</p></div><div class="rp-right"><b>13’10”</b></div></div>
-        <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Tight fit</h4><p>143 mi · I-90 E</p></div><div class="rp-right"><b>13’9”</b></div></div>
-        <div class="rp-restr-row"><img src="assets/planner/height.svg" alt=""><div><h4>Tight fit</h4><p>268 mi · I-80 E</p></div><div class="rp-right"><b>13’8”</b></div></div>
-        <div class="rp-restr-row rp-extra"><img src="assets/planner/height.svg" alt=""><div><h4>Tight fit</h4><p>340 mi · I-80 E</p></div><div class="rp-right"><b>13’6”</b></div></div>
-        <div class="rp-restr-row rp-extra"><img src="assets/planner/height.svg" alt=""><div><h4>Tight fit</h4><p>512 mi · I-80 E</p></div><div class="rp-right"><b>13’6”</b></div></div>
-        <div class="rp-morebanner rp-wall" id="rp-restr-lock">
-          <p class="rp-morebanner-t"></p>
-          <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up free</button>
-          <button class="rp-btn-main rp-btn-sm js-pay" type="button">See with membership</button>
-        </div>
-      </div>
-
-      <div class="rp-panel" data-panel="places">
-        <div class="rp-chips">
-          <button class="rp-chip on" data-cat="all" type="button">All</button>
-          <button class="rp-chip" data-cat="truckstops" type="button">Truck stops</button>
-          <button class="rp-chip" data-cat="parking" type="button">Parking</button>
-          <button class="rp-chip" data-cat="diesel" type="button">Diesel</button>
-          <button class="rp-chip" data-cat="rest" type="button">Rest areas</button>
-          <button class="rp-chip" data-cat="hotels" type="button">Hotels</button>
-          <button class="rp-chip" data-cat="walmart" type="button">Walmart</button>
-          <button class="rp-chip" data-cat="repair" type="button">Repair</button>
-          <button class="rp-chip" data-cat="tires" type="button">Tires</button>
-          <button class="rp-chip" data-cat="wash" type="button">Wash</button>
-          <button class="rp-chip" data-cat="weigh" type="button">Weigh stations</button>
-          <button class="rp-chip" data-cat="scales" type="button">Scales</button>
-        </div>
-        <div id="rp-paid-card" class="rp-paid">
-          <span class="rp-badge-ad">SPONSORED</span>
-          <div class="rp-paid-id">
-            <span class="tpl-nearby-card__icon tpl-nearby-card__icon--brand"><img src="assets/locations/brand-icons/pilot.svg" alt=""></span>
-            <div><h4>Pilot — Effingham, IL</h4><p class="rp-paid-sub">1.2 mi off exit 160 · Open 24 hours</p><div class="rp-amen"><span>Diesel</span><span>Showers</span><span>4.5 ★ (1,204)</span></div></div>
-          </div>
-          <div class="rp-actions"><button class="rp-btn-check" type="button">Check</button><button class="rp-btn-call" type="button">Call</button></div>
-        </div>
-        <div id="rp-list"></div>
-        <div class="rp-morebanner" id="rp-places-lock">
-          <p class="rp-morebanner-s">Every place opens its own page with photos, reviews and amenities. Save places and get alerts with a free account.</p>
-          <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up free</button>
-          <button class="rp-btn-main rp-btn-sm js-pay" type="button">See with membership</button>
-        </div>
-      </div>
-
-      <div class="rp-panel" data-panel="roads" hidden>
-        <div class="rp-511-lead">
-          <b>I-80 east is closed</b>
-          <p>All lanes near Bloomsburg, PA, mile 242. Detour via SR-487. Updated 8:41 AM ET.</p>
-        </div>
-        <p class="rp-eyebrow">Cameras on this route</p>
-        <div class="rp-cams">
-          <button class="rp-cam" type="button" data-cam="bloomsburg">
-            <span class="rp-cam-meta"><b>I-80 mm 242 · Bloomsburg, PA</b><span>looking east · refreshed every 30 s in the app</span></span>
-            <span class="rp-cam-gate">Watch in app</span>
-          </button>
-          <button class="rp-cam" type="button" data-cam="joliet">
-            <span class="rp-cam-meta"><b>I-80 exit 187 · Joliet, IL</b><span>ramp camera</span></span>
-            <span class="rp-cam-gate">Watch in app</span>
-          </button>
-          <button class="rp-cam" type="button" data-cam="toledo">
-            <span class="rp-cam-meta"><b>I-80 mm 310 · Toledo, OH</b><span>roadway camera</span></span>
-            <span class="rp-cam-gate">Watch in app</span>
-          </button>
-        </div>
-        <div id="rp-alerts"></div>
-        <div class="rp-counts" hidden><b id="rp-n-closure"></b><b id="rp-n-cons"></b><b id="rp-n-inc"></b><b id="rp-roads-chip"></b></div>
-        <div class="rp-morebanner rp-wall" id="rp-roads-lock">
-          <p class="rp-morebanner-t">7 more alerts on this drive.</p>
-          <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up to see them</button>
-        </div>
-      </div>
 
       <div class="rp-routes">
         <button type="button" class="on">
@@ -352,12 +301,94 @@ aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320
           <b>Truck Route 2</b><span class="mem">Members only</span>
         </button>
       </div>
+      <p class="rp-along-sub" id="rp-route-member" hidden>Truck Route 1 goes around the US-30 bridge in Joliet. That bridge has 13 ft 1 in of clearance.</p>
 
       <button class="rp-btn-save" type="button" id="rp-save">Save route</button>
-
-
+      <p class="rp-caption" id="rp-save-note" hidden><a href="/account/saved/#routes">See it in Saved</a></p>
+      </div>
+      <div class="rp-rail-scroll">
+      <p class="rp-along">Along this route</p>
+      <div class="rp-layers" role="tablist">
+        <button type="button" data-layer="restr" class="on">Restrictions <span class="rp-tabbadge">6</span></button>
+        <button type="button" data-layer="places">Places <span class="rp-tabbadge">38</span></button>
+        <button type="button" data-layer="roads">Cameras <span class="rp-tabbadge">8</span></button>
+        <button type="button" data-layer="tolls">Toll <span class="rp-tabbadge">3</span></button>
       </div>
 
+      <div class="rp-panel" data-panel="restr">
+        <div class="rp-verdict">
+          <div class="rp-verdict-h">A standard rig does not clear this car route</div>
+          <p>The US-30 bridge in Joliet has 13 ft 1 in of clearance, 58 miles from Rockford. A standard rig is 13 ft 6 in tall.</p>
+          <div class="rp-verdict-stats"><div><b>1</b><span>stops a standard rig</span></div><div><b id="rp-restr-more-n">6</b><span id="rp-restr-more-l">clearances on this route</span></div><div><b>875</b><span>miles</span></div></div>
+        </div>
+        <div id="rp-restr-rows"></div>
+        <button class="rp-avoid js-pay" type="button">Truck Route 1 avoids this bridge.</button>
+        <button class="rp-btn-main js-unlock" id="rp-restr-lock" type="button">See all 6 clearances</button>
+      </div>
+
+      <div class="rp-panel" data-panel="places" hidden>
+        <p class="rp-along-sub" id="rp-places-lead">Places on this route.</p>
+        <div class="rp-placefilter" id="rp-placefilter">
+          <button class="rp-ff-btn" type="button" aria-expanded="false" aria-haspopup="listbox">
+            <img class="rp-ff-ico" alt="" hidden>
+            <span class="rp-ff-label">All places</span>
+            <b class="rp-ff-n">38</b>
+          </button>
+          <div class="rp-ff-menu" id="rp-placefilter-menu" hidden></div>
+        </div>
+        <div id="rp-list"></div>
+        <div class="rp-pager" id="rp-pager">
+          <button type="button" id="rp-page-prev">Previous</button>
+          <span class="rp-pager-n"></span>
+          <button type="button" id="rp-page-next">Next</button>
+        </div>
+        <button class="rp-btn-main js-unlock" id="rp-places-lock" type="button">See all 38 places</button>
+        <p class="rp-511-appnote" id="rp-places-lock-note">A free account lists every place on this route.</p>
+      </div>
+
+      <div class="rp-panel" data-panel="roads" hidden>
+        <p class="rp-along-sub">Check the cameras on this route.</p>
+        <p class="rp-eyebrow" id="rp-cam-count">3 of 8 cameras on this route</p>
+        <div class="rp-cams" id="rp-cams"></div>
+        <button class="rp-btn-main js-unlock" id="rp-cam-lock" type="button">See all 8 cameras</button>
+      </div>
+
+      <div class="rp-panel" data-panel="tolls" hidden>
+        <div id="rp-toll-wall" class="rp-tollgate">
+          <h3>See What This Run Costs in Tolls</h3>
+          <p class="rp-along-sub">The toll for this run, by transponder, cash, or video. Also a route around the booths, and the time and miles that route adds.</p>
+          <button class="rp-btn-main" id="rp-toll-see" type="button">See the tolls</button>
+          <div class="rp-tollshot">
+            <button class="rp-tollcard" id="rp-toll-card" type="button">
+              <span class="rp-tollcard-top">
+                <span class="rp-tollcard-ico" aria-hidden="true"></span>
+                <span class="rp-tollcard-copy">
+                  <b>Booths on this run</b>
+                  <strong class="rp-cover" aria-hidden="true">$00.00 – $00.00</strong>
+                </span>
+                <span class="rp-tollcard-avoid">Avoid</span>
+              </span>
+              <span class="rp-tollpays">
+                <span><em>Transponder</em><b class="rp-cover" aria-hidden="true">$00.00</b></span>
+                <span class="is-no"><em>Cash</em><b aria-hidden="true"></b></span>
+                <span><em>Video</em><b class="rp-cover" aria-hidden="true">$00.00</b></span>
+              </span>
+            </button>
+            <button class="rp-tolltrade" id="rp-toll-avoid" type="button">
+              <span><em>Toll cost</em><b class="rp-cover rp-cover--down" aria-hidden="true">-$00.0</b></span>
+              <span><em>ETA</em><b class="rp-cover" aria-hidden="true">+00 m</b></span>
+              <span><em>Distance</em><b class="rp-cover" aria-hidden="true">+00 mi</b></span>
+            </button>
+          </div>
+          <p class="rp-tollset-k">Avoid Tolls is a switch in the app. You set it there, with the other route options.</p>
+        </div>
+        <div id="rp-toll-member" class="rp-tollgate" hidden>
+          <h3>The Tolls Are in the App</h3>
+          <p class="rp-along-sub">This run is priced there. Avoid Tolls is the switch, with the other route options.</p>
+          <button class="rp-btn-main" id="rp-toll-avoid-member" type="button">Open in the Trucker Path app</button>
+        </div>
+      </div>
+      </div>
     </div>
   </div>
 </section>
@@ -367,10 +398,10 @@ aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320
     <a class="rp-backlink" id="rp-back-places">‹ Back to this route</a>
     <nav class="rp-crumb">Trucker Path <span>›</span> Truck Route Planner <span>›</span> <b>Places on this route</b></nav>
     <h1>Places along Rockford to New York</h1>
-    <p class="lede">The car route passes 1,047 Trucker Path places. A free account shows the first few in each category. The full list, with reviews, is in the app.</p>
+    <p class="lede">These are the places on this route. A free account lists every one.</p>
     <div class="rp-chips" id="rp-chips">
-      <button class="rp-chip" data-cat="all">All <b>1,047</b></button>
-      <button class="rp-chip on" data-cat="truckstops">Truck stops <b>214</b></button>
+      <button class="rp-chip on" data-cat="all">All <b>1,047</b></button>
+      <button class="rp-chip" data-cat="truckstops">Truck stops <b>214</b></button>
       <button class="rp-chip" data-cat="parking">Truck parking <b>96</b></button>
       <button class="rp-chip" data-cat="diesel">Diesel stations <b>143</b></button>
       <button class="rp-chip" data-cat="rest">Rest areas <b>38</b></button>
@@ -387,20 +418,20 @@ aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320
       <div class="rp-paid-id">
         <span class="tpl-nearby-card__icon tpl-nearby-card__icon--brand"><img src="assets/locations/brand-icons/pilot.svg" alt=""></span>
         <div>
-          <h4>Pilot Travel Center — Effingham, IL</h4>
-          <p class="rp-paid-sub">I-74 · 1.2 mi off exit 160 · Open 24 hours</p>
+          <h4>Pilot Travel Center — Lake Station, IN</h4>
+          <p class="rp-paid-sub">I-94 · mi 120 · Open 24 hours</p>
         </div>
       </div>
       <div class="rp-amen"><span>Diesel</span><span>Showers</span><span>120 parking spots</span><span>Wendy’s</span><span>4.5 ★ (1,204)</span></div>
       <div class="rp-actions">
         <button class="rp-btn-check" type="button">Check</button>
         <button class="rp-btn-call" type="button">Call</button>
+        <button class="tp-site-button tp-site-button_component tp-site-button_size-compact tp-site-button_variant-secondary tp-site-button_surface-light tp-site-button_icon-only tpl-save rp-place-save" type="button" data-name="Pilot Travel Center — Lake Station, IN" aria-pressed="false"><svg class="tp-site-icon tp-site-icon_bookmark tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-sharp tp-site-button__bookmark tp-site-button__bookmark_off" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M200-120v-720h560v720L480-240 200-120Zm80-122 200-86 200 86v-518H280v518Zm0-518h400-400Z"/></svg><svg class="tp-site-icon tp-site-icon_bookmark-filled tp-site-icon_size-sm tp-site-icon_source-material-symbols tp-site-icon_style-filled tp-site-button__bookmark tp-site-button__bookmark_on" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M200-120v-640q0-33 23.5-56.5T280-840h400q33 0 56.5 23.5T760-760v640L480-240 200-120Z"/></svg><span>Save Pilot Travel Center — Lake Station, IN</span></button>
       </div>
     </div>
     <div id="rp-list-page"></div>
     <div class="rp-morebanner rp-locked">
-      <p class="rp-morebanner-t">+211 more truck stops on this route — see them in the Trucker Path app,</p>
-      <p>or create a free account to see every place right here.</p>
+      <p class="rp-morebanner-t">A free account lists the rest of the places on this route.</p>
       <button class="rp-btn-main rp-btn-sm js-signup" type="button">Sign up free</button>
     </div>
   </div>
@@ -419,18 +450,34 @@ aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320
   <div class="dim"></div>
   <div class="rp-sheet">
     <button class="x" aria-label="Close">✕</button>
-    <h3>See every place on your route</h3>
-    <p class="lede">One free account unlocks all 1,047 places and every 511 alert on this route.</p>
-    <ul>
-      <li>All places along your route, with reviews</li>
-      <li>Road conditions for every state you cross</li>
-      <li>Save routes and stops</li>
-    </ul>
-    <button class="rp-btn-google">⬤&nbsp; Continue with Google</button>
-    <button class="rp-btn-email">SIGN UP WITH EMAIL</button>
-    <button class="rp-btn-email js-pay-cta" hidden>See membership</button>
-    <div class="tiny">Already have an account? <a href="#" onclick="return false">Log in</a> · Free, no credit card.</div>
-    <div class="tiny" style="margin-top:6px">Prefer your phone? <a href="#" onclick="return false">Get the Trucker Path app</a></div>
+    <div id="rp-step-account">
+      <h3>Create a free account to see the rest on this page</h3>
+      <p class="lede">A free account lists the other clearances, the other places, and every camera location on this page. Tolls, and the truck route around the low bridge, come with membership.</p>
+      <ul>
+        <li>Every clearance on this route</li>
+        <li>Every place on this route</li>
+        <li>Every camera location on this route</li>
+      </ul>
+      <button class="rp-btn-google" id="rp-auth-google" type="button">⬤&nbsp; Continue with Google</button>
+      <button class="rp-btn-email" id="rp-auth-email" type="button">SIGN UP WITH EMAIL</button>
+      <button class="rp-btn-email js-pay-cta" hidden>See membership</button>
+      <button class="rp-btn-email js-app-cta" hidden>Open in the app</button>
+      <div class="tiny" id="rp-auth-switch"><span id="rp-auth-switch-label">Already have an account?</span> <a href="#" id="rp-auth-login">Log in</a><span id="rp-auth-free-note"> · Free, no credit card.</span></div>
+      <div class="tiny" id="rp-auth-appnote" style="margin-top:6px">Prefer your phone? <a href="#" onclick="return false">Get the Trucker Path app</a></div>
+      <p class="rp-saved-jump" id="rp-saved-link" hidden><a href="/account/saved/">See it in Saved</a></p>
+    </div>
+    <div id="rp-step-order" hidden>
+      <p class="rp-tollgate-k">Membership</p>
+      <h3>Become a Trucker Path Member</h3>
+      <p class="lede">Membership shows the toll for this run by transponder, cash, or video. It also shows a route around the booths, and the time and miles that route adds.</p>
+      <button class="rp-btn-email" id="rp-order-go" type="button">Start 7 days free</button>
+      <p class="tiny">7 days free. Cancel anytime. This prototype does not charge a card.</p>
+    </div>
+    <div id="rp-step-done" hidden>
+      <h3>You're a Member</h3>
+      <p class="lede">You have the toll cost for this run, and a route around the booths.</p>
+      <button class="rp-btn-email" id="rp-order-back" type="button">Back to this route</button>
+    </div>
   </div>
 </div>
 
@@ -451,6 +498,6 @@ aria-hidden=true focusable=false><path d="M647-440H160v-80h487L423-744l57-56 320
 
 <div class="rp-phone-wrap"><div class="rp-phone-frame"><iframe id="rp-iframe" title="phone preview"></iframe></div></div>
 
-<script src="prototype.js?v=20261201k"></script>
+<script src="prototype.js?v=20261209s"></script>
 </body>
 </html>

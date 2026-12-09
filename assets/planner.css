@@ -91,6 +91,7 @@
 
 .tp-planner-h2 {
   margin: 0;
+  scroll-margin-top: 96px;
   color: var(--tpl-ink);
   font-size: clamp(26px, 3.1vw, 42px);
   font-weight: 700;
@@ -170,6 +171,9 @@
   line-height: 1.55;
   text-wrap: pretty;
 }
+.tp-planner-date {
+  white-space: nowrap;
+}
 
 @media (min-width: 810px) {
   /* The card is a fixed 440px column, as on the live page. Its width is what decides
@@ -221,6 +225,46 @@
   padding: clamp(18px, 1.8vw, 26px);
   border-radius: 16px;
   box-shadow: 0 16px 48px rgba(1, 25, 50, 0.28);
+}
+.tp-planner-hero__form > .tp-site-button {
+  width: 100%;
+  justify-content: center;
+}
+.tp-cam-facts {
+  display: grid;
+  gap: 14px;
+  margin: 4px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.tp-cam-facts span {
+  display: block;
+  color: var(--tpl-ink-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.tp-cam-facts b {
+  display: block;
+  margin-top: 2px;
+  color: var(--tpl-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.tp-cam-trial {
+  margin: 12px 0 0;
+  color: var(--tpl-ink-secondary);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+@media (min-width: 960px) {
+  .tp-planner-lanes_thirds {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .tp-planner-form {
@@ -288,6 +332,223 @@
   font-size: 16px;
   line-height: 1.6;
 }
+.tp-planner-intro_read {
+  max-width: 42em;
+}
+.tp-planner-band_snug {
+  padding-top: clamp(28px, 3vw, 44px);
+  padding-bottom: clamp(28px, 3vw, 44px);
+}
+
+/* Account band. The card is the same door as /signup: Google, Apple, email.
+   The trial, the phone field, and Myself / My Drivers stay on that page. */
+.tp-planner-join {
+  display: grid;
+  gap: clamp(28px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 56px);
+  border-radius: var(--tp-site-surface-radius-large, var(--tpl-radius));
+  background:
+    radial-gradient(80% 140% at 0% 0%, var(--tp-planner-dark-glow) 0%, rgba(10, 149, 255, 0) 58%),
+    linear-gradient(180deg, var(--tp-planner-dark-start) 0%, var(--tp-planner-dark-end) 100%);
+}
+@media (min-width: 810px) {
+  .tp-planner-join {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+  }
+}
+.tp-planner-join__points {
+  display: grid;
+  gap: 18px 22px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 810px) {
+  .tp-planner-join__points {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.tp-planner-join__points li {
+  color: var(--tpl-on-dark-secondary);
+  font-size: var(--tp-type-body-small-size);
+  line-height: var(--tp-type-body-small-line);
+}
+.tp-planner-join__points b {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--tpl-white);
+  font-size: var(--tp-type-body-size);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.tp-planner-join__num {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--tpl-blue-bright);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.tp-planner-join__trust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--tpl-go);
+  font-size: var(--tp-type-body-small-size);
+  font-weight: 600;
+  line-height: var(--tp-type-body-small-line);
+}
+.tp-planner-join__card > .tp-site-button {
+  width: 100%;
+  justify-content: center;
+}
+.tp-planner-join__card {
+  display: grid;
+  gap: 14px;
+  padding: 28px 24px;
+  border: 1px solid var(--tpl-line);
+  border-radius: var(--tp-site-surface-radius-large, var(--tpl-radius));
+  background: var(--tpl-white);
+}
+.tp-planner-join__card h3 {
+  margin: 0;
+  color: var(--tpl-ink);
+  font-size: var(--tp-type-heading-5-size);
+  font-weight: var(--tp-type-heading-5-weight);
+  line-height: var(--tp-type-heading-5-line);
+  letter-spacing: -0.01em;
+}
+.tp-planner-join__actions {
+  display: grid;
+  gap: 10px;
+}
+.tp-planner-join__sso {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: var(--tpl-radius);
+  background: var(--tpl-surface);
+  color: var(--tpl-ink);
+  font-size: var(--tp-type-body-size);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.tp-planner-join__sso:hover,
+.tp-planner-join__sso:focus-visible {
+  background: var(--tpl-surface-alt);
+  color: var(--tpl-ink);
+}
+.tp-planner-join__actions .tp-site-button {
+  width: 100%;
+  justify-content: center;
+}
+.tp-planner-join__login {
+  margin: 0;
+  color: var(--tpl-ink-secondary);
+  font-size: var(--tp-type-body-small-size);
+  line-height: var(--tp-type-body-small-line);
+  text-align: center;
+}
+
+/* Membership close. Same shape as the live locations pitch: the offer, then the two things it includes. No inner card. */
+.tp-planner-offer {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+  padding: clamp(8px, 1vw, 16px) 0;
+}
+@media (min-width: 810px) {
+  .tp-planner-offer {
+    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+    gap: 48px;
+  }
+}
+.tp-planner-offer__eyebrow {
+  margin: 0 0 12px;
+  color: var(--tpl-blue-bright);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.tp-planner-offer .tp-planner-h2 {
+  max-width: 16ch;
+}
+.tp-planner-offer__lede {
+  margin: 14px 0 0;
+  max-width: 40em;
+  color: var(--tpl-on-dark-secondary);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.tp-planner-offer__price {
+  margin: 14px 0 0;
+  color: var(--tpl-white);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.tp-planner-offer .tp-site-button {
+  margin-top: 22px;
+}
+.tp-planner-offer__sidelabel {
+  margin: 0;
+  color: var(--tpl-on-dark-faint);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.tp-planner-offer__list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--tpl-on-dark-line);
+}
+.tp-planner-offer__list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--tpl-on-dark-line);
+}
+.tp-planner-offer__list strong {
+  display: block;
+  color: var(--tpl-white);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.tp-planner-offer__list li.tp-planner-offer__lead strong {
+  font-size: 18px;
+}
+.tp-planner-offer__list li.tp-planner-offer__more {
+  padding-bottom: 0;
+  border-bottom: 0;
+  color: var(--tpl-on-dark-faint);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.tp-planner-offer__list span {
+  display: block;
+  margin-top: 3px;
+  color: var(--tpl-on-dark-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.tp-planner-offer__also {
+  margin: 14px 0 0;
+  color: var(--tpl-on-dark-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
 
 .tp-planner-note {
   margin: 0;
@@ -314,18 +575,53 @@
   padding: 0;
   list-style: none;
 }
+@media (min-width: 960px) {
+  .tp-planner-cards.tp-planner-cards_thirds {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+a.tp-planner-tile {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+a.tp-planner-tile .tp-planner-card__title {
+  margin-top: 0;
+}
+a.tp-planner-tile:hover .tp-planner-card__title,
+a.tp-planner-tile:focus-visible .tp-planner-card__title {
+  color: var(--tpl-blue);
+}
+.tp-cam-group {
+  margin-top: 28px;
+}
+.tp-cam-group .tp-planner-eyebrow {
+  margin-bottom: 12px;
+}
 
+.tp-planner-stephead {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+.tp-planner-stephead .tp-planner-card__title {
+  margin: 0;
+}
 .tp-planner-step {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: 26px;
   height: 26px;
-  border-radius: 50%;
+  border-radius: 7px;
   background: var(--tpl-blue-wash);
   color: var(--tpl-blue);
   font-size: 13px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 
 .tp-planner-sign {
@@ -505,6 +801,9 @@
 
 /* ---- Lanes ---------------------------------------------------------------- */
 
+.tp-planner-stack > section > .tp-planner-h2 + .tp-planner-lanes {
+  margin-top: clamp(20px, 2vw, 32px);
+}
 .tp-planner-lanes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(272px, 1fr));
@@ -595,8 +894,452 @@
   line-height: 1.5;
   text-transform: uppercase;
 }
+.tp-planner-lane__cta svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.tp-planner-lanes_dense {
+  gap: 12px;
+}
+.tp-planner-lanes_dense .tp-planner-lane {
+  gap: 10px;
+  padding: 14px 16px;
+}
+.tp-planner-lanes_dense .tp-planner-lane__track {
+  padding: 3px 0;
+}
+.tp-planner-lanes_dense .tp-planner-lane__line {
+  min-height: 6px;
+  margin: 2px 0;
+}
+.tp-planner-lanes_dense .tp-planner-lane__cities {
+  gap: 2px;
+}
+.tp-planner-lanes_dense .tp-planner-lane__cta {
+  padding-top: 8px;
+}
+.tp-planner-lanes_dense .tp-planner-lane_road {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(1, 25, 50, 0.06);
+}
+.tp-planner-lane__photo {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 2.4 / 1;
+  background: #243140;
+}
+.tp-planner-lane__photo::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url("https://truckerpath.com/assets/img/navpro/api-road-cta-v1.webp") center / cover no-repeat;
+  filter: blur(8px);
+  transform: scale(1.15);
+}
+.tp-planner-lanes li:nth-child(3n + 2) .tp-planner-lane__photo::before {
+  background-image: url("https://truckerpath.com/assets/img/tp-app/compare-hub-cab.webp");
+}
+.tp-planner-lanes li:nth-child(3n) .tp-planner-lane__photo::before {
+  background-image: url("https://truckerpath.com/assets/img/tp-app/truck-gps-line-v2.webp");
+}
+.tp-planner-lane_road .tp-planner-lane__name {
+  padding: 16px 16px 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.tp-planner-lane_road .tp-planner-lane__meta {
+  padding: 6px 16px 0;
+  color: var(--tpl-ink-secondary);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.tp-planner-lane_road .tp-planner-lane__cta {
+  margin: 12px 16px 16px;
+  padding-top: 12px;
+}
+#tp-check {
+  scroll-margin-top: 88px;
+}
+.tp-cam-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+.tp-cam-toolbar .tp-planner-h2 {
+  margin: 0;
+}
+.tp-cam-switch {
+  display: inline-flex;
+  flex: none;
+  padding: 4px;
+  border: 1px solid var(--tpl-line);
+  border-radius: 999px;
+  background: var(--tpl-white);
+}
+.tp-cam-switch button {
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tpl-ink-secondary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tp-cam-switch button.on {
+  background: var(--tpl-ink);
+  color: var(--tpl-white);
+}
+.tp-cam-panels {
+  margin-top: clamp(20px, 2vw, 28px);
+}
+.tp-cam-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  max-width: 720px;
+  margin-top: 4px;
+}
+.tp-cam-pick .tp-site-select {
+  flex: 1 1 240px;
+  width: auto;
+  height: 48px;
+}
+.tp-cam-pick .tp-site-button {
+  flex: none;
+}
+.tp-cam-pick_list {
+  display: block;
+  max-width: none;
+}
+.tp-cam-pick_list .tp-planner-lanes {
+  margin-top: 20px;
+}
+.tp-wall__step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tp-wall__step label {
+  color: #282b3e;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.tp-wall__step input {
+  height: 44px;
+  border: 1px solid #e2e6e9;
+  border-radius: 8px;
+  padding: 0 12px;
+  color: #011932;
+  font: inherit;
+  font-size: 16px;
+}
+.tp-wall__step .tp-wall__btn {
+  justify-content: center;
+}
+.tp-wall__text {
+  border: 0;
+  background: transparent;
+  color: #005ee9;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tp-cam-count {
+  padding: 28px 0;
+  border-top: 1px solid var(--tpl-line);
+}
+.tp-cam-count:first-child {
+  border-top: 0;
+  padding-top: 8px;
+}
+.tp-cam-count__row {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 20px;
+  overflow: hidden;
+  border: 1px solid var(--tpl-line);
+  border-radius: 16px;
+  background: var(--tpl-white);
+  box-shadow: 0 8px 24px rgba(1, 25, 50, 0.06);
+}
+.tp-cam-count__photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #1b2836;
+}
+.tp-cam-count__photo::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background: url("https://truckerpath.com/assets/img/navpro/api-road-cta-v1.webp") center / cover no-repeat;
+  filter: blur(8px);
+  transform: scale(1.08);
+}
+.tp-cam-board > :nth-child(3n + 2) .tp-cam-count__photo::before {
+  background-image: url("https://truckerpath.com/assets/img/tp-app/compare-hub-cab.webp");
+}
+.tp-cam-board > :nth-child(3n) .tp-cam-count__photo::before {
+  background-image: url("https://truckerpath.com/assets/img/tp-app/truck-gps-line-v2.webp");
+}
+.tp-cam-count__copy {
+  padding: 8px 0;
+}
+.tp-cam-count__copy h3 {
+  margin: 0;
+  color: var(--tpl-ink);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.tp-cam-count__copy p {
+  margin: 4px 0 0;
+  color: var(--tpl-ink-secondary);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.tp-cam-count__row > .tp-site-button {
+  margin-right: 16px;
+}
+@media (max-width: 719px) {
+  .tp-cam-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .tp-cam-pick {
+    max-width: none;
+  }
+  .tp-cam-pick .tp-site-select,
+  .tp-cam-pick .tp-site-button {
+    flex-basis: 100%;
+    width: 100%;
+  }
+  .tp-cam-count__row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .tp-cam-count__photo {
+    aspect-ratio: 2.4 / 1;
+  }
+  .tp-cam-count__copy {
+    padding: 14px 16px 0;
+  }
+  .tp-cam-count__row > .tp-site-button {
+    justify-self: start;
+    margin: 12px 16px 16px;
+  }
+}
+.tp-cam-panels > .tp-planner-lanes {
+  margin-top: 0;
+}
+[hidden] {
+  display: none !important;
+}
+.tp-planner-lane_fact {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: auto;
+  margin-top: 16px;
+  padding: 22px 24px 18px;
+  border: 1px solid var(--tpl-line);
+  border-radius: 16px;
+  background: var(--tpl-white);
+  box-shadow: 0 8px 24px rgba(1, 25, 50, 0.06);
+}
+.tp-planner-lane_fact .tp-planner-lane__name {
+  color: var(--tpl-ink);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.tp-planner-lane_fact .tp-planner-lane__route {
+  padding: 4px 0 2px;
+}
+.tp-planner-lane_fact .tp-planner-lane__cities > span {
+  white-space: normal;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.tp-planner-lane_fact .tp-planner-lane__meta {
+  color: var(--tpl-ink-secondary);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.tp-planner-lane_fact .tp-planner-lane__ask {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+}
+.tp-planner-lane_fact .tp-planner-lane__pitch {
+  color: var(--tpl-ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.tp-planner-lane_fact .tp-planner-lane__cta {
+  align-self: flex-start;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  text-decoration: none;
+}
+@media (min-width: 800px) {
+  .tp-planner-lane_fact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 40px;
+    row-gap: 8px;
+    align-items: center;
+  }
+  .tp-planner-lane_fact .tp-planner-lane__name,
+  .tp-planner-lane_fact .tp-planner-lane__route,
+  .tp-planner-lane_fact .tp-planner-lane__meta {
+    grid-column: 1;
+  }
+  .tp-planner-lane_fact .tp-planner-lane__ask {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    min-height: 100%;
+    padding-left: 32px;
+    border-left: 1px solid var(--tpl-line);
+  }
+}
+@media (min-width: 960px) {
+  .tp-planner-lanes.tp-planner-lanes_thirds {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.tp-cam-states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-cam-states li {
+  padding: 8px 12px;
+  border: 1px solid var(--tpl-line);
+  border-radius: 999px;
+  background: var(--tpl-white);
+  color: var(--tpl-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.tp-planner-copy {
+  display: grid;
+  gap: 8px;
+  max-width: 42em;
+  margin-top: 12px;
+}
+.tp-planner-copy p {
+  margin: 0;
+  color: var(--tpl-ink-secondary);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.tp-planner-band section > .tp-planner-h2:not(:first-child) {
+  margin-top: 36px;
+}
+.tp-planner-copy + .tp-planner-actions,
+.tp-planner-lanes,
+.tp-planner-intro + .tp-planner-cards {
+  margin-top: 16px;
+}
 
-/* ---- FAQ ------------------------------------------------------------------ */
+/* ---- FAQ: the locations accordion (white card, blue plus) ----------------- */
+
+.tp-planner .tpl-faq {
+  display: grid;
+  gap: 8px;
+}
+.tp-planner .tpl-faq .tp-planner-h2 {
+  margin-bottom: 8px;
+}
+.tp-planner .tpl-faq details {
+  background: var(--tpl-white);
+  border: 1px solid var(--tpl-line);
+  border-radius: 12px;
+  padding: 0 20px;
+}
+.tp-planner .tpl-faq details[open] {
+  box-shadow: 0 1px 4px rgba(16, 24, 40, 0.05);
+}
+.tp-planner .tpl-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  color: var(--tpl-ink);
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  list-style: none;
+  cursor: pointer;
+}
+.tp-planner .tpl-faq summary::-webkit-details-marker {
+  display: none;
+}
+.tp-planner .tpl-faq-icon {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+.tp-planner .tpl-faq-icon::before,
+.tp-planner .tpl-faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 2px;
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--tpl-blue);
+}
+.tp-planner .tpl-faq-icon::after {
+  transform: rotate(90deg);
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), opacity 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+.tp-planner .tpl-faq details[open] .tpl-faq-icon::after {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.25);
+}
+.tp-planner .tpl-faq p {
+  margin: 0 0 18px;
+  color: var(--tpl-ink-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.tp-planner-lanes_one {
+  grid-template-columns: minmax(272px, 420px);
+}
 
 .tp-planner-faq {
   margin: 26px 0 0;
@@ -873,4 +1616,683 @@
 .trp-disclaimer strong {
   color: var(--tpl-ink);
   font-weight: 600;
+}
+
+/* Camera highways */
+.tp-planner-hero__intro a {
+  color: var(--tpl-white);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.tp-planner-hero__copy .tp-planner-h2 {
+  margin-top: 28px;
+}
+.tp-cam-places {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-cam-places li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--tpl-line);
+  color: var(--tpl-ink);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.tp-cam-places span {
+  color: var(--tpl-ink-secondary);
+}
+.tp-planner-actions {
+  margin-top: 22px;
+}
+.tp-planner-tile .tp-site-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-weight: 600;
+}
+.tp-planner-foot {
+  margin: 8px 0 0;
+  color: var(--tpl-ink-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.tp-planner-hero__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 28px;
+}
+.tp-planner-hero__actions .tp-cam-trial {
+  margin: 0;
+  color: var(--tpl-on-dark-secondary);
+  text-align: left;
+}
+.tp-planner-hero_compact {
+  padding-bottom: 32px;
+}
+.tp-planner-hero_compact .tp-planner-hero__intro {
+  margin-top: 12px;
+}
+.tp-cam-lead {
+  margin: 0;
+  max-width: 40em;
+  color: var(--tpl-ink-secondary);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.tp-cam-board {
+  display: grid;
+  gap: 0;
+  max-width: none;
+}
+.tp-cam-state {
+  padding: 28px 0;
+  border-top: 1px solid var(--tpl-line);
+}
+.tp-cam-state:first-child {
+  border-top: 0;
+  padding-top: 8px;
+}
+.tp-cam-state__head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px 24px;
+  margin: 0 0 14px;
+}
+.tp-cam-state__head h3 {
+  margin: 0;
+  color: var(--tpl-ink);
+  font-size: var(--tp-type-heading-5-size, 22px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.tp-cam-state__places {
+  margin: 4px 0 0;
+  color: var(--tpl-ink-secondary);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.tp-cam-state__head .tp-site-button {
+  flex: none;
+}
+.tp-cam-state__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.tp-planner .tp-cam-grid .rp-cam-save,
+.tp-cam-state__actions .rp-cam-save {
+  margin: 0;
+}
+@media (max-width: 719px) {
+  .tp-cam-state__head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+.tp-planner .tp-cam-grid button.rp-cam {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tp-planner a.rp-btn-email {
+  display: block;
+  box-sizing: border-box;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+}
+.tp-cam-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.tp-planner .tp-cam-grid .rp-cam {
+  position: relative;
+  display: block;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--tpl-line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(1, 25, 50, 0.06);
+  color: inherit;
+  text-decoration: none;
+}
+.tp-planner .tp-cam-grid .rp-cam-open {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tp-planner .tp-cam-grid .rp-cam-save {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  background: #fff;
+  border-radius: 8px;
+}
+.tp-planner .tp-cam-grid .rp-cam-pic {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 0;
+  padding-top: 56.25%;
+  border-radius: 0;
+  background: #1b2836;
+}
+.tp-planner .tp-cam-grid .rp-cam-pic:before,
+.tp-planner .tp-cam-grid .rp-cam-pic:after {
+  content: "";
+  position: absolute;
+  box-shadow: none;
+  border-radius: 0;
+}
+.tp-planner .tp-cam-grid .rp-cam-pic:before {
+  inset: -14%;
+  top: -14%;
+  right: -14%;
+  bottom: -14%;
+  left: -14%;
+  width: auto;
+  height: auto;
+  background: url("https://truckerpath.com/assets/img/navpro/api-road-cta-v1.webp") center / cover no-repeat;
+  filter: blur(8px);
+  transform: scale(1.06);
+}
+.tp-planner .tp-cam-grid .rp-cam:nth-child(3n+2) .rp-cam-pic:before {
+  background-image: url("https://truckerpath.com/assets/img/tp-app/compare-hub-cab.webp");
+}
+.tp-planner .tp-cam-grid .rp-cam:nth-child(3n) .rp-cam-pic:before {
+  background-image: url("https://truckerpath.com/assets/img/tp-app/truck-gps-line-v2.webp");
+}
+.tp-planner .tp-cam-grid .rp-cam-pic:after {
+  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  background: linear-gradient(180deg, rgba(1, 25, 50, 0.05) 30%, rgba(1, 25, 50, 0.62));
+}
+.tp-planner .tp-cam-grid .rp-cam-meta {
+  padding: 14px 16px 16px;
+}
+.tp-planner .tp-cam-grid .rp-cam-gate {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  right: auto;
+  bottom: 12px;
+  max-width: calc(100% - 64px);
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #fff;
+  color: #011932;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  text-shadow: none;
+  box-shadow: 0 4px 16px rgba(1, 25, 50, 0.12);
+}
+.tp-planner .tp-cam-grid .rp-cam-meta b {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.tp-cam-state__foot {
+  margin-top: 16px;
+}
+.tp-cam-note {
+  margin: 0;
+  color: var(--tpl-ink-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+@media (min-width: 720px) {
+  .tp-cam-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1080px) {
+  .tp-cam-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+body.tp-account-page {
+  background: #eff3fb;
+}
+body.tp-account-page main {
+  padding-top: var(--tp-site-header-height, 72px);
+  background: #eff3fb;
+}
+body.tp-account-page .tp-site-header__logo-image_on-dark {
+  opacity: 0;
+}
+body.tp-account-page .tp-site-header__logo-image_on-light {
+  opacity: 1;
+}
+body.tp-account-page .tp-site-header .tp-site-button_surface-dark.tp-site-button_variant-secondary {
+  border-color: #d5dbe3;
+  color: #011932;
+}
+#tp-account-guest[hidden],
+#tp-account-logout[hidden],
+#tp-account-free[hidden],
+[data-saved-panel][hidden],
+.tp-saved-list[hidden],
+.tp-saved-empty[hidden],
+.tp-saved-note[hidden] {
+  display: none !important;
+}
+.tp-account {
+  box-sizing: border-box;
+  width: min(1248px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 40px 0 64px;
+}
+.tp-account__grid {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.tp-account__rail {
+  position: sticky;
+  top: 96px;
+}
+.tp-account__avatar {
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+.tp-account__avatar svg {
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+.tp-account__name {
+  margin: 12px 0 0;
+  color: #0b1b33;
+  font-size: 16px;
+  font-weight: 500;
+}
+.tp-account__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 24px;
+}
+.tp-account__nav a,
+.tp-account__nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #5f6980;
+  font: 500 14px/20px Poppins, sans-serif;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tp-account__nav a.on,
+.tp-account__nav a:hover,
+.tp-account__nav button:hover {
+  background: #ebedef;
+  color: #0b1b33;
+}
+.tp-account__nav svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.tp-account__plan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 14px;
+  border: 0.5px solid #fff;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(1, 25, 50, 0.03);
+}
+.tp-account__plan img {
+  display: block;
+  width: 100%;
+  height: 76px;
+  object-fit: contain;
+}
+.tp-account__plan strong {
+  color: #0b1b33;
+  font-size: 16px;
+  line-height: 22px;
+}
+.tp-account__plan p,
+#tp-account-free {
+  margin: 0;
+  color: #5f6980;
+  font-size: 12px;
+  line-height: 18px;
+}
+#tp-account-free {
+  font-weight: 500;
+}
+.tp-account__plan .tp-site-button {
+  width: 100%;
+}
+.tp-account__card {
+  min-width: 0;
+  padding: 24px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(1, 25, 50, 0.06);
+}
+.tp-saved-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.tp-saved-head h1 {
+  margin: 0;
+  color: #0b1b33;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 35px;
+}
+.tp-saved-head p {
+  margin: 8px 0 0;
+  color: #5f6980;
+  font-size: 14px;
+  line-height: 23.8px;
+}
+.tp-saved-tabs {
+  display: flex;
+  gap: 28px;
+  margin: 24px 0 0;
+  border-bottom: 1px solid #e6ebf2;
+}
+.tp-saved-tabs button {
+  margin: 0 0 -1px;
+  padding: 12px 0 16px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: #5f6980;
+  font: 500 14px/1 Poppins, sans-serif;
+  cursor: pointer;
+}
+.tp-saved-tabs button.on {
+  border-bottom-color: #005ee9;
+  color: #146fa3;
+}
+.tp-saved-tabs button span {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #eef1f6;
+  color: #5f6980;
+  font-size: 12px;
+  font-weight: 500;
+}
+.tp-saved-empty {
+  display: flex;
+  min-height: 380px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px;
+  text-align: center;
+}
+.tp-saved-empty img,
+.tp-saved-mark {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 16px;
+}
+.tp-saved-mark {
+  color: #8b95a7;
+}
+.tp-saved-empty h2 {
+  margin: 0;
+  color: #0b1b33;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+.tp-saved-empty p {
+  max-width: 24em;
+  margin: 8px 0 0;
+  color: #5f6980;
+  font-size: 14px;
+  line-height: 23.8px;
+}
+.tp-saved-empty .tp-site-button {
+  margin-top: 20px;
+}
+.tp-saved-more {
+  margin-top: 14px;
+  color: #005ee9;
+  font-size: 14px;
+  font-weight: 600;
+}
+.tp-saved-note {
+  margin: 16px 0 0;
+  color: #5f6980;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.tp-saved-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-saved-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid #e6ebf2;
+}
+.tp-saved-row b {
+  display: block;
+  color: #0b1b33;
+  font-size: 16px;
+  font-weight: 600;
+}
+.tp-saved-row span {
+  color: #5f6980;
+  font-size: 14px;
+  line-height: 21px;
+}
+.tp-saved-row button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #005ee9;
+  cursor: pointer;
+}
+.tp-saved-row button svg {
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 809px) {
+  .tp-account {
+    width: min(1248px, calc(100% - 32px));
+    padding-top: 24px;
+  }
+  .tp-account__grid {
+    grid-template-columns: 1fr;
+  }
+  .tp-account__who {
+    display: none;
+  }
+  .tp-account__rail {
+    position: static;
+  }
+  .tp-account__nav {
+    flex-direction: row;
+    margin-top: 0;
+    overflow-x: auto;
+  }
+  .tp-account__plan {
+    display: none;
+  }
+  .tp-saved-head {
+    flex-direction: column;
+  }
+}
+
+#tp-join-modal .dim {
+  background: rgba(1, 25, 50, 0.42);
+}
+#tp-join-modal .tp-wall {
+  position: relative;
+  width: min(440px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 40px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 48px rgba(1, 25, 50, 0.16);
+  text-align: center;
+}
+#tp-join-modal .tp-wall__x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #868f98;
+  cursor: pointer;
+}
+#tp-join-modal .tp-wall__x:hover {
+  background: #f2f5f8;
+  color: #011932;
+}
+#tp-join-modal .tp-wall__art {
+  display: block;
+  width: 240px;
+  height: 160px;
+  margin: -12px auto -4px;
+  object-fit: contain;
+}
+#tp-join-modal .tp-wall h3:empty,
+#tp-join-modal .tp-wall__lede:empty{display:none}
+#tp-join-modal .tp-wall h3 {
+  margin: 0;
+  color: #011932;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 25px;
+  letter-spacing: 0;
+}
+#tp-join-modal .tp-wall__lede {
+  margin: 0;
+  color: #5f6980;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+#tp-join-modal .tp-wall__providers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+#tp-join-modal .tp-wall__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  border-radius: 8px;
+  background: #f3f3f5;
+  color: #282b3e;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+}
+#tp-join-modal .tp-wall__btn:hover {
+  background: #e8e8ec;
+}
+#tp-join-modal .tp-wall__app:not([hidden]) {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  box-sizing: border-box;
+}
+#tp-join-modal .tp-wall__app[hidden],
+#tp-join-modal .tp-wall__art[hidden],
+#tp-join-modal .tp-wall__providers[hidden],
+#tp-join-modal .tp-wall__foot[hidden] {
+  display: none !important;
+}
+#tp-join-modal .tp-wall__foot {
+  margin: 4px 0 0;
+  color: #868f98;
+  font-size: 12px;
+  line-height: 18px;
+}
+#tp-join-modal .tp-wall__login {
+  color: #005ee9;
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (max-width: 809px) {
+  #tp-join-modal .tp-wall {
+    width: 100%;
+    gap: 16px;
+    padding: 28px 20px calc(20px + env(safe-area-inset-bottom));
+    border-radius: 16px 16px 0 0;
+  }
+  #tp-join-modal .tp-wall__art {
+    width: 180px;
+    height: 120px;
+  }
 }

@@ -1,0 +1,347 @@
+(function () {
+  var sheet = document.getElementById('tp-join-modal');
+  if (!sheet) return;
+  var title = document.getElementById('tp-join-title');
+  var lede = document.getElementById('tp-join-lede');
+  var go = document.getElementById('tp-join-go');
+  var providers = document.getElementById('tp-join-providers');
+  var foot = document.getElementById('tp-join-foot');
+  var pending = null;
+  var onDone = null;
+  var onClose = null;
+  var signupHref = 'https://truckerpath.com/signup';
+  var wallTitle = '';
+  var wallLede = '';
+  var GUEST = 'This traffic camera opens in the Trucker Path app.';
+  var GUEST_ALL = 'These traffic cameras open in the Trucker Path app.';
+  var SAVE = 'An account keeps this camera in the Trucker Path app, in Address Book.';
+  var emailStep = null;
+  var passwordStep = null;
+  function appHref() {
+    var ua = navigator.userAgent || '';
+    if (/iPad|iPhone|iPod/.test(ua)) return 'https://apps.apple.com/us/app/trucker-path-truck-gps-fuel/id782746890';
+    if (/Android/.test(ua)) return 'https://play.google.com/store/apps/details?id=com.sixdays.truckerpath';
+    return 'https://truckerpath.com/trucker-path-app';
+  }
+
+  function ensureSteps() {
+    if (emailStep || !providers) return;
+    emailStep = document.createElement('form');
+    emailStep.className = 'tp-wall__step';
+    emailStep.id = 'tp-join-email';
+    emailStep.hidden = true;
+    emailStep.innerHTML = '<label for="tp-join-email-input">Email</label><input id="tp-join-email-input" type="email" name="email" autocomplete="email" placeholder="you@example.com" required><button class="tp-wall__btn" type="submit">Continue</button><button class="tp-wall__text" type="button" data-back="wall">Back</button>';
+    passwordStep = document.createElement('form');
+    passwordStep.className = 'tp-wall__step';
+    passwordStep.id = 'tp-join-password';
+    passwordStep.hidden = true;
+    passwordStep.innerHTML = '<label for="tp-join-password-input">Password</label><input id="tp-join-password-input" type="password" name="password" autocomplete="current-password" placeholder="Enter your password" required><button class="tp-wall__btn" type="submit">Sign in</button><a class="tp-wall__text" id="tp-join-signup" href="https://truckerpath.com/signup">New here? Sign up</a>';
+    providers.insertAdjacentElement('afterend', passwordStep);
+    providers.insertAdjacentElement('afterend', emailStep);
+    emailStep.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = (emailStep.querySelector('input').value || '').trim();
+      if (!email) return;
+      showStep('password');
+      if (title) title.textContent = 'Welcome back';
+      if (lede) lede.textContent = email;
+    });
+    passwordStep.addEventListener('submit', function (e) {
+      e.preventDefault();
+      finishSignIn();
+    });
+    var signupLink = passwordStep.querySelector('#tp-join-signup');
+    if (signupLink) signupLink.addEventListener('click', function (e) {
+      if (!onDone) return;
+      e.preventDefault();
+      finishSignIn();
+    });
+    sheet.addEventListener('click', function (e) {
+      var back = e.target.closest('[data-back]');
+      if (!back) return;
+      e.preventDefault();
+      if (back.getAttribute('data-back') === 'wall') showStep('wall');
+    });
+  }
+
+  function showStep(step) {
+    if (providers) providers.hidden = step !== 'wall';
+    if (emailStep) emailStep.hidden = step !== 'email';
+    if (passwordStep) passwordStep.hidden = step !== 'password';
+    if (step === 'wall') {
+      if (title) title.textContent = wallTitle;
+      if (lede) lede.textContent = wallLede;
+    }
+    if (step === 'email') {
+      if (title) title.textContent = 'Continue with email';
+      if (lede) lede.textContent = 'We’ll help you sign in or create an account.';
+    }
+  }
+
+  function setFoot(member, footText) {
+    if (!foot) return;
+    if (footText) {
+      foot.textContent = footText;
+      return;
+    }
+    if (member) {
+      foot.innerHTML = 'Already have an account? <a class="tp-wall__login" id="tp-join-login" href="' + signupHref.replace('/signup', '/login') + '">Log in</a>';
+    } else {
+      foot.textContent = 'Free. Already have an account? These sign you in.';
+    }
+  }
+
+  function finishSignIn() {
+    var done = onDone;
+    onDone = null;
+    onClose = null;
+    if (done) {
+      sheet.classList.remove('on');
+      pending = null;
+      done();
+      return;
+    }
+    try { localStorage.setItem('rp-role', 'free'); } catch (err) {}
+    if (pending) {
+      try {
+        var bag = JSON.parse(localStorage.getItem('tp-saved') || '{"places":[],"cameras":[],"routes":[]}');
+        if (!bag.cameras) bag.cameras = [];
+        var exists = bag.cameras.some(function (item) {
+          return item.name === pending.name && item.road === pending.road;
+        });
+        if (!exists) bag.cameras.unshift({ name: pending.name, road: pending.road || '' });
+        localStorage.setItem('tp-saved', JSON.stringify(bag));
+      } catch (err) {}
+      window.location.href = '/account/saved/#cameras';
+      return;
+    }
+    window.location.href = appHref();
+  }
+
+  function open(opts) {
+    if (sheet.parentElement !== document.body) document.body.appendChild(sheet);
+    ensureSteps();
+    pending = opts.save || null;
+    onDone = typeof opts.onDone === 'function' ? opts.onDone : null;
+    onClose = typeof opts.onClose === 'function' ? opts.onClose : null;
+    signupHref = opts.href || 'https://truckerpath.com/signup';
+    wallTitle = opts.title || '';
+    wallLede = opts.lede || '';
+    if (title) title.textContent = wallTitle;
+    if (lede) lede.textContent = wallLede;
+    var app = !!opts.app;
+    var member = !!opts.member;
+    sheet.classList.toggle('is-app', app);
+    var wall = sheet.querySelector('.tp-wall');
+    if (wall) wall.classList.toggle('is-paid', !!opts.paid);
+    showStep(app ? 'wall' : 'wall');
+    if (providers) providers.hidden = app;
+    if (emailStep) emailStep.hidden = true;
+    if (passwordStep) passwordStep.hidden = true;
+    if (foot) foot.hidden = app;
+    setFoot(member, opts.footText || '');
+    var art = sheet.querySelector('.tp-wall__art');
+    if (art) art.hidden = opts.art === false;
+    var signup = document.getElementById('tp-join-signup');
+    if (signup) signup.href = signupHref;
+    if (go) {
+      go.hidden = !app;
+      go.href = appHref();
+      go.textContent = opts.cta || 'Watch in the app';
+    }
+    if (!app) {
+      sheet.querySelectorAll('.js-join-go').forEach(function (link) {
+        link.href = signupHref;
+      });
+    }
+    sheet.classList.add('on');
+  }
+
+  function close() {
+    sheet.classList.remove('on');
+    var cancel = onClose;
+    pending = null;
+    onDone = null;
+    onClose = null;
+    if (cancel) cancel();
+  }
+
+  var dim = sheet.querySelector('.dim');
+  var x = sheet.querySelector('.js-join-close');
+  if (dim) dim.addEventListener('click', close);
+  if (x) x.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+  });
+
+  sheet.querySelectorAll('.js-join-go').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var label = (link.textContent || '').replace(/\s+/g, ' ').trim();
+      var member = foot && foot.querySelector('#tp-join-login');
+      if (!member && label === 'Continue with Email') {
+        e.preventDefault();
+        showStep('email');
+        var input = emailStep && emailStep.querySelector('input');
+        if (input) input.focus();
+        return;
+      }
+      if (!member && (label === 'Continue with Google' || label === 'Continue with Apple')) {
+        e.preventDefault();
+        finishSignIn();
+        return;
+      }
+      if (!pending) return;
+      e.preventDefault();
+      finishSignIn();
+    });
+  });
+
+  function signedIn() {
+    var role = localStorage.getItem('rp-role') || 'guest';
+    return role === 'free' || role === 'member';
+  }
+
+  function paintAccount() {
+    var role = localStorage.getItem('rp-role') || 'guest';
+    var signed = role === 'free' || role === 'member';
+    if (signed) {
+      document.documentElement.setAttribute('data-tp-account', 'in');
+      if (role === 'member') document.documentElement.setAttribute('data-tp-account-member', 'true');
+      else document.documentElement.removeAttribute('data-tp-account-member');
+    } else {
+      document.documentElement.removeAttribute('data-tp-account');
+      document.documentElement.removeAttribute('data-tp-account-member');
+    }
+    document.querySelectorAll('[data-tp-account-first-name], [data-tp-account-name]').forEach(function (el) {
+      el.textContent = signed ? 'Account' : '';
+    });
+  }
+  paintAccount();
+  window.tpPaintAccount = paintAccount;
+  window.tpOpenJoin = open;
+  document.querySelectorAll('[data-tp-account-logout]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      try { localStorage.setItem('rp-role', 'guest'); } catch (err) {}
+      window.location.reload();
+    });
+  });
+
+  document.querySelectorAll('.rp-cam-gate').forEach(function (el) {
+    el.hidden = false;
+    el.textContent = signedIn() ? 'Watch in the app' : 'Log in to watch';
+  });
+
+  document.querySelectorAll('a.tp-planner-lane_road .tp-planner-lane__cta').forEach(function (cta) {
+    cta.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var card = cta.closest('a');
+      var nameEl = card && card.querySelector('.tp-planner-lane__name');
+      var name = nameEl ? nameEl.textContent.replace(/\s+/g, ' ').trim() : '';
+      if (signedIn()) {
+        window.location.href = appHref();
+        return;
+      }
+      open({
+        title: name ? 'See the ' + name + ' cameras' : 'See cameras',
+        lede: GUEST_ALL,
+        href: card ? card.getAttribute('href') : ''
+      });
+    });
+  });
+
+  document.querySelectorAll('.js-join').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      var label = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      var custom = el.getAttribute('data-lede') || '';
+      var landing = custom.indexOf('Membership is') === 0;
+      if (!landing && signedIn()) {
+        e.preventDefault();
+        window.location.href = appHref();
+        return;
+      }
+      e.preventDefault();
+      if (landing) {
+        open({
+          title: el.getAttribute('data-title') || label,
+          lede: custom,
+          href: el.getAttribute('href'),
+          art: false,
+          member: true
+        });
+        return;
+      }
+      open({
+        title: label || 'Cameras',
+        lede: GUEST_ALL,
+        href: el.getAttribute('href')
+      });
+    });
+  });
+
+  function bag() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem('tp-saved') || '{"places":[],"cameras":[],"routes":[]}');
+      if (!parsed.cameras) parsed.cameras = [];
+      return parsed;
+    } catch (err) {
+      return { places: [], cameras: [], routes: [] };
+    }
+  }
+
+  document.querySelectorAll('.js-save').forEach(function (el) {
+    var name = el.getAttribute('data-name') || 'This camera';
+    var road = el.getAttribute('data-road') || '';
+    var span = el.querySelector('span');
+    var already = bag().cameras.some(function (item) {
+      return item.name === name && item.road === road;
+    });
+    if (already) {
+      el.setAttribute('aria-pressed', 'true');
+      if (span) span.textContent = 'Remove ' + name + ' from Saved';
+    }
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var r = localStorage.getItem('rp-role') || 'guest';
+      if (r === 'free' || r === 'member') {
+        var stored = bag();
+        if (el.getAttribute('aria-pressed') === 'true') {
+          stored.cameras = stored.cameras.filter(function (item) {
+            return !(item.name === name && item.road === road);
+          });
+          el.setAttribute('aria-pressed', 'false');
+          if (span) span.textContent = 'Save ' + name;
+        } else {
+          stored.cameras.unshift({ name: name, road: road });
+          el.setAttribute('aria-pressed', 'true');
+          if (span) span.textContent = 'Remove ' + name + ' from Saved';
+        }
+        try { localStorage.setItem('tp-saved', JSON.stringify(stored)); } catch (err) {}
+        return;
+      }
+      open({
+        title: 'Save ' + name,
+        lede: SAVE,
+        href: el.getAttribute('data-signup') || el.getAttribute('href'),
+        save: { name: name, road: road }
+      });
+    });
+  });
+
+  document.querySelectorAll('.rp-cam-open[data-place], .rp-cam[data-place]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.js-save')) return;
+      var place = el.getAttribute('data-place');
+      if (signedIn()) {
+        window.location.href = appHref();
+        return;
+      }
+      open({
+        title: place,
+        lede: GUEST,
+        href: el.getAttribute('data-signup')
+      });
+    });
+  });
+})();
