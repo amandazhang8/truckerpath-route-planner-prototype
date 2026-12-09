@@ -7,7 +7,7 @@
 - 原型：https://amandazhang8.github.io/truckerpath-route-planner-prototype/index.html
 - PRD：https://truckerpath.atlassian.net/wiki/spaces/Truckerpath/pages/4695326835
 
-打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209k`，脚本是 `prototype.js?v=20261209ab`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
+打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209k`，脚本是 `prototype.js?v=20261209ac`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
 
 本文只写路线规划。相机、路况、高速聚合在《网页 511 / 相机》里，这里只写从结果页链出去的那一下。
 
@@ -74,7 +74,9 @@ Mixpanel 项目：`Trucker Path All Projects`（775201）。沿用已经在 truc
 
 ### Places
 
-未登录只看当前分类的前 3 家，不翻页，地图只标这 3 家。第一条卡片是完整的。后两条保留店名，出口那一行盖住，盖住的文字不能是真的出口。每张卡都有 Check 和 Call，三个身份都直接去 app，不先要账号。列表上方写「3 of 6 truck stops on this route」，All 写「3 of 38 places on this route」。按钮写总数，例如 `See all 6 truck stops`、`See all 38 places`。不放不在这一趟上的赞助卡，不编评分。免费账号和会员看全部，分页。Check 和 Call 对所有身份都直接开 app，不先要账号。Save route 的按钮跟线上一样，是 `Save route`，存上之后是 `Saved`。未登录开现有账号墙，标题和那一句见下面那张表。免费账号和会员不弹墙。
+未登录只看当前分类的前 3 家，不翻页，地图只标这 3 家。第一条卡片是完整的。后两条保留店名，出口那一行盖住，盖住的文字不能是真的出口。每张卡都有 Check 和 Call，三个身份都直接去 app，不先要账号。列表上方写「3 of 6 truck stops on this route」，All 写「3 of 38 places on this route」。按钮写总数，例如 `See all 6 truck stops`、`See all 38 places`。不放不在这一趟上的赞助卡，不编评分。卡片样子不变。
+
+排序：付费商家永远在最前，可以指定放在上面。同一档再按沿途里程。Parking 里 Reserved parking 排在其他停车前面，仍排在付费商家后面。样例里 `TA — Bloomsburg, PA` 是付费商家，所以它在 All 和 Truck stops 的第一条。`Reserved parking — Gary, IN` 是 Parking 的第一条。免费账号和会员看全部，分页。Check 和 Call 对所有身份都直接开 app，不先要账号。Save route 的按钮跟线上一样，是 `Save route`，存上之后是 `Saved`。未登录开现有账号墙，标题和那一句见下面那张表。免费账号和会员不弹墙。
 
 ### Cameras
 

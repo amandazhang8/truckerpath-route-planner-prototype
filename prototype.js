@@ -43,11 +43,11 @@
       {n:'Pilot — Portage, IN',m:'mi 125 · on exit'},
       {n:'Pilot — Perrysburg, OH',m:'mi 175 · on exit'},
       {n:'Pilot — Clarion, PA',m:'mi 370 · 1.1 mi off',x:1},
-      {n:'TA — Bloomsburg, PA',m:'mi 418 · on exit',x:1},
+      {n:'TA — Bloomsburg, PA',m:'mi 418 · on exit',paid:1},
       {n:'Sunoco — Columbia, NJ',m:'mi 630 · 0.9 mi off',x:1}],
     parking:[
       {n:'Hampton Truck Stop — Elgin, IL',m:'mi 48 · on route'},
-      {n:'Paid lot — Gary, IN',m:'mi 132 · 0.4 mi off'},
+      {n:'Reserved parking — Gary, IN',m:'mi 132 · 0.4 mi off',reserved:1},
       {n:'Rest area — I-80 E, Joliet',m:'mi 68 · on route'},
       {n:'Secured yard — Toledo, OH',m:'mi 190 · 1.2 mi off',x:1},
       {n:'Travel Center lot — Bloomsburg, PA',m:'mi 420 · on exit',x:1}],
@@ -275,11 +275,25 @@
 
   /* ---------- places list ---------- */
   function catById(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i];return null}
+  function placeMile(item){
+    var m=/mi\s*(\d+)/i.exec(item.r.m||'');
+    return m?+m[1]:9999;
+  }
   function placePool(){
     var out=[];
     CATS.forEach(function(c){
       if(curCat!=='all'&&curCat!==c.id) return;
       (ROWS[c.id]||[]).forEach(function(r){out.push({c:c,r:r})});
+    });
+    var parking=curCat==='parking';
+    out.sort(function(a,b){
+      var paid=(a.r.paid?0:1)-(b.r.paid?0:1);
+      if(paid) return paid;
+      if(parking){
+        var reserved=(a.r.reserved?0:1)-(b.r.reserved?0:1);
+        if(reserved) return reserved;
+      }
+      return placeMile(a)-placeMile(b);
     });
     return out;
   }
