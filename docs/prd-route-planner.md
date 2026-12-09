@@ -7,7 +7,7 @@
 - 原型：https://amandazhang8.github.io/truckerpath-route-planner-prototype/index.html
 - PRD：https://truckerpath.atlassian.net/wiki/spaces/Truckerpath/pages/4695326835
 
-打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209l` 和 `prototype.css?v=20261209o`，脚本是 `prototype.js?v=20261209af`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
+打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209l` 和 `prototype.css?v=20261209o`，脚本是 `prototype.js?v=20261209ag`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
 
 落地页对照 https://truckerpath.com/truck-route-planner 。下表没写到的，照线上做。结果页线上没有，从第 4 节起，整页是新的。
 
@@ -153,13 +153,13 @@ Tab 的名字是 Cameras。不是 Road conditions，也不是 511。
 
 ## 5. 文案
 
-会员文案和弹窗以上面那张表为准，和 `Save this route` 同一张框。过路费这一层的标题仍是 `See What This Run Costs in Tolls`。不写价格，不写付款方式。
+会员文案和弹窗以上面那张表为准，和 `Save this route` 同一张框。过路费这一层的标题是 `Tolls on This Run`。正文是 `Estimated tolls for this run, and the extra time and distance if you go around them.` 不写成 `See What This Run Costs`，也不写成 `The Tolls Are in the App`。不写价格，不写付款方式，不写没核对过的 `no credit card`。
 
 ## 6. 搜索
 
 这一页只承接 `truck route planner`。搜索结果里的标题是 `Truck Route Planner — Check Low Bridges | Trucker Path`。页面上的 H1 是 `Will your truck clear? Check it before you roll.` 眉题是 `Truck route planner`，查询词留在标题和眉题上，不拿产品名当大标题。第一句是线上原文 `We show you the route a car GPS would give you, and the low bridges and weight limits we know about on it.` 第二句是 `The same check shows the truck stops, parking, and traffic cameras along it.` 少了 `Enter a start and end point`。不写 `You see`，不缩成只剩一座桥，也不把地点和相机用 and 接进第一句。问句用司机会搜的那句，答案第一句就是能被引用的事实，和 FAQ 结构化数据同一句。卡车停、停车、柴油的细项，以及会员里的卡车路线和过路费，写在第一页标题下面的那一节。按钮下面：`Free to check. No account needed.` 以及 `Checked against a standard rig: 13 ft 6 in tall, 80,000 lbs, 5 axles.` 不写 verified。按钮仍是 `Check this route`。顶栏 `Get a Demo` 是现有站点头，和 truckerpath.com 这一页一样，这一版不改头。
 
-FAQ 的问法按司机和搜索会问的句子写。页面上的答案和 FAQ 结构化数据是同一句。能被引用的事实只有这几条：Google Maps 在美国没有卡车模式，也没有身高和体重栏；这一页列出汽车路线上的限高、限重、卡车停和相机；它不画卡车路线；检查本身不要账号；免费账号看完这一页的限高、地点和相机位置；`Membership includes the truck route.` 试用 7 天，从开始会员那一步起算，不是建免费账号的那一步。这一页不写价格。线上已经在答的问句留下，答案按这一页能兑现的写。`How do I avoid low bridges on my route?` 的答案是 `This check shows the low bridges on the car route, with the height on the sign. A free account shows every low bridge on this page. The truck route around those bridges comes with membership.` `What truck size is this checked against?` 的答案是 `A standard rig: 13 ft 6 in tall, 80,000 lbs, 5 axles.` `What does the truck route planner check?` 的答案是 `The truck route planner lists the low bridges and weight limits on the car route. Truck stops, parking, diesel, and cameras are along it.` 不写这一页本身是一条 truck-safe route。不写 `You see`。
+FAQ 的问法按司机和搜索会问的句子写。页面上的答案和 FAQ 结构化数据是同一句。能被引用的事实只有这几条：Google Maps 在美国没有卡车模式，也没有身高和体重栏；这一页列出汽车路线上的限高、限重、卡车停和相机；它不画卡车路线；检查本身不要账号；免费账号看完这一页的限高、地点和相机位置；`Membership includes the truck route.` 试用 7 天，从开始会员那一步起算，不是建免费账号的那一步。这一页不写价格。线上已经在答的问句留下，答案按这一页能兑现的写。`How do I avoid low bridges on my route?` 的答案是 `This check shows the low bridges on the car route, with the height on the sign. A free account shows every low bridge on this page. The truck route around those bridges comes with membership.` `What truck size is this checked against?` 的答案是 `A standard rig: 13 ft 6 in tall, 80,000 lbs, 5 axles.` `What does the truck route planner check?` 的答案是 `The truck route planner lists the low bridges and weight limits on the car route. The same check shows the truck stops, parking, diesel, and cameras along it.` `Where is the truck route?` 的答案是 `The truck route comes with membership in the Trucker Path app. This page shows the bridge or the weight limit that stops a standard rig.` 不写 `In the Trucker Path app, with membership.` 那句只说在 app 里。不写这一页本身是一条 truck-safe route。不写 `You see`。
 
 落地页可索引。原型文件上的 `noindex` 只为了这台预览不被收成正式页，上线拿掉。用户自己查出来的结果页不索引，避免每一对城市都变成一页。Rockford 到 New York 这条样例，等有稳定地址再单独给可索引的一页，不在这一版把所有结果页放开。
 

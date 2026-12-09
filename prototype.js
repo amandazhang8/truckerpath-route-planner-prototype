@@ -214,7 +214,7 @@
     if(memberBox) memberBox.hidden=true;
     var h=wall&&wall.querySelector('h3');
     var p=wall&&wall.querySelector('.rp-along-sub');
-    if(h) h.textContent='See What This Run Costs in Tolls';
+    if(h) h.textContent='Tolls on This Run';
     if(p) p.textContent='Estimated tolls for this run, and the extra time and distance if you go around them.';
     var btn=$('#rp-toll-see');
     if(btn) btn.textContent=member?'Check your toll in the app':'See the tolls';
@@ -691,7 +691,7 @@
     if(!h||!p) return;
     if(tollPending){
       h.textContent=loginMode?'Log In to Price This Run':'Create an Account to Price This Run';
-      p.textContent='Next is membership. Then open the app and turn on Avoid Tolls. That is where you see the tolls on this run, and the route that misses them.';
+      p.textContent='Next is membership. Open the app and turn on Avoid Tolls. Estimated tolls for this run, and the extra time and distance if you go around them, come with membership.';
     }else if(loginMode){
       h.textContent='Log in';
       p.textContent='A free account lists the other clearances, the other places, and every camera location on this page. The truck route and the tolls come with membership.';
@@ -792,7 +792,7 @@
         p.textContent='The truck route goes around the bridge on US-30. A standard rig does not clear it.';
       }else if(kind==='have'){
         h.textContent='The truck route is included with your membership';
-        p.textContent='It avoids the 13 ft 1 in bridge on US-30. Drive it in the Trucker Path app.';
+        p.textContent='The truck route comes with membership in the Trucker Path app. This page does not draw it.';
       }else if(kind==='saved'){
         h.textContent='This route is saved to your account';
         p.textContent='It is in Saved, with your places and cameras. The truck routes stay with membership.';
