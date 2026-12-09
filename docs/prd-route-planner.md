@@ -112,7 +112,7 @@ Tab 的名字是 Cameras。不是 Road conditions，也不是 511。
 
 未登录、免费账号、会员都看不到收费站名字、金额和地图上的收费点。
 
-收费卡不写站名、金额、付款方式。那一行是 `Estimated tolls for this run, and the extra time and distance if you go around them.` 未登录和免费账号的按钮是 `See the tolls`。会员是 `Check your toll in the app`。卡下：`Avoid Tolls is a switch in the app. You set it there, with the other route options.`
+收费卡不写站名、金额、付款方式。那一行是 `Estimated tolls for this run, and the extra time and distance if you go around them.` 未登录和免费账号的按钮是 `See the tolls`。会员是 `Check your toll in the app`。卡下：`Avoid Tolls is a switch in the app, with the other route options.`
 
 注册和登录用现在的 signup/signin，不新做弹窗，也不在本文重写按钮、邮箱、密码和墙底。邮箱验证用账号系统现成的那一步。这一页只新加标题和那一句。
 
@@ -163,7 +163,7 @@ FAQ 的问法按司机和搜索会问的句子写。页面上的答案和 FAQ �
 
 结果页要能被引用的句子是 Joliet 这座桥的标高。不写封路。相机页负责公路本身，不负责这一趟封没封。
 
-落地页会员区不写某一座桥，也不写 this run。眉题 `Membership`。标题 `Plan the route for your truck.` 正文 `You set the height and weight, see the tolls, and follow turn-by-turn directions. Membership does that in the Trucker Path app.` 右栏 `Included with membership`。三项：`A route for your truck’s height and weight.` `Estimated tolls, and the extra time and distance if you go around them.` `Directions as you drive, in the Trucker Path app.` 按钮 `Start 7 days free`。
+落地页会员区不写某一座桥，也不写 this run。眉题 `Membership`。标题 `Plan the route for your truck.` 正文 `Your truck’s height and weight, the tolls, and turn-by-turn directions come with membership in the Trucker Path app.` 不写成 `You set… see… and follow…`，也不写 `Membership does that.` 右栏 `Included with membership`。三项：`A route for your truck’s height and weight.` `Estimated tolls, and the extra time and distance if you go around them.` `Directions as you drive, in the Trucker Path app.` 按钮 `Start 7 days free`。
 
 ## 7. 埋点
 
