@@ -7,7 +7,7 @@
 - 原型：https://amandazhang8.github.io/truckerpath-route-planner-prototype/index.html
 - PRD：https://truckerpath.atlassian.net/wiki/spaces/Truckerpath/pages/4695326835
 
-打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209j`，脚本是 `prototype.js?v=20261209aa`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
+打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209k`，脚本是 `prototype.js?v=20261209ab`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
 
 本文只写路线规划。相机、路况、高速聚合在《网页 511 / 相机》里，这里只写从结果页链出去的那一下。
 
@@ -31,7 +31,7 @@ Mixpanel 项目：`Trucker Path All Projects`（775201）。沿用已经在 truc
 
 原型里的「未登录 / 免费账号 / 会员」切换是内部工具，不上线，不埋点。
 
-页头 Log in 和 Sign up 打开同一面账号弹窗：Continue with Google、Apple、Email。框上不写 Log in，也不写 Sign up。底下一句 `New here? These sign you up too.` 不打开限高那面「看完这一页剩下的」。点继续之后留在当前页，身份是免费账号。邮箱里的 New here? Sign up 去 signup，`utm_content=tpw_planner_nav`。
+页头 Log in 和 Sign up 打开线上那张账号弹窗：顶上是站点商标，没有插图，没有标题。然后 Continue with Google、Apple、Email。底下一句 `New here? These sign you up too.` 不打开限高那面「看完这一页剩下的」。点继续之后留在当前页，身份是免费账号。邮箱里的 New here? Sign up 去 signup，`utm_content=tpw_planner_nav`。
 
 ## 3. 范围
 

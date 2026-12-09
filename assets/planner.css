@@ -2214,6 +2214,15 @@ body.tp-account-page .tp-site-header .tp-site-button_surface-dark.tp-site-button
   background: #f2f5f8;
   color: #011932;
 }
+#tp-join-modal .tp-wall__logo {
+  display: block;
+  width: 198px;
+  height: auto;
+  margin: 8px auto 16px;
+}
+#tp-join-modal .tp-wall__logo[hidden] {
+  display: none !important;
+}
 #tp-join-modal .tp-wall__art {
   display: block;
   width: 240px;

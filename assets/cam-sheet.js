@@ -183,9 +183,11 @@
     if (foot) foot.hidden = app || !!opts.hideFoot;
     if (!opts.hideFoot) setFoot(member, opts.footText || '');
     var art = sheet.querySelector('.tp-wall__art');
+    var logo = sheet.querySelector('.tp-wall__logo');
+    if (logo) logo.hidden = !opts.logo;
     if (art) {
       if (!art.getAttribute('data-art')) art.setAttribute('data-art', art.getAttribute('src'));
-      art.hidden = opts.art === false;
+      art.hidden = opts.art === false || !!opts.logo;
       art.setAttribute('src', opts.artSrc || art.getAttribute('data-art'));
     }
     var signup = document.getElementById('tp-join-signup');

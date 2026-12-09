@@ -981,6 +981,7 @@
             title:'',
             lede:'',
             art:false,
+            logo:true,
             href:'https://truckerpath.com/signup?utm_campaign=tpweb_planner&utm_content=tpw_planner_nav',
             footText:'New here? These sign you up too.',
             onDone:function(){ if(role==='guest') setRole('free'); }
