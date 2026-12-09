@@ -1,13 +1,13 @@
 # PRD：网页路线规划（落地页 + 结果页）
 
-状态：这一版已发布。原型和本文是同一版。
+状态：这一版已发布。原型和这一页是同一版。
 
 发给设计和工程：
 
 - 原型：https://amandazhang8.github.io/truckerpath-route-planner-prototype/index.html
-- 本文：https://github.com/amandazhang8/truckerpath-route-planner-prototype/blob/main/docs/prd-route-planner.md
+- PRD：https://truckerpath.atlassian.net/wiki/spaces/Truckerpath/pages/4695326835
 
-打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209h`，脚本是 `prototype.js?v=20261209x`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
+打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209i`，脚本是 `prototype.js?v=20261209y`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
 
 本文只写路线规划。相机、路况、高速聚合在《网页 511 / 相机》里，这里只写从结果页链出去的那一下。
 
@@ -40,7 +40,7 @@ Mixpanel 项目：`Trucker Path All Projects`（775201）。沿用已经在 truc
 - 落地页：起点、终点，最多 3 个途经点，检查路线。表单就是检查本身，不再用一段 How it works 把表单重讲一遍。标准车写在首屏和表单上，不在下一屏再写第三次。下一屏是这次检查列出什么：低桥、限重、地点、相机。然后是和 Google Maps 的对照。Check a common lane 的格子只把起点终点填进表单并滚到表单，不另开一条算好的路线。Check this route 才出结果。
 - 结果页：左栏 456px，右侧通栏地图。检查之后，小车路线和两条卡车路线一直留在表格下面、沿途 Tab 上面。只有下面的列表滚动。
 - 四个沿途层：Restrictions、Places、Cameras、Toll。Restrictions 是默认。
-- 未登录的列表墙、免费账号直接去现有 checkout、检查和打电话直接开 app。
+- 未登录的列表墙。卡车路线和过路费：未登录先看弹窗再去 signup，免费账号先看弹窗再去 checkout，会员去 app。Check 和 Call 直接开 app。
 
 不做：
 
@@ -82,7 +82,7 @@ Tab 的名字是 Cameras。不是 Road conditions，也不是 511。
 
 这一层不写封路，不写事故，不写更新时间。标题下只一句：Check the cameras on this route. 数量行用同一套词，例如 `3 of 8 cameras on this route`。不写 on the drive。 这是普通说明，不是警告色块，也不在列表下再放一颗 Open in the Trucker Path app。不把第一句写成在 Trucker Path app 里看，也不在这一层放 `I-80 traffic cameras`。那是高速目录，不是这一趟的相机。单条相机的墙写 A free account lets you watch this camera. 看全部写 A free account lets you watch every camera on this route. 照片上的按钮才写去 app。 先列这一趟的相机位置。未登录 3 个位置，按钮 `See all 8 cameras`。这 3 张图不盖，因为现场画面在 app，网页本来就没有直播。未登录点一条相机，出免费账号的注册墙，不是会员墙。照片上写 `Log in to watch`。弹窗用现有账号墙。免费账号和会员看全部位置，点了去 app，按钮写 `Watch in the app`。看相机不收费，也不进过路费订单。其他警报不出现。`I-80 traffic` 和 `California traffic` 这种路况词不在这一层接，去 `/traffic/`，见《网页相机和路况》。
 
-相机只给美国 IP 看。这是合规限制，结果页、`/traffic-cameras/` 的聚合页、高速页、州页同一条。请求 IP 在美国，才把相机地点、照片、数量、`See all` 和地图上的相机钉写进 HTML。美国以外的请求，这些内容不出现在 HTML 里，结果页不渲染 Cameras 这个 Tab。页面上不写原因，不写「你的地区不可用」。白名单不写在本文，也不写在页面上。我们另开一条需求给技术加白名单。白名单里的 IP 按美国 IP 渲染。路况页没有相机名单，不受这一条限制。
+相机只给美国 IP 看。这是上线规则，不是这份评审原型的行为。原型里的相机一直画出来，方便对文案。上线时，结果页、`/traffic-cameras/` 的聚合页、高速页、州页同一条。请求 IP 在美国，才把相机地点、照片、数量、`See all` 和地图上的相机钉写进 HTML。美国以外的请求，这些内容不出现在 HTML 里，结果页不渲染 Cameras 这个 Tab。页面上不写原因，不写「你的地区不可用」。白名单不写在本文，也不写在页面上。我们另开一条需求给技术加白名单。白名单里的 IP 按美国 IP 渲染。路况页没有相机名单，不受这一条限制。
 
 保存和保存一个地点是同一套，不另做一套。未登录点 Save，出保存地点那面账号墙，成功后这条相机写进账号 Saved 的 Cameras。不写进 Places，也不推进过路费订单。已登录点的是地点那颗书签，写入或取消。网页上没有画面。要看画面，去 Trucker Path app 的 Address Book。Saved 这一页怎么加，见第 8 节。
 
@@ -90,7 +90,7 @@ Tab 的名字是 Cameras。不是 Road conditions，也不是 511。
 
 未登录、免费账号、会员都看不到收费站名字、金额和地图上的收费点。
 
-未登录和免费账号看到的是一张收费卡：标题、一句权益、一张带 Avoid 的收费站卡、费用和时间里程的对比。价格位置盖住，盖住的不是真金额。句子只写这一趟的过路费，和绕开收费站的路线。不写 transponder、cash、video、pay by plate。那是费用设置，不是这页要卖的功能。主页、App 商店和路线规划页都没有把这三种付款方式当介绍。卡上面有一颗按钮。未登录和免费账号写 `See the tolls`，点了走付费墙。会员写 `Check your toll in the app`，点了去 app。两句不能写成一样。卡下面一句：Avoid Tolls 是 app 里的开关，和其他路线选项一起在那里设置。
+收费卡不写站名、金额、付款方式。那一行是 `Estimated tolls for this run, and the extra time and distance if you go around them.` 未登录和免费账号的按钮是 `See the tolls`。会员是 `Check your toll in the app`。卡下：`Avoid Tolls is a switch in the app. You set it there, with the other route options.`
 
 注册和登录用现在的 signup/signin，不新做弹窗，也不在本文重写按钮、邮箱、密码和墙底。邮箱验证用账号系统现成的那一步。这一页只新加标题和那一句。
 
@@ -102,26 +102,26 @@ Tab 的名字是 Cameras。不是 Road conditions，也不是 511。
 | `See all 8 cameras` | `See all 8 cameras` | `A free account lets you watch every camera on this route.` | 同上。 |
 | 保存一个地点或一台相机 | `Save {name}` | `A free account keeps it here and in the Trucker Path app on your phone.` | 写进 Saved 的 Places 或 Cameras。留在当前 Tab。不跳走，不进订单。 |
 
-### 会员墙
+### 会员
 
-卡车路线和过路费是同一道会员墙。落地页的 `Start 7 days free` 不进这面墙，句子已经写在页面上。结果页的入口是 Truck Route 1、Truck Route 2、「The truck route goes around this bridge.」、`See the tolls`、收费卡、Avoid。弹的仍是现有 signup/signin，不要先弹一面只有说明、没有注册按钮的窗。结果页的会员墙才写 Joliet 这座桥。说明句写 the truck route，不写 Truck Route 1。
+落地页 `Start 7 days free` 不弹窗，去 signup，`utm_content=tpw_planner_membership`。
 
-标题都是 `Become a Trucker Path Member`。那一句按入口，不写 Unlock / Get：
+结果页弹窗的标题是刚点的功能。正文写得到什么、在 app 里用。下一行 `Included with membership.` 不把一座桥写成所有卡车路线的理由。
 
-- 卡车路线：`The truck route around the 13 ft 1 in bridge on US-30 in Joliet is in the Trucker Path app.` 墙上不把 13 ft 6 in 再写一遍，结果页已经写了。句子里不写 `Truck Route 1`。那两个名字只出现在结果页的两张路线卡上。
-- `See the tolls`：`The toll for this run is in the Trucker Path app, with a route around the booths.`
-- 收费卡上那一行：`The toll for this run, and a route around the booths.`
-- Avoid：`A route around the booths is in the Trucker Path app.`
+| 点的 | 标题 | 正文 |
+| --- | --- | --- |
+| Truck Route 1、Truck Route 2 | `Plan the Route for Your Truck` | `Set your truck’s height and weight, then follow turn-by-turn directions in the Trucker Path app.` |
+| The truck route goes around this bridge | 同上 | 先加 `This route goes around the 13 ft 1 in bridge on US-30 in Joliet.` 只有算出来的路线确实绕开这座桥才写。 |
+| See the tolls、收费卡 | `See the Tolls on This Run` | `See the estimated tolls, and the extra time and distance if you go around them, in the Trucker Path app.` |
+| Avoid | `Go Around the Tolls` | `See the extra time and distance if you go around the tolls on this run, in the Trucker Path app.` |
 
-- 落地页 `Start 7 days free` 不弹这面墙，直接离开。未登录去 `https://truckerpath.com/signup`，`utm_campaign=tpweb_planner`，`utm_content=tpw_planner_membership`。signup 默认 `Myself`。月付、半年付、年付在那一页后面的现有下单里选。
-- 未登录从 Truck Route 1、Truck Route 2、Avoid 或 `See the tolls` 进来：先这面墙。点继续之后离开，不去原型里的订单，也不把身份改成会员。卡车路线的 `utm_content` 用已经在用的 `tpw_planner_inline`。过路费用 `tpw_planner_toll`。
-- 已经是免费账号：不弹墙，不去 signup。去 `https://truckerpath.com/checkout?seats=1`，同一套 `utm_campaign` 和对应的 `utm_content`。
-- 已经是会员：不弹墙，不去 signup，去 app。路线卡写 `In the app`。过路费按钮是 `Check your toll in the app`，不要留着 `See the tolls`。收费卡留着，价格仍然盖住。
-- 墙没走完就关掉：仍是未登录。
+| 身份 | 弹窗里 | 点完去 |
+| --- | --- | --- |
+| 未登录 | `Sign in or create an account to continue to membership.` 然后 Google、Apple、Email。不写 Already have an account. | signup。卡车路线 `tpw_planner_inline`，过路费 `tpw_planner_toll`。不在这一页变成会员。 |
+| 免费账号 | `Membership is required. This continues to membership options.` 按钮 `Continue to membership`。没有 Google、Apple、Email。 | `checkout?seats=1` |
+| 会员 | 不弹这面窗。路线卡 `In the app`。过路费按钮 `Check your toll in the app`。 | app |
 
-原型不画订单，也不把人变成会员。不画 `You're a Member`，也不画 `Back to this route`。会员那一屏用页底的「会员」开关看。试用是否成功，看 signup 和下单页已有的注册和绑卡。
-
-限高、地点、相机、保存走完只变成免费账号。不要把「付费墙走完进订单」做成「任何墙走完都进订单」。原型没有验证码那一屏，上线以登录接口返回的身份为准。要看会员那一屏，用页上「会员」开关。
+关掉未登录的窗，仍是未登录。限高、地点、相机、保存只变成免费账号，留在这一页。
 
 ### 途经点
 
@@ -129,9 +129,7 @@ Tab 的名字是 Cameras。不是 Road conditions，也不是 511。
 
 ## 5. 文案
 
-付费墙先说成为 Trucker Path 会员，再说这次付钱拿到的路线或过路费。句子要让没跑过车的人也能读懂：桥写净空，车写高度，会员不是一条路线的名字。限高、地点、相机和保存仍是免费账号的墙，不说会员。过路费这一层的标题仍是 `See What This Run Costs in Tolls`。收费卡上那一行是 `The toll for this run, and a route around the booths.` 会员墙那句是 `The toll for this run is in the Trucker Path app, with a route around the booths.` 结果页的会员墙说明这一趟的卡车路线或过路费在 app 里打开。落地页还没有这一趟，会员区讲会员本身：按他自己的车高和车重规划、看过路费、逐向导航，这些在 Trucker Path app 里。落地页可以说 in the app，因为会员是在那里用的。不要为了躲开这个词把句子写僵。收费卡上面的按钮：未登录和免费账号是 `See the tolls`，会员是 `Check your toll in the app`。路线卡下面不加一颗整宽的 `Check in the app`。这一页没有付完那一步。
-
-不要用「这一页不列收费站」当开头。那句话可以出现在订单说明里，用来讲清楚网页不画绕行，但不能当卖点。
+会员文案以上面那张表为准。过路费这一层的标题仍是 `See What This Run Costs in Tolls`。不写价格，不写付款方式。
 
 ## 6. 搜索
 
@@ -143,7 +141,7 @@ FAQ 的问法按司机和搜索会问的句子写。页面上的答案和 FAQ �
 
 结果页要能被引用的句子是 Joliet 这座桥的标高。不写封路。相机页负责公路本身，不负责这一趟封没封。
 
-落地页底部卖会员，不另做一套视觉。左栏眉题 `Membership`，标题 `Plan the route for your truck.` 正文：`You set the height and weight, see the tolls, and follow turn-by-turn directions. Membership does that in the Trucker Path app.` 右栏小标题 `Included with membership`。三项：Truck route `A route for your truck’s height and weight.` Tolls `The toll on a route, and the time and miles if you go around the booths.` Turn-by-turn `Directions as you drive, in the Trucker Path app.` 这一屏不写某一座桥，不写 this run，不把标准车高再讲一遍，不写价格，不写 `Truck Route 1`，也不再挂一串未核对的附加功能。停车位有没有、柴油价、地点、相机位置仍是免费的，不写进这一栏。车队后台和找货是另外两个产品，不写进司机这一档。右栏不是第二颗按钮。按钮 `Start 7 days free`，直接去现有 signup，不另弹会员墙。卡片上的 `See cameras`：未登录开免费账号墙，已登录去 app。路名仍打开那条高速的相机页。具体的桥和绕行只出现在查完这一趟之后。这一页不写价格，不重画月付、半年付、年付，也不在原型里变成会员。不把这一页刚列过的检查再数一遍，也不把 `Check this route` 再放一次。限高、地点、相机、保存仍是原来的免费账号墙。
+落地页会员区不写某一座桥，也不写 this run。眉题 `Membership`。标题 `Plan the route for your truck.` 正文 `You set the height and weight, see the tolls, and follow turn-by-turn directions. Membership does that in the Trucker Path app.` 右栏 `Included with membership`。三项：`A route for your truck’s height and weight.` `Estimated tolls, and the extra time and distance if you go around them.` `Directions as you drive, in the Trucker Path app.` 按钮 `Start 7 days free`。
 
 ## 7. 埋点
 
@@ -228,7 +226,7 @@ FAQ 的问法按司机和搜索会问的句子写。页面上的答案和 FAQ �
 | `add_stop` | utility | `hero_form` | 多一个空途经点 | |
 | `remove_stop` | utility | `hero_form` | 删一个途经点 | |
 | `select_car_route` | navigation | `route_choices` | 保持小车路线 | |
-| `select_truck_route` | conversion | `route_choices` | 未登录先开 signup/signin，点继续去 signup，`utm_content=tpw_planner_inline`。免费账号不弹墙，去 checkout。会员去 app。`CTA Text` 区分 `truck_route_1`、`truck_route_2` 和 `avoids_bridge`。最后这个是「The truck route goes around this bridge.」，用 Joliet 那句。 | 未登录点继续后是 `signup`，免费账号是 `checkout`，会员是 `app` |
+| `select_truck_route` | conversion | `route_choices` | 未登录先开弹窗，点继续去 signup，`utm_content=tpw_planner_inline`。免费账号先看同一句，按钮去 checkout。会员去 app。`CTA Text` 区分 `truck_route_1`、`truck_route_2` 和 `avoids_bridge`。只有 `avoids_bridge` 提 Joliet 那座桥。 | 未登录点继续后是 `signup`，免费账号是 `checkout`，会员是 `app` |
 | `membership_pitch` | conversion | `membership_pitch` | 落地页 `Start 7 days free`。未登录去 signup，`utm_content=tpw_planner_membership`。免费账号去 `/checkout?seats=1`。已是会员的按钮是 `Open in the app`。这一下不是 `start_trial`。 | 未登录是 `signup`，免费账号是 `checkout`，会员是 `app` |
 | `see_cameras` | conversion | `camera_cards` | 落地页和 `/traffic-cameras/` 卡片上的 `See cameras`。未登录开免费账号墙，标题 `See the {road} cameras`，那一句 `These traffic cameras open in the Trucker Path app.` 已登录去 app。点路名仍进高速页，不打这一下。 | 未登录是 `account`，已登录是 `app` |
 | `save_route` | conversion | `route_choices` | 未登录开注册墙；已登录只出「已保存」 | 未登录是 `account`，已登录空 |
@@ -241,7 +239,7 @@ FAQ 的问法按司机和搜索会问的句子写。页面上的答案和 FAQ �
 | `camera_row` | conversion | `cameras_list` | 未登录开免费账号墙，不进订单。已登录去 app。带 `Rank`、`Covered=false`。画面不盖 | 未登录是 `account`，已登录是 `app` |
 | `road_report` | navigation | `camera_cards` | 落地页那句 `Traffic and road conditions`，去 `/traffic/`。结果页相机层没有这颗，也不要加。 | `road_report` |
 | `restriction_row` | conversion | `restrictions_list` | 被盖住的那几行。带 `Rank`、`Covered` | 未登录是 `account` |
-| `unlock_tolls` | conversion | `toll_wall` | 未登录和免费账号的按钮文案是 `See the tolls`。未登录先开墙，点继续去 signup。免费账号去 checkout。`utm_content=tpw_planner_toll`。会员的按钮文案是 `Check your toll in the app`，点了去 app | 未登录点继续后是 `signup`，免费账号是 `checkout`，会员是 `app` |
+| `unlock_tolls` | conversion | `toll_wall` | 未登录和免费账号的按钮文案是 `See the tolls`。未登录先开弹窗，点继续去 signup。免费账号先看同一句，再去 checkout。`utm_content=tpw_planner_toll`。会员的按钮文案是 `Check your toll in the app`，点了去 app | 未登录点继续后是 `signup`，免费账号是 `checkout`，会员是 `app` |
 | `toll_card` | conversion | `toll_wall` | 同 `unlock_tolls`，`Opened From=toll_card` | 同上 |
 | `toll_avoid` | conversion | `toll_wall` | 同上一行，用来区分他点的是 Avoid 还是 See the tolls | 同上 |
 | `open_in_app` | conversion | `app_sheet` | 去商店或深链。会员的过路费按钮仍记 `unlock_tolls`，不要因为文案变成 `Check your toll in the app` 就改名。 | `app` |
@@ -268,7 +266,7 @@ FAQ 的问法按司机和搜索会问的句子写。页面上的答案和 FAQ �
 
 限高、地点、相机、保存路线的成功，角色是 `free`，墙关掉，停在原层。没有 `membership_order`，也不打 `start_trial`。
 
-卡车路线和过路费的成功，到离开这一页为止。未登录先看那一句，然后去 signup。免费账号直接去 checkout。已经是会员的去 app，留在结果页的下一次浏览仍是 `Account Role=member`。这一页不打 `start_trial`，也不打 `close_order`。试用成功在现有下单页绑卡之后，由那一页已有的事件记。
+卡车路线和过路费的成功，到离开这一页为止。未登录先看那一句，然后去 signup。免费账号先看那一句，再去 checkout。已经是会员的去 app，留在结果页的下一次浏览仍是 `Account Role=member`。这一页不打 `start_trial`，也不打 `close_order`。试用成功在现有下单页绑卡之后，由那一页已有的事件记。
 
 网页侧不新造「订阅成功」事件，也不在这一页打 `start_trial`、`close_order`、`back_to_route`。安装和付费以账号系统和 AppsFlyer 为准。这一页的会员漏斗停在把人送到 signup 或 checkout。试用成功是现有下单页的绑卡。这一页不记价格，也不记月付、半年付、年付。
 

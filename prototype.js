@@ -210,7 +210,7 @@
     var h=wall&&wall.querySelector('h3');
     var p=wall&&wall.querySelector('.rp-along-sub');
     if(h) h.textContent='See What This Run Costs in Tolls';
-    if(p) p.textContent='The toll for this run, and a route around the booths.';
+    if(p) p.textContent='Estimated tolls for this run, and the extra time and distance if you go around them.';
     var btn=$('#rp-toll-see');
     if(btn) btn.textContent=member?'Check your toll in the app':'See the tolls';
     buildTollLayer();
@@ -680,58 +680,38 @@
   }
   function openPlaceAction(){openWall('app')}
   function membershipCopy(kind){
-    if(kind==='pitch'){
+    if(kind==='bridge'){
       return {
-        sheetTitle:'Become a Trucker Path Member',
-        sheetLede:'You set the height and weight, see the tolls, and follow turn-by-turn directions. Membership does that in the Trucker Path app.',
-        orderH:'Become a Trucker Path Member',
-        orderP:'You set the height and weight, see the tolls, and follow turn-by-turn directions. Membership does that in the Trucker Path app.',
-        doneP:'You have the truck route around that bridge, and the toll for the run.',
-        haveH:'You\'re a Member',
-        haveP:'You have the truck route around that bridge, and the toll for the run.'
+        sheetTitle:'Plan the Route for Your Truck',
+        sheetLede:'This route goes around the 13 ft 1 in bridge on US-30 in Joliet. Set your truck’s height and weight, then follow the directions in the Trucker Path app.'
       };
     }
-    if(kind==='truck'){
+    if(kind==='truck'||kind==='pitch'){
       return {
-        sheetTitle:'Become a Trucker Path Member',
-        sheetLede:'The truck route around the 13 ft 1 in bridge on US-30 in Joliet is in the Trucker Path app.',
-        orderH:'Become a Trucker Path Member',
-        orderP:'The truck route around the 13 ft 1 in bridge on US-30 in Joliet is in the Trucker Path app.',
-        doneP:'The truck route goes around the US-30 bridge in Joliet. That bridge has 13 ft 1 in of clearance.',
-        haveH:'You\'re a Member',
-        haveP:'The truck route goes around the US-30 bridge in Joliet. That bridge has 13 ft 1 in of clearance.'
+        sheetTitle:'Plan the Route for Your Truck',
+        sheetLede:'Set your truck’s height and weight, then follow turn-by-turn directions in the Trucker Path app.'
       };
     }
     if(kind==='avoid'){
       return {
-        sheetTitle:'Become a Trucker Path Member',
-        sheetLede:'A route around the booths is in the Trucker Path app.',
-        orderH:'Become a Trucker Path Member',
-        orderP:'A route around the booths is in the Trucker Path app.',
-        doneP:'You have a route around the booths on this run, with the time and miles.',
-        haveH:'You\'re a Member',
-        haveP:'You have a route around the booths on this run, with the time and miles.'
+        sheetTitle:'Go Around the Tolls',
+        sheetLede:'See the extra time and distance if you go around the tolls on this run, in the Trucker Path app.'
       };
     }
     return {
-      sheetTitle:'Become a Trucker Path Member',
-      sheetLede:'The toll for this run is in the Trucker Path app, with a route around the booths.',
-      orderH:'Become a Trucker Path Member',
-      orderP:'The toll for this run is in the Trucker Path app, with a route around the booths.',
-      doneP:'You have the toll cost for this run, and a route around the booths.',
-      haveH:'You\'re a Member',
-      haveP:'You have the toll cost for this run, and a route around the booths.'
+      sheetTitle:'See the Tolls on This Run',
+      sheetLede:'See the estimated tolls, and the extra time and distance if you go around them, in the Trucker Path app.'
     };
   }
   function openFixedSheet(kind){
     if(!window.tpOpenJoin) return false;
-    var paid=kind==='toll'||kind==='truck'||kind==='pitch';
+    var paid=kind==='toll'||kind==='truck'||kind==='bridge'||kind==='pitch';
     var title='See the rest on this page';
     var lede='An account lists the other clearances, the other places, and every camera location on this page.';
     tollPending=paid;
     if(!paid) loginMode=false;
     if(paid){
-      var copy=membershipCopy(kind==='truck'?'truck':tollKind);
+      var copy=membershipCopy(kind==='toll'?tollKind:kind);
       title=copy.sheetTitle;
       lede=copy.sheetLede;
     }else if(kind==='saveplace'&&pendingSave){
@@ -744,12 +724,18 @@
       title='Save this route';
       lede='Your route and the warnings on it stay with you — here and on your phone.';
     }
+    var guest=role==='guest';
     window.tpOpenJoin({
       title: title,
       lede: lede,
       art: paid ? false : true,
       paid: paid,
-      footText: paid ? 'Already have an account? These sign you in.' : '',
+      note: paid ? 'Included with membership.' : '',
+      next: paid ? (guest ? 'Sign in or create an account to continue to membership.' : 'Membership is required. This continues to membership options.') : '',
+      hideFoot: paid,
+      continueText: paid && !guest ? 'Continue to membership' : '',
+      continueHref: paid && !guest ? membershipUrl() : '',
+      href: paid && guest ? membershipUrl() : undefined,
       onDone: function(){
         var savedRoute=pendingSave&&pendingSave.kind==='route';
         if(pendingSave){rememberSave(pendingSave); pendingSave=null}
@@ -824,11 +810,11 @@
   }
   function membershipContent(){
     if(tollKind==='pitch') return 'tpw_planner_membership';
-    if(tollKind==='truck') return 'tpw_planner_inline';
+    if(tollKind==='truck'||tollKind==='bridge') return 'tpw_planner_inline';
     return 'tpw_planner_toll';
   }
-  function leaveForMembership(){
-    if(role==='member'){window.location.href=appStore(); return}
+  function membershipUrl(){
+    if(role==='member') return appStore();
     var here=new URLSearchParams(location.search);
     var q=new URLSearchParams();
     q.set('utm_campaign','tpweb_planner');
@@ -837,12 +823,15 @@
       var v=here.get(k); if(v) q.set(k,v);
     });
     var base=role==='free'?'https://truckerpath.com/checkout?seats=1&':'https://truckerpath.com/signup?';
-    window.location.href=base+q.toString();
+    return base+q.toString();
+  }
+  function leaveForMembership(){
+    window.location.href=membershipUrl();
   }
   function openMembership(which){
-    tollKind=which==='truck'?'truck':which;
-    if(which==='pitch'||role!=='guest'){ leaveForMembership(); return }
-    var sheetKind=tollKind==='truck'?'truck':'toll';
+    tollKind=which;
+    if(which==='pitch'||role==='member'){ leaveForMembership(); return }
+    var sheetKind=(which==='truck'||which==='bridge')?which:'toll';
     if(openFixedSheet(sheetKind)) return;
     leaveForMembership();
   }
@@ -880,7 +869,7 @@
     $$('.js-signup').forEach(function(b){b.onclick=function(){openWall('signup')}});
     $$('.js-unlock').forEach(function(b){b.onclick=function(){openWall('signup')}});
     $$('.js-pitch').forEach(function(b){b.onclick=function(){openMembership('pitch')}});
-    $$('.js-pay').forEach(function(b){b.onclick=function(){openMembership('truck')}});
+    $$('.js-pay').forEach(function(b){b.onclick=function(){openMembership('bridge')}});
     function openToll(kind){
       loginMode=false;
       openMembership(kind);

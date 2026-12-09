@@ -2221,6 +2221,32 @@ body.tp-account-page .tp-site-header .tp-site-button_surface-dark.tp-site-button
   margin: -12px auto -4px;
   object-fit: contain;
 }
+#tp-join-modal .tp-wall.is-paid {
+  text-align: left;
+}
+#tp-join-modal .tp-wall.is-paid h3 {
+  font-size: 22px;
+  line-height: 28px;
+}
+#tp-join-modal .tp-wall.is-paid .tp-wall__lede {
+  color: #1c2430;
+  font-size: 15px;
+  line-height: 22px;
+}
+#tp-join-modal .tp-wall__note,
+#tp-join-modal .tp-wall__next {
+  margin: 0;
+  color: #3d4a5c;
+  font-size: 14px;
+  line-height: 20px;
+}
+#tp-join-modal .tp-wall__note {
+  font-weight: 600;
+}
+#tp-join-modal .tp-wall__note[hidden],
+#tp-join-modal .tp-wall__next[hidden] {
+  display: none !important;
+}
 #tp-join-modal .tp-wall h3:empty,
 #tp-join-modal .tp-wall__lede:empty{display:none}
 #tp-join-modal .tp-wall h3 {

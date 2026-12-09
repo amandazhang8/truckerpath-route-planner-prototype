@@ -12,6 +12,8 @@
   var signupHref = 'https://truckerpath.com/signup';
   var wallTitle = '';
   var wallLede = '';
+  var wallNote = '';
+  var wallNext = '';
   var GUEST = 'This traffic camera opens in the Trucker Path app.';
   var GUEST_ALL = 'These traffic cameras open in the Trucker Path app.';
   var SAVE = 'An account keeps this camera in the Trucker Path app, in Address Book.';
@@ -72,10 +74,45 @@
     if (step === 'wall') {
       if (title) title.textContent = wallTitle;
       if (lede) lede.textContent = wallLede;
+      paintExtras(true);
+    } else {
+      paintExtras(false);
     }
     if (step === 'email') {
       if (title) title.textContent = 'Continue with email';
       if (lede) lede.textContent = 'We’ll help you sign in or create an account.';
+    }
+  }
+
+  function extras() {
+    var note = document.getElementById('tp-join-note');
+    var next = document.getElementById('tp-join-next');
+    if (!note && lede) {
+      note = document.createElement('p');
+      note.id = 'tp-join-note';
+      note.className = 'tp-wall__note';
+      note.hidden = true;
+      lede.insertAdjacentElement('afterend', note);
+    }
+    if (!next && note) {
+      next = document.createElement('p');
+      next.id = 'tp-join-next';
+      next.className = 'tp-wall__next';
+      next.hidden = true;
+      note.insertAdjacentElement('afterend', next);
+    }
+    return { note: note, next: next };
+  }
+
+  function paintExtras(show) {
+    var box = extras();
+    if (box.note) {
+      box.note.textContent = wallNote;
+      box.note.hidden = !show || !wallNote;
+    }
+    if (box.next) {
+      box.next.textContent = wallNext;
+      box.next.hidden = !show || !wallNext;
     }
   }
 
@@ -128,27 +165,31 @@
     signupHref = opts.href || 'https://truckerpath.com/signup';
     wallTitle = opts.title || '';
     wallLede = opts.lede || '';
+    wallNote = opts.note || '';
+    wallNext = opts.next || '';
     if (title) title.textContent = wallTitle;
     if (lede) lede.textContent = wallLede;
+    paintExtras(true);
     var app = !!opts.app;
+    var cont = opts.continueText || '';
     var member = !!opts.member;
     sheet.classList.toggle('is-app', app);
     var wall = sheet.querySelector('.tp-wall');
     if (wall) wall.classList.toggle('is-paid', !!opts.paid);
-    showStep(app ? 'wall' : 'wall');
-    if (providers) providers.hidden = app;
+    showStep('wall');
+    if (providers) providers.hidden = app || !!cont;
     if (emailStep) emailStep.hidden = true;
     if (passwordStep) passwordStep.hidden = true;
-    if (foot) foot.hidden = app;
-    setFoot(member, opts.footText || '');
+    if (foot) foot.hidden = app || !!opts.hideFoot;
+    if (!opts.hideFoot) setFoot(member, opts.footText || '');
     var art = sheet.querySelector('.tp-wall__art');
     if (art) art.hidden = opts.art === false;
     var signup = document.getElementById('tp-join-signup');
     if (signup) signup.href = signupHref;
     if (go) {
-      go.hidden = !app;
-      go.href = appHref();
-      go.textContent = opts.cta || 'Watch in the app';
+      go.hidden = !(app || cont);
+      go.href = cont ? (opts.continueHref || signupHref) : appHref();
+      go.textContent = cont || opts.cta || 'Watch in the app';
     }
     if (!app) {
       sheet.querySelectorAll('.js-join-go').forEach(function (link) {
