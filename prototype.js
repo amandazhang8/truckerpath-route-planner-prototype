@@ -174,8 +174,6 @@
   function renderRoutes(){
     var member=role==='member';
     $$('.rp-opt-locked .mem').forEach(function(el){el.textContent=member?'In the app':'Members only'});
-    var note=$('#rp-route-member');
-    if(note) note.hidden=!member;
   }
   function renderRestr(){
     var host=$('#rp-restr-rows'), lock=$('#rp-restr-lock'), guest=role==='guest';

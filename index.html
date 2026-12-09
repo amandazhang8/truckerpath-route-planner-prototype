@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="assets/planner-app.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<link rel="stylesheet" href="prototype.css?v=20261209m">
+<link rel="stylesheet" href="prototype.css?v=20261209n">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero" data-role="guest">
 
@@ -288,19 +288,18 @@ document.querySelectorAll(".tp-cam-pick").forEach(function (pick) {
 
       <div class="rp-routes">
         <button type="button" class="on">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13h2l2-5h8l3 5h3v4h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3v-4Z"/><circle cx="7.5" cy="17" r="1.4"/><circle cx="16.5" cy="17" r="1.4"/></svg>
-          <b>Car Route</b><span class="time">13h 48m</span><small>875 mi</small>
+          <span class="rp-route-name"><span class="rp-route-dot" aria-hidden="true"></span><b>Car Route</b></span>
+          <span class="time">13h 48m</span><small>875 mi</small>
         </button>
         <button type="button" class="rp-opt-locked">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 15V8h11v7M14 11h4l3 3v4h-2"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
-          <b>Truck Route 1</b><span class="mem">Members only</span>
+          <span class="rp-route-name"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Truck Route 1</b></span>
+          <span class="mem">Members only</span>
         </button>
         <button type="button" class="rp-opt-locked">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 15V8h11v7M14 11h4l3 3v4h-2"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
-          <b>Truck Route 2</b><span class="mem">Members only</span>
+          <span class="rp-route-name"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Truck Route 2</b></span>
+          <span class="mem">Members only</span>
         </button>
       </div>
-      <p class="rp-along-sub" id="rp-route-member" hidden>The truck route goes around the US-30 bridge in Joliet. That bridge has 13 ft 1 in of clearance.</p>
 
       <button class="rp-btn-save" type="button" id="rp-save">Save route</button>
       <p class="rp-caption" id="rp-save-note" hidden><a href="/account/saved/#routes">See it in Saved</a></p>
@@ -492,6 +491,6 @@ document.querySelectorAll(".tp-cam-pick").forEach(function (pick) {
 
 <div class="rp-phone-wrap"><div class="rp-phone-frame"><iframe id="rp-iframe" title="phone preview"></iframe></div></div>
 
-<script src="prototype.js?v=20261209ac"></script>
+<script src="prototype.js?v=20261209ad"></script>
 </body>
 </html>
