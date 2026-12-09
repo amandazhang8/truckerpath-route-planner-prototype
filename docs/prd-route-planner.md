@@ -7,7 +7,7 @@
 - 原型：https://amandazhang8.github.io/truckerpath-route-planner-prototype/index.html
 - PRD：https://truckerpath.atlassian.net/wiki/spaces/Truckerpath/pages/4695326835
 
-打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209i`，脚本是 `prototype.js?v=20261209y`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
+打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209j`，脚本是 `prototype.js?v=20261209z`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
 
 本文只写路线规划。相机、路况、高速聚合在《网页 511 / 相机》里，这里只写从结果页链出去的那一下。
 
@@ -106,19 +106,19 @@ Tab 的名字是 Cameras。不是 Road conditions，也不是 511。
 
 落地页 `Start 7 days free` 不弹窗，去 signup，`utm_content=tpw_planner_membership`。
 
-结果页弹窗的标题是刚点的功能。正文写得到什么、在 app 里用。下一行 `Included with membership.` 不把一座桥写成所有卡车路线的理由。
+结果页这张窗和 `Save this route` 是同一张账号框：同一张图，居中，一句正文，下面是账号按钮。脚注说明这些按钮是去会员，不写 Free。不把一座桥写成所有卡车路线的理由。
 
 | 点的 | 标题 | 正文 |
 | --- | --- | --- |
-| Truck Route 1、Truck Route 2 | `Plan the Route for Your Truck` | `Set your truck’s height and weight, then follow turn-by-turn directions in the Trucker Path app.` |
-| The truck route goes around this bridge | 同上 | 先加 `This route goes around the 13 ft 1 in bridge on US-30 in Joliet.` 只有算出来的路线确实绕开这座桥才写。 |
-| See the tolls、收费卡 | `See the Tolls on This Run` | `See the estimated tolls, and the extra time and distance if you go around them, in the Trucker Path app.` |
-| Avoid | `Go Around the Tolls` | `See the extra time and distance if you go around the tolls on this run, in the Trucker Path app.` |
+| Truck Route 1、Truck Route 2 | `Plan the route for your truck` | `Your truck’s height and weight, and turn-by-turn directions, come with membership in the Trucker Path app.` |
+| The truck route goes around this bridge | 同上 | `This route goes around the 13 ft 1 in bridge on US-30 in Joliet. It comes with membership in the Trucker Path app.` 只有算出来的路线确实绕开这座桥才写。 |
+| See the tolls、收费卡 | `See the tolls on this run` | `The estimated tolls for this run, and the extra time and distance if you go around them, come with membership in the Trucker Path app.` |
+| Avoid | `Go around the tolls` | `The extra time and distance if you go around the tolls on this run come with membership in the Trucker Path app.` |
 
-| 身份 | 弹窗里 | 点完去 |
+| 身份 | 脚注 | 点完去 |
 | --- | --- | --- |
-| 未登录 | `Sign in or create an account to continue to membership.` 然后 Google、Apple、Email。不写 Already have an account. | signup。卡车路线 `tpw_planner_inline`，过路费 `tpw_planner_toll`。不在这一页变成会员。 |
-| 免费账号 | `Membership is required. This continues to membership options.` 按钮 `Continue to membership`。没有 Google、Apple、Email。 | `checkout?seats=1` |
+| 未登录 | `Sign in or create an account to continue to membership.` 然后 Google、Apple、Email。 | signup。卡车路线 `tpw_planner_inline`，过路费 `tpw_planner_toll`。不在这一页变成会员。 |
+| 免费账号 | `This continues to membership options.` 按钮 `Continue to membership`，样式和账号按钮一样。没有 Google、Apple、Email。 | `checkout?seats=1` |
 | 会员 | 不弹这面窗。路线卡 `In the app`。过路费按钮 `Check your toll in the app`。 | app |
 
 关掉未登录的窗，仍是未登录。限高、地点、相机、保存只变成免费账号，留在这一页。
@@ -129,7 +129,7 @@ Tab 的名字是 Cameras。不是 Road conditions，也不是 511。
 
 ## 5. 文案
 
-会员文案以上面那张表为准。过路费这一层的标题仍是 `See What This Run Costs in Tolls`。不写价格，不写付款方式。
+会员文案和弹窗以上面那张表为准，和 `Save this route` 同一张框。过路费这一层的标题仍是 `See What This Run Costs in Tolls`。不写价格，不写付款方式。
 
 ## 6. 搜索
 

@@ -682,25 +682,25 @@
   function membershipCopy(kind){
     if(kind==='bridge'){
       return {
-        sheetTitle:'Plan the Route for Your Truck',
-        sheetLede:'This route goes around the 13 ft 1 in bridge on US-30 in Joliet. Set your truck’s height and weight, then follow the directions in the Trucker Path app.'
+        sheetTitle:'Plan the route for your truck',
+        sheetLede:'This route goes around the 13 ft 1 in bridge on US-30 in Joliet. It comes with membership in the Trucker Path app.'
       };
     }
     if(kind==='truck'||kind==='pitch'){
       return {
-        sheetTitle:'Plan the Route for Your Truck',
-        sheetLede:'Set your truck’s height and weight, then follow turn-by-turn directions in the Trucker Path app.'
+        sheetTitle:'Plan the route for your truck',
+        sheetLede:'Your truck’s height and weight, and turn-by-turn directions, come with membership in the Trucker Path app.'
       };
     }
     if(kind==='avoid'){
       return {
-        sheetTitle:'Go Around the Tolls',
-        sheetLede:'See the extra time and distance if you go around the tolls on this run, in the Trucker Path app.'
+        sheetTitle:'Go around the tolls',
+        sheetLede:'The extra time and distance if you go around the tolls on this run come with membership in the Trucker Path app.'
       };
     }
     return {
-      sheetTitle:'See the Tolls on This Run',
-      sheetLede:'See the estimated tolls, and the extra time and distance if you go around them, in the Trucker Path app.'
+      sheetTitle:'See the tolls on this run',
+      sheetLede:'The estimated tolls for this run, and the extra time and distance if you go around them, come with membership in the Trucker Path app.'
     };
   }
   function openFixedSheet(kind){
@@ -728,11 +728,7 @@
     window.tpOpenJoin({
       title: title,
       lede: lede,
-      art: paid ? false : true,
-      paid: paid,
-      note: paid ? 'Included with membership.' : '',
-      next: paid ? (guest ? 'Sign in or create an account to continue to membership.' : 'Membership is required. This continues to membership options.') : '',
-      hideFoot: paid,
+      footText: paid ? (guest ? 'Sign in or create an account to continue to membership.' : 'This continues to membership options.') : '',
       continueText: paid && !guest ? 'Continue to membership' : '',
       continueHref: paid && !guest ? membershipUrl() : '',
       href: paid && guest ? membershipUrl() : undefined,

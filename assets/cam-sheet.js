@@ -188,6 +188,7 @@
     if (signup) signup.href = signupHref;
     if (go) {
       go.hidden = !(app || cont);
+      go.classList.toggle('is-continue', !!cont && !app);
       go.href = cont ? (opts.continueHref || signupHref) : appHref();
       go.textContent = cont || opts.cta || 'Watch in the app';
     }
