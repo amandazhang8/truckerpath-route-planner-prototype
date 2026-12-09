@@ -480,7 +480,7 @@
   text-transform: uppercase;
 }
 .tp-planner-offer .tp-planner-h2 {
-  max-width: 16ch;
+  max-width: 12em;
 }
 .tp-planner-offer__lede {
   margin: 14px 0 0;
@@ -538,9 +538,9 @@
 }
 .tp-planner-offer__list span {
   display: block;
-  margin-top: 3px;
-  color: var(--tpl-on-dark-muted);
-  font-size: 14px;
+  margin-top: 4px;
+  color: var(--tpl-on-dark-secondary);
+  font-size: 15px;
   line-height: 1.45;
 }
 .tp-planner-offer__also {

@@ -675,7 +675,7 @@
       p.textContent='Next is membership. Then open the app and turn on Avoid Tolls. That is where you see the tolls on this run, and the route that misses them.';
     }else if(loginMode){
       h.textContent='Log in';
-      p.textContent='A free account lists the other clearances, the other places, and every camera location on this page. Tolls, and the truck route around the low bridge, come with membership.';
+      p.textContent='A free account lists the other clearances, the other places, and every camera location on this page. The truck route and the tolls come with membership.';
     }
   }
   function openPlaceAction(){openWall('app')}
@@ -683,9 +683,9 @@
     if(kind==='pitch'){
       return {
         sheetTitle:'Become a Trucker Path Member',
-        sheetLede:'A standard rig is 13 ft 6 in tall. You take the truck route around the bridge that rig does not clear. The toll for this run is there too, with a route around the booths.',
+        sheetLede:'You set the height and weight, see the tolls, and follow turn-by-turn directions. Membership does that in the Trucker Path app.',
         orderH:'Become a Trucker Path Member',
-        orderP:'A standard rig is 13 ft 6 in tall. You take the truck route around the bridge that rig does not clear. The toll for this run is there too, with a route around the booths.',
+        orderP:'You set the height and weight, see the tolls, and follow turn-by-turn directions. Membership does that in the Trucker Path app.',
         doneP:'You have the truck route around that bridge, and the toll for the run.',
         haveH:'You\'re a Member',
         haveP:'You have the truck route around that bridge, and the toll for the run.'
@@ -807,7 +807,7 @@
         p.textContent='The traffic camera, Check, and Call are in the app. 511 alerts are in the app too. This page keeps the clearances, the places, and the camera locations.';
       }else if(kind!=='toll'){
         h.textContent='Create a free account to see the rest on this page';
-        p.textContent='A free account lists the other clearances, the other places, and every camera location on this page. Tolls, and the truck route around the low bridge, come with membership.';
+        p.textContent='A free account lists the other clearances, the other places, and every camera location on this page. The truck route and the tolls come with membership.';
       }
     }
     var jump=$('#rp-saved-link');
