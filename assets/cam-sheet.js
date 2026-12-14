@@ -150,7 +150,7 @@
         if (!exists) bag.cameras.unshift({ name: pending.name, road: pending.road || '' });
         localStorage.setItem('tp-saved', JSON.stringify(bag));
       } catch (err) {}
-      window.location.href = '/account/saved/#cameras';
+      window.location.href = new URL('account/saved/#cameras', document.baseURI).href;
       return;
     }
     window.location.href = appHref();
