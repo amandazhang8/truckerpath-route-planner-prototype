@@ -180,6 +180,9 @@
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
+.tp-traffic-toll {
+  margin: 0 0 16px;
+}
 .tp-traffic-local__still:not(:has(.tp-traffic-local__go)) .tp-traffic-local__pitch {
   bottom: 16px;
 }

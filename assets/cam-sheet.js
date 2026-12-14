@@ -292,6 +292,61 @@
   });
   window.tpPaintAccount = paintAccount;
   window.tpOpenJoin = open;
+
+  function trafficTerm() {
+    var parts = location.pathname.split('/').filter(Boolean);
+    return parts.length ? parts[parts.length - 1] : 'hub';
+  }
+  function trafficDest(base, content) {
+    var q = new URLSearchParams();
+    q.set('utm_campaign', 'tpweb_traffic');
+    q.set('utm_content', content);
+    q.set('utm_term', trafficTerm());
+    return base + (base.indexOf('?') >= 0 ? '&' : '?') + q.toString();
+  }
+  function paintTolls() {
+    var role = localStorage.getItem('rp-role') || 'guest';
+    document.querySelectorAll('.js-toll').forEach(function (el) {
+      var span = el.querySelector('span');
+      if (!span) return;
+      if (role === 'member') {
+        span.textContent = 'Check your toll in the app';
+        el.setAttribute('href', appHref());
+      } else {
+        span.textContent = 'See the tolls';
+        el.setAttribute('href', role === 'free'
+          ? trafficDest('https://truckerpath.com/checkout?seats=1', 'tpw_traffic_toll')
+          : trafficDest('https://truckerpath.com/signup', 'tpw_traffic_toll'));
+      }
+    });
+  }
+  window.tpPaintTolls = paintTolls;
+  paintTolls();
+  document.querySelectorAll('.js-toll').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var role = localStorage.getItem('rp-role') || 'guest';
+      if (role === 'member') {
+        window.location.href = appHref();
+        return;
+      }
+      if (role === 'free') {
+        window.location.href = trafficDest('https://truckerpath.com/checkout?seats=1', 'tpw_traffic_toll');
+        return;
+      }
+      open({
+        title: 'See the tolls',
+        lede: el.getAttribute('data-lede') || 'Plan for the toll, or go around it.',
+        href: trafficDest('https://truckerpath.com/signup', 'tpw_traffic_toll'),
+        paid: true,
+        footText: 'Sign in or create an account to continue to membership.',
+        onDone: function () {
+          try { localStorage.setItem('rp-role', 'free'); } catch (err) {}
+          window.location.href = trafficDest('https://truckerpath.com/checkout?seats=1', 'tpw_traffic_toll');
+        }
+      });
+    });
+  });
   document.querySelectorAll('[data-tp-account-logout]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       try { localStorage.setItem('rp-role', 'guest'); } catch (err) {}

@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="assets/site-chrome.css">
 <link rel="stylesheet" href="assets/site-design.min.css">
 <link rel="stylesheet" href="assets/planner.css?v=20261214b">
-<link rel="stylesheet" href="assets/traffic.css?v=20261214h">
+<link rel="stylesheet" href="assets/traffic.css?v=20261214i">
 <link rel="stylesheet" href="prototype.css?v=20261207c">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero">
@@ -199,7 +199,7 @@ aria-label="Close menu" tabindex=-1></button></header>
     <p class="tp-wall__foot" id="tp-join-foot">Free. Already have an account? These sign you in.</p>
   </div>
 </div>
-<script src="assets/cam-sheet.js?v=20261214c"></script>
+<script src="assets/cam-sheet.js?v=20261214d"></script>
 <script>
 (function () {
   function appHref() {
@@ -260,6 +260,7 @@ aria-label="Close menu" tabindex=-1></button></header>
       if (label) label.textContent = pitch;
       if (b.tagName === 'A') b.setAttribute('href', pay);
     });
+    if (window.tpPaintTolls) window.tpPaintTolls();
   }
   window.tpPaintTraffic = paintTraffic;
   paintTraffic();
