@@ -856,7 +856,12 @@
     leaveForMembership();
   }
   function paintPitch(){
-    $$('.js-pitch').forEach(function(b){b.textContent=role==='member'?'Open in the app':'Start 7 days free'});
+    $$('.js-pitch').forEach(function(b){
+      var label=b.querySelector('span');
+      var text=role==='member'?'Open in the app':'Start 7 days free';
+      if(label) label.textContent=text;
+      else b.textContent=text;
+    });
   }
   function showOrder(){
     var m=$('#rp-modal'), h=$('#rp-step-order h3'), p=$('#rp-step-order .lede');
@@ -888,7 +893,7 @@
   function bindSignups(){
     $$('.js-signup').forEach(function(b){b.onclick=function(){openWall('signup')}});
     $$('.js-unlock').forEach(function(b){b.onclick=function(){openWall('signup')}});
-    $$('.js-pitch').forEach(function(b){b.onclick=function(){openMembership('pitch')}});
+    $$('.js-pitch, .js-pitch-row').forEach(function(b){b.onclick=function(){openMembership('pitch')}});
     $$('.js-pay').forEach(function(b){b.onclick=function(){openMembership('bridge')}});
     function openToll(kind){
       loginMode=false;

@@ -7,7 +7,7 @@
 - 原型：https://amandazhang8.github.io/truckerpath-route-planner-prototype/index.html
 - PRD：https://truckerpath.atlassian.net/wiki/spaces/Truckerpath/pages/4695326835
 
-打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261209l` 和 `prototype.css?v=20261209o`，脚本是 `prototype.js?v=20261209ag`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
+打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261210a` 和 `prototype.css?v=20261209o`，脚本是 `prototype.js?v=20261210a`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
 
 落地页对照 https://truckerpath.com/truck-route-planner 。下表没写到的，照线上做。结果页线上没有，从第 4 节起，整页是新的。
 
@@ -165,7 +165,7 @@ FAQ 的问法按司机和搜索会问的句子写。页面上的答案和 FAQ �
 
 结果页要能被引用的句子是 Joliet 这座桥的标高。不写封路。相机页负责公路本身，不负责这一趟封没封。
 
-落地页会员区不写某一座桥，也不写 this run。眉题 `Membership`。标题 `The truck route`。正文 `The truck route, the tolls, and turn-by-turn directions come with membership in the Trucker Path app.` 主语是路线、收费和导航，不是车高和车重。不写成 `You set… see… and follow…`，也不写 `Membership does that.` 不写 `Your truck. Your route.` 右栏 `Included with membership`。三项：`A route for the height and weight of the truck.` `Estimated tolls, and the extra time and distance if you go around the toll booths.` `Directions for the truck route.` 按钮 `Start 7 days free`。
+落地页会员区用线上地点页那张卡车卡片：圆角 14px，卡车照片，标题 30px，一句正文，按钮带箭头，右边四行白字加箭头。不铺满一条深色说明带。眉题 `Membership`。标题 `Directions for your truck`。正文 `They follow the truck's height and weight, around the low bridges and limits that stop it.` 右栏 `On that route`。四行：`Tolls before the booth` / `The cost on the route, and the time and miles if you go around.` `Turn-by-turn` / `The turns follow that route.` `Parking ahead` / `Parking predictions for the stops along that route.` `Where the signal drops` / `The map for that route stays on the phone.` 四行和按钮都去会员。停车预测和离线地图是 Gold 会员里这条路线的两项，地磅不写。按钮 `Start 7 days free`。不写某一座桥，不写 this run，不写成清单。实时车位、油价、地磅是免费能力，不写进这一块。停车预测和离线地图写。点过之后的 sheet 仍说明这页交不出那条路线。
 
 ## 7. 埋点
 

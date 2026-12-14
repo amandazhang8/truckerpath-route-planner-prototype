@@ -16,7 +16,7 @@
   var wallNext = '';
   var GUEST = 'This traffic camera opens in the Trucker Path app.';
   var GUEST_ALL = 'These traffic cameras open in the Trucker Path app.';
-  var SAVE = 'An account keeps this camera in the Trucker Path app, in Address Book.';
+  var SAVE = 'A free account keeps it here and in the Trucker Path app on your phone.';
   var emailStep = null;
   var passwordStep = null;
   function appHref() {
@@ -156,13 +156,33 @@
     window.location.href = appHref();
   }
 
+  function applyTraffic(href, keepContent) {
+    var here = new URLSearchParams(location.search);
+    if (here.get('utm_campaign') !== 'tpweb_traffic' || !href) return href;
+    try {
+      var absolute = /^https?:/i.test(href);
+      var url = new URL(href, 'https://truckerpath.com');
+      url.searchParams.set('utm_campaign', 'tpweb_traffic');
+      if (url.searchParams.get('utm_content') === 'tpw_planner_nav') url.searchParams.set('utm_content', 'tpw_traffic_nav');
+      if (!keepContent && here.get('utm_content')) url.searchParams.set('utm_content', here.get('utm_content'));
+      if (here.get('utm_term')) url.searchParams.set('utm_term', here.get('utm_term'));
+      ['utm_source', 'utm_medium', 'gclid', 'fbclid'].forEach(function (k) {
+        var v = here.get(k);
+        if (v) url.searchParams.set(k, v);
+      });
+      return absolute ? url.toString() : url.pathname + url.search;
+    } catch (err) {
+      return href;
+    }
+  }
+
   function open(opts) {
     if (sheet.parentElement !== document.body) document.body.appendChild(sheet);
     ensureSteps();
     pending = opts.save || null;
     onDone = typeof opts.onDone === 'function' ? opts.onDone : null;
     onClose = typeof opts.onClose === 'function' ? opts.onClose : null;
-    signupHref = opts.href || 'https://truckerpath.com/signup';
+    signupHref = applyTraffic(opts.href || 'https://truckerpath.com/signup', false);
     wallTitle = opts.title || '';
     wallLede = opts.lede || '';
     wallNote = opts.note || '';
@@ -266,6 +286,10 @@
     });
   }
   paintAccount();
+  document.querySelectorAll('a[href*="utm_campaign=tpweb_planner"]').forEach(function (el) {
+    var next = applyTraffic(el.getAttribute('href'), true);
+    if (next && next !== el.getAttribute('href')) el.setAttribute('href', next);
+  });
   window.tpPaintAccount = paintAccount;
   window.tpOpenJoin = open;
   document.querySelectorAll('[data-tp-account-logout]').forEach(function (btn) {
@@ -278,25 +302,6 @@
   document.querySelectorAll('.rp-cam-gate').forEach(function (el) {
     el.hidden = false;
     el.textContent = signedIn() ? 'Watch in the app' : 'Log in to watch';
-  });
-
-  document.querySelectorAll('a.tp-planner-lane_road .tp-planner-lane__cta').forEach(function (cta) {
-    cta.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      var card = cta.closest('a');
-      var nameEl = card && card.querySelector('.tp-planner-lane__name');
-      var name = nameEl ? nameEl.textContent.replace(/\s+/g, ' ').trim() : '';
-      if (signedIn()) {
-        window.location.href = appHref();
-        return;
-      }
-      open({
-        title: name ? 'See the ' + name + ' cameras' : 'See cameras',
-        lede: GUEST_ALL,
-        href: card ? card.getAttribute('href') : ''
-      });
-    });
   });
 
   document.querySelectorAll('.js-join').forEach(function (el) {
@@ -393,4 +398,12 @@
       });
     });
   });
+
+  var hero = document.querySelector('.tp-planner-hero');
+  var header = document.querySelector('.js-tp-site-header');
+  if (hero && header && header.classList.contains('tp-site-header--dark-hero') && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      header.classList.toggle('is-past-hero', !entries[0].isIntersecting);
+    }, { rootMargin: '-72px 0px 0px 0px', threshold: 0 }).observe(hero);
+  }
 })();
