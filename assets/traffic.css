@@ -122,8 +122,11 @@
   }
 }
 .tp-traffic .tp-traffic-local .tp-planner-intro {
-  max-width: 40em;
-  margin: 8px 0 0;
+  max-width: 36em;
+  margin: 12px 0 0;
+  color: var(--tpl-ink);
+  font-size: 16px;
+  line-height: 1.55;
 }
 .tp-traffic-local__still {
   position: relative;
