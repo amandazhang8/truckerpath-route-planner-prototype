@@ -304,19 +304,43 @@
     q.set('utm_term', trafficTerm());
     return base + (base.indexOf('?') >= 0 ? '&' : '?') + q.toString();
   }
+  var ROUTE_LEDE = 'The route uses the height and the weight, then stays off the low bridges and the weight limits. You plan the tolls, or go around them.';
+  function openRoute() {
+    var role = localStorage.getItem('rp-role') || 'guest';
+    if (role === 'member') {
+      window.location.href = appHref();
+      return;
+    }
+    if (role === 'free') {
+      window.location.href = trafficDest('https://truckerpath.com/checkout?seats=1', 'tpw_traffic_membership');
+      return;
+    }
+    open({
+      title: 'A route that fits the truck',
+      lede: ROUTE_LEDE,
+      href: trafficDest('https://truckerpath.com/signup', 'tpw_traffic_membership'),
+      paid: true,
+      footText: 'Sign in or create an account to continue to membership.',
+      onDone: function () {
+        try { localStorage.setItem('rp-role', 'free'); } catch (err) {}
+        window.location.href = trafficDest('https://truckerpath.com/checkout?seats=1', 'tpw_traffic_membership');
+      }
+    });
+  }
+  window.tpOpenRoute = openRoute;
   function paintTolls() {
     var role = localStorage.getItem('rp-role') || 'guest';
     document.querySelectorAll('.js-toll').forEach(function (el) {
       var span = el.querySelector('span');
       if (!span) return;
       if (role === 'member') {
-        span.textContent = 'Check your toll in the app';
+        span.textContent = 'Open in the app';
         el.setAttribute('href', appHref());
       } else {
-        span.textContent = 'See the tolls';
+        span.textContent = 'Start 7 days free';
         el.setAttribute('href', role === 'free'
-          ? trafficDest('https://truckerpath.com/checkout?seats=1', 'tpw_traffic_toll')
-          : trafficDest('https://truckerpath.com/signup', 'tpw_traffic_toll'));
+          ? trafficDest('https://truckerpath.com/checkout?seats=1', 'tpw_traffic_membership')
+          : trafficDest('https://truckerpath.com/signup', 'tpw_traffic_membership'));
       }
     });
   }
@@ -325,26 +349,7 @@
   document.querySelectorAll('.js-toll').forEach(function (el) {
     el.addEventListener('click', function (e) {
       e.preventDefault();
-      var role = localStorage.getItem('rp-role') || 'guest';
-      if (role === 'member') {
-        window.location.href = appHref();
-        return;
-      }
-      if (role === 'free') {
-        window.location.href = trafficDest('https://truckerpath.com/checkout?seats=1', 'tpw_traffic_toll');
-        return;
-      }
-      open({
-        title: 'See the tolls',
-        lede: el.getAttribute('data-lede') || 'Plan for the toll, or go around it.',
-        href: trafficDest('https://truckerpath.com/signup', 'tpw_traffic_toll'),
-        paid: true,
-        footText: 'Sign in or create an account to continue to membership.',
-        onDone: function () {
-          try { localStorage.setItem('rp-role', 'free'); } catch (err) {}
-          window.location.href = trafficDest('https://truckerpath.com/checkout?seats=1', 'tpw_traffic_toll');
-        }
-      });
+      openRoute();
     });
   });
   document.querySelectorAll('[data-tp-account-logout]').forEach(function (btn) {
