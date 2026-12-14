@@ -150,7 +150,7 @@
   content: "";
   position: absolute;
   inset: -16px;
-  background: url("/assets/traffic/frame-city.jpg") center / cover no-repeat;
+  background: url("traffic/frame-city.jpg") center / cover no-repeat;
   filter: blur(6px);
   animation: tp-cam-drift 18s ease-in-out infinite alternate;
 }
@@ -182,10 +182,10 @@
   line-height: 1.3;
   text-transform: uppercase;
 }
-.tp-traffic-local__still[data-still="rain"]:before { background-image: url("/assets/traffic/frame-rain.jpg"); animation-duration: 22s; }
-.tp-traffic-local__still[data-still="west"]:before { background-image: url("/assets/traffic/frame-west.jpg"); animation-duration: 16s; }
-.tp-traffic-local__still[data-still="farm"]:before { background-image: url("/assets/traffic/frame-farm.jpg"); animation-duration: 24s; }
-.tp-traffic-local__still[data-still="grade"]:before { background-image: url("/assets/traffic/frame-grade.jpg"); animation-duration: 20s; }
+.tp-traffic-local__still[data-still="rain"]:before { background-image: url("traffic/frame-rain.jpg"); animation-duration: 22s; }
+.tp-traffic-local__still[data-still="west"]:before { background-image: url("traffic/frame-west.jpg"); animation-duration: 16s; }
+.tp-traffic-local__still[data-still="farm"]:before { background-image: url("traffic/frame-farm.jpg"); animation-duration: 24s; }
+.tp-traffic-local__still[data-still="grade"]:before { background-image: url("traffic/frame-grade.jpg"); animation-duration: 20s; }
 .tp-traffic-facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 272px), 1fr));
@@ -260,20 +260,20 @@
   content: "";
   position: absolute;
   inset: -16px;
-  background: url("/assets/traffic/frame-city.jpg") center / cover no-repeat;
+  background: url("traffic/frame-city.jpg") center / cover no-repeat;
   filter: blur(6px);
   animation: tp-cam-drift 18s ease-in-out infinite alternate;
 }
 .tp-traffic-road[data-still="rain"] .tp-traffic-road__frame:before,
-.tp-traffic-cam__shot[data-still="rain"]:before { background-image: url("/assets/traffic/frame-rain.jpg"); animation-duration: 22s; }
+.tp-traffic-cam__shot[data-still="rain"]:before { background-image: url("traffic/frame-rain.jpg"); animation-duration: 22s; }
 .tp-traffic-road[data-still="west"] .tp-traffic-road__frame:before,
-.tp-traffic-cam__shot[data-still="west"]:before { background-image: url("/assets/traffic/frame-west.jpg"); animation-duration: 16s; }
+.tp-traffic-cam__shot[data-still="west"]:before { background-image: url("traffic/frame-west.jpg"); animation-duration: 16s; }
 .tp-traffic-road[data-still="farm"] .tp-traffic-road__frame:before,
-.tp-traffic-cam__shot[data-still="farm"]:before { background-image: url("/assets/traffic/frame-farm.jpg"); animation-duration: 24s; }
+.tp-traffic-cam__shot[data-still="farm"]:before { background-image: url("traffic/frame-farm.jpg"); animation-duration: 24s; }
 .tp-traffic-road[data-still="grade"] .tp-traffic-road__frame:before,
-.tp-traffic-cam__shot[data-still="grade"]:before { background-image: url("/assets/traffic/frame-grade.jpg"); animation-duration: 20s; }
+.tp-traffic-cam__shot[data-still="grade"]:before { background-image: url("traffic/frame-grade.jpg"); animation-duration: 20s; }
 .tp-traffic-road[data-still="haul"] .tp-traffic-road__frame:before {
-  background-image: url("/assets/traffic/frame-rain.jpg");
+  background-image: url("traffic/frame-rain.jpg");
   background-position: 12% 80%;
   animation-duration: 21s;
 }

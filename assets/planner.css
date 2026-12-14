@@ -1831,27 +1831,27 @@ a.tp-planner-tile:focus-visible .tp-planner-card__title {
   right: -16px;
   top: -16px;
   height: 180px;
-  background: url("/assets/traffic/frame-city.jpg") center / cover no-repeat;
+  background: url("traffic/frame-city.jpg") center / cover no-repeat;
   filter: blur(6px);
   animation: tp-cam-drift 18s ease-in-out infinite alternate;
 }
 .tp-planner .tp-cam-grid .rp-cam[data-frame="rain"] .rp-cam-pic:before {
-  background-image: url("/assets/traffic/frame-rain.jpg");
+  background-image: url("traffic/frame-rain.jpg");
   animation-duration: 22s;
   animation-delay: -4s;
 }
 .tp-planner .tp-cam-grid .rp-cam[data-frame="west"] .rp-cam-pic:before {
-  background-image: url("/assets/traffic/frame-west.jpg");
+  background-image: url("traffic/frame-west.jpg");
   animation-duration: 16s;
   animation-delay: -9s;
 }
 .tp-planner .tp-cam-grid .rp-cam[data-frame="farm"] .rp-cam-pic:before {
-  background-image: url("/assets/traffic/frame-farm.jpg");
+  background-image: url("traffic/frame-farm.jpg");
   animation-duration: 24s;
   animation-delay: -2s;
 }
 .tp-planner .tp-cam-grid .rp-cam[data-frame="grade"] .rp-cam-pic:before {
-  background-image: url("/assets/traffic/frame-grade.jpg");
+  background-image: url("traffic/frame-grade.jpg");
   animation-duration: 20s;
   animation-delay: -11s;
 }
