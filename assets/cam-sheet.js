@@ -304,6 +304,21 @@
     el.textContent = signedIn() ? 'Watch in the app' : 'Log in to watch';
   });
 
+  document.querySelectorAll('a[href*="tpw_cameras_nav"]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      if (signedIn()) return;
+      e.preventDefault();
+      var href = el.getAttribute('href') || '';
+      var q = href.indexOf('?');
+      var signup = 'https://truckerpath.com/signup' + (q >= 0 ? href.slice(q) : '');
+      open({
+        title: (el.textContent || '').replace(/\s+/g, ' ').trim() || 'Log in',
+        lede: GUEST_ALL,
+        href: signup
+      });
+    });
+  });
+
   document.querySelectorAll('.js-join').forEach(function (el) {
     el.addEventListener('click', function (e) {
       var label = (el.textContent || '').replace(/\s+/g, ' ').trim();

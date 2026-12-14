@@ -1714,7 +1714,7 @@ a.tp-planner-tile:focus-visible .tp-planner-card__title {
 .tp-cam-state__head {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   gap: 16px 24px;
   margin: 0 0 14px;
 }
