@@ -200,6 +200,10 @@
   padding: 0;
   list-style: none;
 }
+.tp-traffic-local__head .tp-traffic-facts {
+  grid-template-columns: 1fr;
+  margin-top: 16px;
+}
 .tp-traffic-facts li {
   margin: 0;
   padding: 20px;
