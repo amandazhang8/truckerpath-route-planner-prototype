@@ -212,10 +212,10 @@
 }
 .tp-traffic-fact__line {
   margin: 0;
-  color: var(--tpl-ink-secondary);
-  font-size: 15px;
+  color: var(--tpl-ink);
+  font-size: 16px;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 .tp-traffic .tp-traffic-roads-wrap .tp-planner-intro {
   max-width: 40em;
