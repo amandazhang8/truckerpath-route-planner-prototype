@@ -283,7 +283,7 @@ aria-label="Close menu" tabindex=-1></button></header>
     <p class="tp-wall__foot" id="tp-join-foot">Free. Already have an account? These sign you in.</p>
   </div>
 </div>
-<script src="assets/cam-sheet.js?v=20261214b"></script>
+<script src="assets/cam-sheet.js?v=20261214c"></script>
 <script>
 (function () {
   function appHref() {
@@ -334,10 +334,6 @@ aria-label="Close menu" tabindex=-1></button></header>
     document.querySelectorAll('.js-traffic-road .tp-traffic-road__cta').forEach(function (el) {
       el.textContent = signed() ? 'Open in the app' : 'Log in to check traffic';
     });
-    document.querySelectorAll('.js-traffic-cam-list').forEach(function (el) {
-      var path = (el.getAttribute('href') || '').split('?')[0];
-      el.setAttribute('href', path + '?' + trafficUrl('tpw_traffic_cameras').split('?')[1]);
-    });
     var pitch = role() === 'member' ? 'Open in the app' : 'Start 7 days free';
     var pay = membershipUrl();
     document.querySelectorAll('.js-pitch').forEach(function (b) {
@@ -346,6 +342,7 @@ aria-label="Close menu" tabindex=-1></button></header>
       if (b.tagName === 'A') b.setAttribute('href', pay);
     });
   }
+  window.tpPaintTraffic = paintTraffic;
   paintTraffic();
   document.querySelectorAll('.js-traffic-app').forEach(function (el) {
     el.addEventListener('click', function (e) {

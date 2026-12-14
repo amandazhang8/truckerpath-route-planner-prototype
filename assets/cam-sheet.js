@@ -304,6 +304,27 @@
     el.textContent = signedIn() ? 'Watch in the app' : 'Log in to watch';
   });
 
+  document.querySelectorAll('a[href*="tpw_traffic_nav"]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      if (signedIn()) return;
+      e.preventDefault();
+      var href = el.getAttribute('href') || '';
+      var q = href.indexOf('?');
+      var signup = 'https://truckerpath.com/signup' + (q >= 0 ? href.slice(q) : '');
+      var intro = document.querySelector('.tp-planner-hero__intro');
+      open({
+        title: (el.textContent || '').replace(/\s+/g, ' ').trim() || 'Log in',
+        lede: intro ? intro.textContent.replace(/\s+/g, ' ').trim() : 'Log in to check traffic.',
+        href: signup,
+        onDone: function () {
+          try { localStorage.setItem('rp-role', 'free'); } catch (err) {}
+          if (window.tpPaintAccount) window.tpPaintAccount();
+          if (window.tpPaintTraffic) window.tpPaintTraffic();
+        }
+      });
+    });
+  });
+
   document.querySelectorAll('a[href*="tpw_cameras_nav"]').forEach(function (el) {
     el.addEventListener('click', function (e) {
       if (signedIn()) return;
