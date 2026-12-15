@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="assets/site-chrome.css">
 <link rel="stylesheet" href="assets/site-design.min.css">
 <link rel="stylesheet" href="assets/planner.css?v=20261214b">
-<link rel="stylesheet" href="assets/traffic.css?v=20261215i">
+<link rel="stylesheet" href="assets/traffic.css?v=20261215k">
 <link rel="stylesheet" href="prototype.css?v=20261207c">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero">
@@ -245,21 +245,11 @@ aria-label="Close menu" tabindex=-1></button></header>
 </div></div>
 
 <div class="tp-planner-band">
-<div class="tp-site-container tp-planner-stack">
-<section>
-<h2 class="tp-planner-h2">Looking for 511 Alerts?</h2>
-<p class="tp-planner-intro">Explore 511 information by state and learn how to view available alerts in the Trucker Path app.</p>
-<p class="tp-traffic-action"><a class="tp-traffic-go" href="traffic/511/">Explore 511 traffic <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a></p>
-</section>
+<div class="tp-site-container">
+<div class="tp-traffic-pair">
+<a class="tp-traffic-cam" href="traffic/511/"><span class="tp-traffic-cam__shot" data-still="city" aria-hidden="true"></span><span class="tp-traffic-cam__copy"><h2 class="tp-planner-h2">Looking for 511 Alerts?</h2><p class="tp-planner-intro">Explore 511 information by state and learn how to view available alerts in the Trucker Path app.</p><span class="tp-traffic-go">Explore 511 traffic <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></span></a>
+<a class="tp-traffic-cam" href="traffic-cameras/"><span class="tp-traffic-cam__shot" data-still="west" aria-hidden="true"></span><span class="tp-traffic-cam__copy"><h2 class="tp-planner-h2">Traffic Cameras</h2><p class="tp-planner-intro">Browse available camera locations by highway or state. View cameras in the Trucker Path app with a free account.</p><span class="tp-traffic-go">Browse traffic cameras <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></span></a>
 </div>
-</div>
-<div class="tp-planner-band tp-planner-band_alt">
-<div class="tp-site-container tp-planner-stack">
-<section>
-<h2 class="tp-planner-h2">Traffic Cameras</h2>
-<p class="tp-planner-intro">Browse available camera locations by highway or state. View cameras in the Trucker Path app with a free account.</p>
-<p class="tp-traffic-action"><a class="tp-traffic-go" href="traffic-cameras/">Browse traffic cameras <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a></p>
-</section>
 </div>
 </div>
 
@@ -341,7 +331,7 @@ aria-label="Close menu" tabindex=-1></button></header>
   }
   function paintTraffic() {
     document.querySelectorAll('.js-traffic-app').forEach(function (el) {
-      var label = el.querySelector('.tp-site-button') || el;
+      var label = el.querySelector('[data-label]') || el.querySelector('.tp-site-button') || el;
       var guest = el.getAttribute('data-guest') || 'Log in to check traffic';
       var member = el.getAttribute('data-member') || 'Open in the app';
       label.textContent = signed() ? member : guest;

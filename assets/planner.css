@@ -2494,7 +2494,8 @@ body.tp-account-page .tp-site-header .tp-site-button_surface-dark.tp-site-button
   max-width: 420px;
 }
 a.tp-traffic-go,
-button.tp-traffic-go {
+button.tp-traffic-go,
+span.tp-traffic-go {
   display: inline-flex;
   align-items: center;
   gap: 6px;

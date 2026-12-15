@@ -264,7 +264,8 @@
 .tp-traffic-note { margin: 8px 0 0; color: var(--tpl-ink-muted); font-size: 14px; line-height: 1.5; }
 .tp-traffic-action { margin: 16px 0 0; }
 a.tp-traffic-go,
-button.tp-traffic-go {
+button.tp-traffic-go,
+span.tp-traffic-go {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -283,7 +284,8 @@ button.tp-traffic-go {
   cursor: pointer;
 }
 a.tp-traffic-go svg,
-button.tp-traffic-go svg {
+button.tp-traffic-go svg,
+span.tp-traffic-go svg {
   width: 16px;
   height: 16px;
   fill: currentColor;
@@ -653,4 +655,37 @@ main.tp-traffic {
 }
 .tp-traffic-facts:has(> :only-child) {
   max-width: 560px;
+}
+button.tp-traffic-cam,
+a.tp-traffic-cam {
+  width: 100%;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tp-traffic-cam .tp-planner-h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.3;
+}
+.tp-traffic-cam .tp-planner-intro,
+.tp-traffic-cam .tp-traffic-note {
+  margin: 0;
+}
+.tp-traffic-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.tp-traffic-pair .tp-traffic-cam {
+  grid-template-columns: 1fr;
+}
+.tp-traffic-pair .tp-traffic-cam__shot {
+  height: 148px;
+}
+@media (max-width: 800px) {
+  .tp-traffic-pair { grid-template-columns: 1fr; }
 }

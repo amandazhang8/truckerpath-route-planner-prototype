@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="assets/site-chrome.css">
 <link rel="stylesheet" href="assets/site-design.min.css">
 <link rel="stylesheet" href="assets/planner.css?v=20261214b">
-<link rel="stylesheet" href="assets/traffic.css?v=20261215i">
+<link rel="stylesheet" href="assets/traffic.css?v=20261215k">
 <link rel="stylesheet" href="prototype.css?v=20261207c">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero">
@@ -247,7 +247,7 @@ aria-label="Close menu" tabindex=-1></button></header>
   }
   function paintTraffic() {
     document.querySelectorAll('.js-traffic-app').forEach(function (el) {
-      var label = el.querySelector('.tp-site-button') || el;
+      var label = el.querySelector('[data-label]') || el.querySelector('.tp-site-button') || el;
       var guest = el.getAttribute('data-guest') || 'Log in to check traffic';
       var member = el.getAttribute('data-member') || 'Open in the app';
       label.textContent = signed() ? member : guest;
