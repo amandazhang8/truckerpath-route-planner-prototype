@@ -26,6 +26,14 @@
   var SAVE = 'A free account saves this name on this page. The picture opens in the Trucker Path app.';
   var emailStep = null;
   var passwordStep = null;
+  var returnFocus = null;
+  var previousOverflow = '';
+  function releaseDialog() {
+    sheet.classList.remove('on');
+    document.body.style.overflow = previousOverflow;
+    if (returnFocus && returnFocus.isConnected) returnFocus.focus();
+    returnFocus = null;
+  }
   function appHref() {
     var ua = navigator.userAgent || '';
     if (/iPad|iPhone|iPod/.test(ua)) return 'https://apps.apple.com/us/app/trucker-path-truck-gps-fuel/id782746890';
@@ -140,8 +148,8 @@
     var done = onDone;
     onDone = null;
     onClose = null;
+    releaseDialog();
     if (done) {
-      sheet.classList.remove('on');
       pending = null;
       done();
       return;
@@ -194,6 +202,10 @@
   }
 
   function open(opts) {
+    if (!sheet.classList.contains('on')) {
+      returnFocus = document.activeElement;
+      previousOverflow = document.body.style.overflow;
+    }
     if (sheet.parentElement !== document.body) document.body.appendChild(sheet);
     ensureSteps();
     pending = opts.save || null;
@@ -224,7 +236,7 @@
     if (logo) logo.hidden = !opts.logo;
     if (art) {
       if (!art.getAttribute('data-art')) art.setAttribute('data-art', art.getAttribute('src'));
-      art.hidden = opts.art === false || !!opts.logo;
+      art.hidden = opts.art === false || !!opts.logo || (!!document.querySelector('main.tp-traffic') && !opts.save && opts.art !== true);
       art.setAttribute('src', opts.artSrc || art.getAttribute('data-art'));
     }
     var signup = document.getElementById('tp-join-signup');
@@ -241,10 +253,13 @@
       });
     }
     sheet.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    var first = sheet.querySelector('.js-join-close');
+    if (first) first.focus();
   }
 
   function close() {
-    sheet.classList.remove('on');
+    releaseDialog();
     var cancel = onClose;
     pending = null;
     onDone = null;
@@ -257,7 +272,19 @@
   if (dim) dim.addEventListener('click', close);
   if (x) x.addEventListener('click', close);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') close();
+    if (!sheet.classList.contains('on')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    var items = Array.prototype.filter.call(sheet.querySelectorAll('a[href], button, input, [tabindex="0"]'), function (el) {
+      return !el.disabled && el.getClientRects().length > 0;
+    });
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !sheet.contains(document.activeElement))) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !sheet.contains(document.activeElement))) {
+      e.preventDefault(); first.focus();
+    }
   });
 
   sheet.querySelectorAll('.js-join-go').forEach(function (link) {
@@ -331,7 +358,8 @@
     q.set('utm_term', trafficTerm());
     return base + (base.indexOf('?') >= 0 ? '&' : '?') + q.toString();
   }
-  var ROUTE_LEDE = 'Plan the route for your truck. It accounts for your height and weight, the tolls on the run, and turn-by-turn directions.';
+  var trafficPage = !!document.querySelector('main.tp-traffic');
+  var ROUTE_LEDE = trafficPage ? "Plan routes based on your truck’s height and weight, compare estimated tolls, and follow turn-by-turn directions in the Trucker Path app." : 'Plan the route for your truck. It accounts for your height and weight, the tolls on the run, and turn-by-turn directions.';
   function openRoute(lede) {
     var role = localStorage.getItem('rp-role') || 'guest';
     if (role === 'member') {
@@ -343,7 +371,7 @@
       return;
     }
     open({
-      title: 'A route that fits the truck',
+      title: trafficPage ? 'Truck Routing & Navigation' : 'A route that fits the truck',
       lede: lede || ROUTE_LEDE,
       href: trafficDest('https://truckerpath.com/signup', 'tpw_traffic_membership'),
       paid: true,
@@ -459,7 +487,7 @@
         return;
       }
       open({
-        title: label || 'Cameras',
+        title: /^See all (\d+) cameras$/.test(label) ? label.replace(/^See all/, 'View all') + ' in the app' : (el.getAttribute('data-title') || label || 'Cameras'),
         lede: GUEST_ALL,
         href: el.getAttribute('href')
       });
@@ -525,7 +553,7 @@
         return;
       }
       open({
-        title: place,
+        title: 'Watch ' + place + ' in the app',
         lede: GUEST,
         href: el.getAttribute('data-signup')
       });
@@ -540,3 +568,4 @@
     }, { rootMargin: '-72px 0px 0px 0px', threshold: 0 }).observe(hero);
   }
 })();
+

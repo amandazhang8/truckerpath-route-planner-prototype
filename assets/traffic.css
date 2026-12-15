@@ -713,7 +713,7 @@ button.tp-traffic-compact {
 .tp-traffic-compact .tp-planner-intro,
 .tp-traffic-compact .tp-traffic-note { margin: 0; }
 .tp-traffic-compact .tp-traffic-go { margin-top: 12px; }
-.tp-planner-lane__line {
+.tp-directory-description {
   display: block;
   margin-top: 4px;
   color: var(--tpl-ink-secondary, #3d4d5c);
@@ -721,3 +721,149 @@ button.tp-traffic-compact {
   font-weight: 400;
   line-height: 1.4;
 }
+
+/* Shared Traffic/Cameras composition. Foundation owns brand type and controls. */
+.tp-traffic .tp-planner-hero__lead { row-gap: 16px; }
+.tp-traffic .tp-planner-hero__intro { max-width: 38em; text-wrap: pretty; }
+.tp-traffic .tp-planner-hero__note { color: var(--tpl-on-dark-secondary); }
+.tp-traffic .tp-traffic-compact {
+  padding-block: 24px;
+  border-block: 1px solid var(--tpl-line);
+}
+.tp-traffic .tp-traffic-compact .tp-planner-intro { max-width: 48em; }
+.tp-traffic .tp-traffic-compact .tp-traffic-go { margin-top: 12px; }
+.tp-traffic .tp-planner-lanes_dense {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.tp-traffic .tp-planner-lanes_dense .tp-planner-lane_road {
+  gap: 8px;
+  padding: 20px 24px;
+  box-shadow: none;
+}
+.tp-traffic .tp-planner-lanes_dense .tp-planner-lane__name { font-size: 20px; }
+.tp-traffic .tp-planner-lanes_dense .tp-planner-lane__meta { line-height: 1.6; }
+.tp-traffic .tp-planner-lanes_dense .tp-planner-lane__cta { margin-top: auto; padding-top: 12px; }
+.tp-traffic .tp-planner-lane_fact,
+.tp-traffic .tp-traffic-cam,
+.tp-traffic .tp-cam-app { box-shadow: none; }
+.tp-traffic .tp-planner-offer { padding: clamp(24px, 4vw, 48px); }
+.tp-traffic .tp-planner-offer .tp-planner-h2 { max-width: 16em; text-wrap: balance; }
+.tp-traffic .tp-planner-offer__lede { max-width: 36em; line-height: 1.65; }
+.tp-traffic .tpl-faq { max-width: 920px; }
+.tp-traffic .tp-traffic-find .tp-site-input { min-height: 48px; }
+.tp-traffic .tp-traffic-road,
+.tp-traffic .tp-traffic-go { min-height: 44px; }
+.tp-traffic :is(button,a,input):focus-visible {
+  outline: 3px solid var(--tpl-blue);
+  outline-offset: 4px;
+}
+.tp-traffic .tp-planner-hero :is(button,a):focus-visible {
+  outline-color: var(--tpl-white);
+}
+.tp-cameras .tp-cam-app { grid-template-columns: minmax(0, 1fr) 180px; }
+.tp-cameras .tp-cam-app__copy { grid-column: 1; grid-row: 1; }
+.tp-cameras .tp-cam-app__media { grid-column: 2; grid-row: 1; }
+.tp-cameras .tp-cam-app .tp-planner-h2 { font-size: 24px; margin-top: 20px; }
+@media (max-width: 720px) {
+  .tp-traffic .tp-planner-lanes_dense { grid-template-columns: 1fr; }
+  .tp-traffic .tp-planner-lanes_dense .tp-planner-lane_road { padding: 18px 20px; }
+  .tp-traffic .tp-planner-hero__lead > .tp-site-button { width: 100%; justify-content: center; }
+  .tp-cameras .tp-cam-app { grid-template-columns: 1fr; }
+  .tp-cameras .tp-cam-app__copy { grid-column: 1; grid-row: 1; }
+  .tp-cameras .tp-cam-app__media { grid-column: 1; grid-row: 2; padding: 16px 0 0; border: 0; }
+}
+@media (max-width: 480px) {
+  .tp-traffic .tp-traffic-road { align-items: flex-start; flex-direction: column; }
+}
+
+/* Task-led page composition: local road information beside the 511 utility. */
+.tp-traffic-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+.tp-traffic-dashboard__main > .tp-planner-h2 { font-size: clamp(26px, 2.5vw, 34px); }
+.tp-traffic-dashboard__main > .tp-planner-intro { margin: 12px 0 20px; max-width: 44em; line-height: 1.65; }
+.tp-traffic-dashboard__main > section { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--tpl-line); }
+.tp-traffic-dashboard__main > section > .tp-planner-h2 { font-size: 22px; }
+.tp-traffic-dashboard .tp-traffic-roads { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.tp-traffic-dashboard .tp-traffic-road { min-height: 76px; padding: 18px; box-shadow: none; }
+.tp-traffic-dashboard .tp-traffic-road__cta { font-size: 12px; letter-spacing: 0.02em; }
+.tp-traffic-dashboard__main > .tp-traffic-note { margin-top: 14px; }
+.tp-traffic-alert {
+  padding: 24px;
+  border: 1px solid var(--tpl-line);
+  border-radius: 16px;
+  background: var(--tpl-white);
+}
+.tp-traffic-alert__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 36px;
+  padding-inline: 10px;
+  margin-bottom: 20px;
+  border: 1px solid var(--tpl-line);
+  border-radius: 8px;
+  color: var(--tpl-blue);
+  background: var(--tpl-surface);
+  font-weight: 600;
+}
+.tp-traffic-alert .tp-planner-h2 { font-size: 22px; margin: 0 0 12px; }
+.tp-traffic .tp-traffic-dashboard .tp-traffic-alert .tp-planner-h2 { margin-top: 0; }
+.tp-traffic-alert .tp-planner-intro { font-size: 15px; line-height: 1.6; }
+.tp-traffic-alert .tp-traffic-go { margin-top: 18px; }
+.tp-traffic-alert .tp-traffic-note { font-size: 12px; margin-top: 12px; }
+.tp-state-links { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 18px 0; }
+.tp-state-link { display: inline-flex; padding: 10px 16px; border: 1px solid var(--tpl-line); border-radius: 8px; color: var(--tpl-ink); background: var(--tpl-white); font-weight: 500; text-decoration: none; }
+.tp-state-link:hover { color: var(--tpl-blue); border-color: var(--tpl-blue); }
+.tp-route-handoff { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; row-gap: 8px; align-items: center; padding: 28px 32px; border: 1px solid var(--tpl-line); border-radius: 16px; background: var(--tpl-white); color: inherit; text-decoration: none; }
+.tp-route-handoff .tp-planner-h2 { margin: 0; font-size: 24px; }
+.tp-route-handoff .tp-planner-intro { margin: 0; font-size: 16px; grid-row: 2; }
+.tp-route-handoff > .tp-traffic-go { grid-column: 2; grid-row: 1 / span 2; }
+
+/* The camera directory leads with the product, then a single search toolbar. */
+.tp-camera-hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 64px; align-items: center; }
+.tp-camera-hero-layout .tp-planner-hero__copy { max-width: none; }
+.tp-camera-product { position: relative; min-height: 380px; display: flex; justify-content: center; align-items: center; isolation: isolate; }
+.tp-camera-product__glow { position: absolute; inset: 20px 0; z-index: -1; border-radius: 50%; background: radial-gradient(ellipse, var(--tp-planner-hero-glow), transparent 70%); }
+.tp-camera-product > img { display: block; width: 180px; height: auto; border-radius: 18px; box-shadow: 0 24px 64px rgba(0,0,0,.3); }
+.tp-camera-product__caption { position: absolute; right: 0; bottom: 12px; display: grid; gap: 8px; max-width: 280px; padding: 18px 20px; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; background: var(--tp-planner-hero-end); color: var(--tpl-white); text-decoration: none; }
+.tp-camera-product__caption > span:first-child { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.tp-camera-product__caption > span:last-child { font-size: 13px; color: var(--tpl-on-dark-secondary); }
+.tp-cameras #camera-directory { scroll-margin-top: 104px; }
+.tp-cameras #camera-directory + .tp-cam-toolbar { margin-top: -48px; min-height: 48px; margin-bottom: 28px; justify-content: flex-end; }
+.tp-cameras #tp-cam-view-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tp-camera-counts { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 6px; }
+.tp-camera-count { display: inline-flex; gap: 10px; align-items: center; padding: 6px 10px; border-radius: 6px; background: var(--tpl-surface); color: var(--tpl-ink-secondary); font-size: 13px; line-height: 1.4; }
+.tp-camera-count b { color: var(--tpl-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tp-camera-browse { margin-top: 24px; }
+@media (max-width: 720px) {
+  .tp-camera-product { display: none; }
+  .tp-camera-browse { width: 100%; justify-content: center; }
+}
+@media (max-width: 1000px) {
+  .tp-camera-hero-layout { grid-template-columns: minmax(0,1fr) 300px; gap: 32px; }
+  .tp-camera-product__caption { right: -8px; max-width: 250px; }
+}
+@media (max-width: 800px) {
+  .tp-traffic-dashboard { grid-template-columns: 1fr; gap: 24px; }
+  .tp-traffic-dashboard__side { max-width: none; }
+  .tp-traffic-alert { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: 16px; }
+  .tp-traffic-alert__badge { grid-column: 1; grid-row: 1 / span 4; margin: 0; }
+  .tp-traffic-alert > :not(.tp-traffic-alert__badge) { grid-column: 2; }
+  .tp-camera-hero-layout { grid-template-columns: 1fr; gap: 28px; }
+  .tp-camera-product { min-height: 320px; max-width: 420px; width: 100%; justify-self: center; }
+  .tp-camera-product > img { width: 150px; }
+  .tp-camera-product__caption { right: 0; bottom: 0; }
+}
+@media (max-width: 720px) {
+  .tp-route-handoff { grid-template-columns: 1fr; padding: 24px; }
+  .tp-route-handoff > .tp-traffic-go { grid-column: 1; grid-row: 3; margin-top: 12px; }
+  .tp-cameras #camera-directory { max-width: none; }
+  .tp-cameras #camera-directory + .tp-cam-toolbar { margin-top: 16px; justify-content: flex-start; margin-bottom: 20px; }
+}
+
