@@ -160,7 +160,7 @@ for path in (ROOT / 'traffic').rglob('index.html'):
     for title, desc in rows:
         assert f'`{title}` — {desc}' in spec, (path, title)
     lede = re.search(r'__lede">([^<]+)', offers[0])[1]
-    assert lede in spec and '20261215-benefits' in source, path
+    assert lede in spec and '20261215-trial' in source, path
     for title, detail in re.findall(r'tp-local-check"><h3>(.*?)</h3><p>(.*?)</p>',source):
         assert unescape(f'| {path.parent.name} | {title} | {detail} |').replace('‑','-') in spec.replace('‑','-'), path
 for path in cameras.rglob('index.html'):
@@ -168,12 +168,15 @@ for path in cameras.rglob('index.html'):
 assert re.search(r'name="description" content="([^"]+)"',(ROOT/'traffic/511/index.html').read_text())[1] in spec
 print('PASS: Traffic benefits, page-specific trip notes, 511 meta and camera membership exclusions.')
 
-# Account-specific trial offers belong to checkout, not public Traffic pages.
+# Trial CTA must include its visible qualifier. Checkout confirms eligibility.
 for path in (ROOT / 'traffic').rglob('index.html'):
     source = path.read_text()
-    assert not re.search(r'\b(?:7|30)[ -]days?\b|free trial|reports of crashes|locate the delay', source, re.I), path
+    assert not re.search(r'\b30[ -]days?\b|reports of crashes|locate the delay', source, re.I), path
     assert 'id="tp-pitch-title">Truck GPS Navigation</h2>' in source, path
-    assert 'js-pitch' in source and '<span>See Plans</span>' in source, path
+    assert source.count('<span>Start Your 7-Day Free Trial</span>') == 1, path
+    assert source.count('aria-describedby="tp-trial-note"') == 1, path
+    assert source.count('<p id="tp-trial-note">Free trial for eligible users.</p>') == 1, path
+    assert 'window.tpPaintMembership(role(), membershipUrl())' in source, path
     if 'tp-state-corridors' in source:
         assert '<button class="tp-road-line js-traffic-road"' in source, path
     if path.parent.name == 'traffic':

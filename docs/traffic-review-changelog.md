@@ -80,3 +80,9 @@ Traffic 与 511 目录共 40 个州入口改为州名链接，9 条高速保留�
 - 31 个路况页的会员卡与注册窗共用 Truck GPS Navigation 和 App 导航说明。访客与免费账号使用 See Plans，试用资格和期限由下单页确认。保留已登录会员的 App 跳转。
 - 首页明确按道路或州查找。9 个高速页的 511 面板只说明 App 可以查看其覆盖范围内的警报。相机目录 FAQ 同步收窄表述。免费路况问答直接回答免费账号能做什么。
 - 保留 29 条当地行前提示，其中 11 条调整为道路、路段及方向说明。上线前仍须按 PRD 复核地理事实。未更改相机清单、日期、会员权益或登录后去向。
+
+## 会员试用按钮 · 2026-12-15
+
+- 31 个 Traffic 页面按 7 天活动演示。访客及确认有资格的免费账号显示 Start Your 7-Day Free Trial 与 Free trial for eligible users.，其他免费账号显示 See Plans，会员显示 Open in the App。
+- 静态原型用 rp-role 和 rp-trial-status 模拟身份与资格。免费账号只在 rp-trial-status 为 eligible 时展示试用按钮。生产使用账号与下单服务的活动配置和资格，按 PRD 第 1 节处理缺失值。登录、选套餐、App 及免费入口的去向保持不变。
+- 开发预览可通过 sessionStorage 的 tp-demo-trial-days 演示活动条件。缺省演示七天活动，写入 0 或 30 并刷新可检查 See Plans 回退。此模拟配置不用于生产。

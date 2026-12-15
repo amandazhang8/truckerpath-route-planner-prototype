@@ -1154,3 +1154,15 @@ body:has(.tp-traffic) .tp-site-header--dark-hero:not(.is-past-hero) { background
   .tp-road-pages .tp-planner-offer .js-pitch { font-size:13px; gap:4px; }
   .tp-road-pages .tp-planner-offer .js-pitch img { display:none; }
 }
+
+.tp-road-pages #tp-trial-note {
+  margin:10px 0 0;
+  color:#dce7ef;
+  font-size:14px;
+  line-height:1.5;
+  order:2;
+}
+.tp-road-pages #tp-trial-note[hidden] { display:none; }
+@media(max-width:480px) {
+  .tp-road-pages #tp-trial-note { text-align:center; }
+}

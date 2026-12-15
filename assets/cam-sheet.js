@@ -374,6 +374,37 @@
   var trafficPage = !!document.querySelector('main.tp-traffic');
   var trafficOffer = trafficPage && document.querySelector('.tp-planner-offer');
   var ROUTE_LEDE = trafficOffer ? trafficOffer.querySelector('.tp-planner-offer__lede').textContent : 'Plan the route for your truck. It accounts for your height and weight, the tolls on the run, and turn-by-turn directions.';
+  if (trafficOffer) {
+    var pitchButton = trafficOffer.querySelector('.js-pitch');
+    var trialNote = trafficOffer.querySelector('#tp-trial-note');
+    // Static demo defaults to the 7-day offer. Production must read checkout config.
+    function hasTrialOffer() {
+      try {
+        var days = sessionStorage.getItem('tp-demo-trial-days');
+        return days === null || days === '7';
+      } catch (err) { return false; }
+    }
+    window.tpPaintMembership = function (role, href) {
+      var eligible = false;
+      if (role === 'free') {
+        try { eligible = localStorage.getItem('rp-trial-status') === 'eligible'; } catch (err) {}
+      }
+      var showTrial = hasTrialOffer() && (role === 'guest' || eligible);
+      pitchButton.querySelector('span').textContent = showTrial ? 'Start Your 7-Day Free Trial'
+        : role === 'member' ? 'Open in the App' : 'See Plans';
+      pitchButton.setAttribute('href', href);
+      trialNote.hidden = !showTrial;
+      if (showTrial) pitchButton.setAttribute('aria-describedby', trialNote.id);
+      else pitchButton.removeAttribute('aria-describedby');
+    };
+    function refreshMembership() {
+      if (window.tpPaintTraffic) window.tpPaintTraffic();
+    }
+    window.addEventListener('pageshow', refreshMembership);
+    window.addEventListener('storage', function (event) {
+      if (!event.key || event.key === 'rp-role' || event.key === 'rp-trial-status') refreshMembership();
+    });
+  }
   function openRoute(lede) {
     var role = localStorage.getItem('rp-role') || 'guest';
     if (role === 'member') {
@@ -389,7 +420,9 @@
       lede: lede || ROUTE_LEDE,
       href: trafficDest('https://truckerpath.com/signup', 'tpw_traffic_membership'),
       paid: true,
-      footText: trafficPage ? 'Sign in or create an account to see membership plans.' : 'Sign in or create an account to continue to membership.',
+      footText: trafficOffer && !trialNote.hidden
+        ? 'Sign in or create an account to see plans and check your trial eligibility.'
+        : 'Sign in or create an account to continue to membership.',
       onDone: function () {
         if (trafficPage && localStorage.getItem('rp-role') === 'member') {
           window.location.href = appHref();
@@ -427,7 +460,7 @@
   });
   document.querySelectorAll('[data-tp-account-logout]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      try { localStorage.setItem('rp-role', 'guest'); } catch (err) {}
+      try { localStorage.removeItem('rp-trial-status'); localStorage.setItem('rp-role', 'guest'); } catch (err) {}
       window.location.reload();
     });
   });
