@@ -1034,7 +1034,7 @@ body:has(.tp-traffic) .tp-site-header--dark-hero:not(.is-past-hero) { background
  .tp-camera-detail .tp-cam-grid .rp-cam:only-child .rp-cam-pic { padding:0 0 0 232px; min-height:100px; justify-content:center; background:var(--tpl-white); }
  .tp-camera-detail .tp-cam-grid .rp-cam:only-child .rp-cam-pic::before,
  .tp-camera-detail .tp-cam-grid .rp-cam:only-child .rp-cam-pic::after { width:232px; height:100%; }
- .tp-camera-detail .tp-cam-grid .rp-cam:only-child .rp-cam-place { padding:20px 70px 20px 24px; }
+ .tp-camera-detail .tp-cam-grid .rp-cam:only-child .rp-cam-place { display:flex; align-items:center; flex:1; padding:20px 70px 20px 24px; }
  .tp-camera-detail .tp-cam-grid .rp-cam:only-child .rp-cam-gate { top:auto; bottom:15px; right:auto; }
  .tp-camera-detail .tp-cam-grid .rp-cam:only-child .rp-cam-save { top:50%; transform:translateY(-50%); right:16px; }
 }
