@@ -867,3 +867,46 @@ button.tp-traffic-compact {
   .tp-cameras #camera-directory + .tp-cam-toolbar { margin-top: 16px; justify-content: flex-start; margin-bottom: 20px; }
 }
 
+
+/* Camera pages use the existing app map as a product illustration. */
+body:has(.tp-cameras) .tp-site-header--dark-hero:not(.is-past-hero) { background-color: #031b31; }
+.tp-camera-detail-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(216px, .75fr); align-items: center; gap: clamp(24px, 5vw, 80px); }
+.tp-camera-preview { position: relative; isolation: isolate; display: flex; align-items: flex-end; justify-content: center; height: 302px; margin: 0; overflow: hidden; border-radius: 20px; border: 1px solid #245271; background: radial-gradient(ellipse at 54% 86%, #32658b, transparent 64%), linear-gradient(135deg,#0c3450,#092238 72%); }
+.tp-camera-preview img { display: block; width: 180px; height: auto; transform: translateY(94px); filter: drop-shadow(0 12px 14px #03132380); }
+.tp-camera-preview figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 10px; border-radius: 6px; background: #06223a; color: white; font-size: 12px; }
+.tp-camera-detail .tp-planner-breadcrumb { margin-bottom: 22px; }
+.tp-cameras .tp-locations-head { margin: 0 0 20px; scroll-margin-top: 104px; }
+.tp-cameras .tp-locations-head h2 { margin: 0; color: var(--tpl-ink); font-size: clamp(22px,2.2vw,30px); line-height: 1.3; }
+.tp-cameras .tp-locations-head p { margin: 6px 0 0; color: var(--tpl-ink-secondary); font-size: 14px; }
+.tp-cameras .tp-camera-related { margin: 24px 0; }
+.tp-camera-detail .tp-cam-board h3 a { color: var(--tpl-ink); text-decoration: underline; text-decoration-color: #9bb6c6; text-underline-offset: 4px; }
+.tp-camera-detail .tp-cam-board h3 a:hover { color: var(--tpl-blue); }
+.tp-cameras .tp-traffic-find + .tp-cam-toolbar { min-height: 48px; justify-content: flex-end; margin: -48px 0 24px; }
+.tp-cameras .tp-planner-lanes_dense .tp-directory-card { position: relative; display: grid; grid-template-columns: 94px minmax(0,1fr) 20px; align-items: center; gap: 18px; height: 100%; min-height: 128px; padding: 0 16px 0 0; overflow: hidden; border: 1px solid var(--tpl-line); border-radius: 12px; background: white; color: var(--tpl-ink); box-shadow: none; text-decoration: none; }
+.tp-directory-art { display: grid; align-self: stretch; place-items: center; min-height: 100%; background: linear-gradient(#06294780,#041c32c9), var(--camera-scenery) center / cover; }
+.tp-directory-art.tone-0 { --camera-scenery: url('traffic/frame-grade.jpg'); }
+.tp-directory-art.tone-1 { --camera-scenery: url('traffic/frame-west.jpg'); }
+.tp-directory-art.tone-2 { --camera-scenery: url('traffic/frame-farm.jpg'); }
+.tp-route-shield { width: 52px; height: 56px; display: flex; flex-direction: column; align-items: center; overflow: hidden; background: #164b80; color: #fff; border: 2px solid #eff6fa; border-radius: 10px 10px 48% 48%; font: 700 25px/1.15 Arial,sans-serif; }
+.tp-route-shield small { display: block; width: 100%; margin-bottom: 3px; padding: 3px 0; text-align: center; background: #9d3446; font: 700 7px/1 Arial,sans-serif; letter-spacing: .45px; }
+.tp-state-code { padding: 6px; border-block: 2px solid #b3dfed; font-size: 24px; font-weight: 600; color: white; }
+.tp-directory-copy { display: grid; gap: 7px; padding-block: 16px; }
+.tp-directory-copy .tp-camera-counts { margin: 0; gap: 2px 13px; }
+.tp-directory-copy .tp-camera-count { gap: 5px; padding: 0; line-height: 1.65; background: transparent; }
+.tp-directory-arrow { color: var(--tpl-blue); font-size: 22px; }
+.tp-cameras .tp-directory-card:hover { border-color: #70a8c7; }
+@media (max-width: 800px) {
+  .tp-camera-detail-layout { display: block; }
+  .tp-camera-preview { display: none; }
+}
+@media (max-width: 720px) {
+  .tp-cameras .tp-traffic-find + .tp-cam-toolbar { margin: 12px 0 16px; justify-content: flex-start; }
+  .tp-cameras .tp-planner-lanes_dense .tp-directory-card { grid-template-columns: 70px minmax(0,1fr) 16px; gap: 12px; min-height: 108px; padding-right: 12px; }
+  .tp-route-shield { width: 46px; height: 50px; font-size: 22px; }
+}
+.tp-camera-preview img { border-radius: 15% / 7.5%; }
+.tp-camera-detail .tp-cam-grid .rp-cam-pic::after { width: 100%; }
+.tp-camera-detail .tp-cam-grid .rp-cam-pic::before { animation: none; box-shadow: none; }
+@media (min-width: 721px) {
+  .tp-cameras .tp-traffic-find + .tp-cam-toolbar { width: max-content; margin-left: auto; }
+}

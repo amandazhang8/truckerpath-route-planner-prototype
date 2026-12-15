@@ -3,7 +3,7 @@
 <head><script>document.write('<base href="'+(location.pathname.indexOf('/truckerpath-route-planner-prototype/')===0?'/truckerpath-route-planner-prototype/':'/')+'">');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Washington Traffic Cameras | Trucker Path</title>
+<title>Washington Traffic Cameras by Interstate | Trucker Path</title>
 <meta name="description" content="Browse available Washington traffic camera locations by interstate. View cameras in the Trucker Path app with a free account.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://truckerpath.com/traffic-cameras/washington/">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="assets/site-design.min.css">
 <link rel="stylesheet" href="assets/planner.css?v=20261214b">
 <link rel="stylesheet" href="prototype.css?v=20261207c">
-<link rel="stylesheet" href="assets/traffic.css?v=20261215n">
+<link rel="stylesheet" href="assets/traffic.css?v=20261215-camera2">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero">
 <header class="tp-site-header tp-site-header--dark-hero js-tp-site-header"
@@ -178,17 +178,16 @@ aria-haspopup=dialog aria-controls=tp-demo-dialog><span>Get a Demo</span><img cl
 src="assets/svg/icon-arrow-right-bold-white.svg" alt="" aria-hidden=true /></button><button class="tp-site-header__toggle js-tp-site-nav-toggle" type=button
 aria-expanded=false aria-controls=tp-site-navigation aria-label="Open menu"><span></span><span></span><span></span></button></div></div><button class="tp-site-header__backdrop js-tp-site-nav-backdrop" type=button
 aria-label="Close menu" tabindex=-1></button></header>
-<main class="tp-planner tp-cam-page">
-<section class="tp-planner-hero tp-planner-hero_compact"><div class="tp-site-container"><div class="tp-planner-hero__copy">
+<main class="tp-planner tp-cam-page tp-traffic tp-cameras tp-camera-detail">
+<section class="tp-planner-hero tp-planner-hero_compact"><div class="tp-site-container tp-camera-detail-layout"><div class="tp-planner-hero__copy">
 <nav class="tp-planner-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="./">Trucker Path</a></li><li class="tp-planner-breadcrumb__sep" aria-hidden="true">/</li><li><a href="traffic-cameras/">Traffic Cameras</a></li><li class="tp-planner-breadcrumb__sep" aria-hidden="true">/</li><li><span aria-current="page">Washington</span></li></ol></nav>
-<p class="tp-planner-eyebrow">Traffic Cameras</p>
+
 <h1 class="tp-site-type-gradient-on-dark tp-planner-h1">Washington Traffic Cameras</h1>
-<p class="tp-planner-hero__intro">Browse available camera locations in Washington, organized by interstate. View cameras in the Trucker Path app with a free account.</p><p class="tp-planner-hero__note">Camera locations checked: December 7, 2026. Availability may change.</p>
-</div></div></section>
+<p class="tp-planner-hero__intro">Find camera locations in Washington. View traffic cameras in the Trucker Path app with a free account.</p><a class="tp-site-button tp-site-button_component tp-site-button_size-landing tp-site-button_variant-primary tp-site-button_surface-light tp-camera-browse" href="traffic-cameras/washington/#camera-locations">Browse camera locations</a></div><figure class="tp-camera-preview"><img src="assets/tp-app/app-places-and-traffic-cams.png" width="1141" height="2318" alt="The Traffic Cams filter on the Trucker Path app map"><figcaption>Trucker Path app preview</figcaption></figure></div></section>
 <div class="tp-planner-band"><div class="tp-site-container tp-planner-stack">
 <section>
-<div class="tp-cam-board"><section class="tp-cam-count"><div class="tp-cam-count__row"><span class="tp-cam-count__photo" aria-hidden="true"></span><div class="tp-cam-count__copy"><h3><a href="traffic-cameras/i-5/">I-5</a></h3><p>289 cameras</p></div><a class="js-join tp-site-button tp-site-button_component tp-site-button_size-compact tp-site-button_variant-primary tp-site-button_surface-light" href="https://truckerpath.com/signup?utm_campaign=tpweb_cameras&amp;utm_content=tpw_cameras_see_all&amp;utm_term=washington" data-title="See all 289 cameras" data-lede="These traffic cameras open in the Trucker Path app." data-cta="Create an account">See all 289 cameras</a></div></section><section class="tp-cam-count"><div class="tp-cam-count__row"><span class="tp-cam-count__photo" aria-hidden="true"></span><div class="tp-cam-count__copy"><h3><a href="traffic-cameras/i-90/">I-90</a></h3><p>122 cameras</p></div><a class="js-join tp-site-button tp-site-button_component tp-site-button_size-compact tp-site-button_variant-primary tp-site-button_surface-light" href="https://truckerpath.com/signup?utm_campaign=tpweb_cameras&amp;utm_content=tpw_cameras_see_all&amp;utm_term=washington" data-title="See all 122 cameras" data-lede="These traffic cameras open in the Trucker Path app." data-cta="Create an account">See all 122 cameras</a></div></section><section class="tp-cam-count"><div class="tp-cam-count__row"><span class="tp-cam-count__photo" aria-hidden="true"></span><div class="tp-cam-count__copy"><h3>I-82</h3><p>10 cameras</p></div><a class="js-join tp-site-button tp-site-button_component tp-site-button_size-compact tp-site-button_variant-primary tp-site-button_surface-light" href="https://truckerpath.com/signup?utm_campaign=tpweb_cameras&amp;utm_content=tpw_cameras_see_all&amp;utm_term=washington" data-title="See all 10 cameras" data-lede="These traffic cameras open in the Trucker Path app." data-cta="Create an account">See all 10 cameras</a></div></section></div>
-<section class="tp-cam-read tp-cam-app"><div class="tp-cam-app__media"><img class="tp-cam-app__shot" src="assets/tp-app/app-places-and-traffic-cams.png" width="280" height="569" alt="Traffic Cams on the Trucker Path map"></div><div class="tp-cam-app__copy"><p class="tp-cam-app__name">Traffic Cams</p><div class="tp-planner-copy"><p>Find camera locations on the map and view cameras in the Trucker Path app.</p></div></div></section>
+<header class="tp-locations-head" id="camera-locations" tabindex="-1"><h2>Camera locations by interstate</h2><p>Camera locations checked: December 7, 2026. Availability may change.</p></header><div class="tp-cam-board"><section class="tp-cam-count"><div class="tp-cam-count__row"><span class="tp-cam-count__photo" aria-hidden="true"></span><div class="tp-cam-count__copy"><h3><a href="traffic-cameras/i-5/">I-5</a></h3><p>289 cameras</p></div><a class="js-join tp-site-button tp-site-button_component tp-site-button_size-compact tp-site-button_variant-primary tp-site-button_surface-light" href="https://truckerpath.com/signup?utm_campaign=tpweb_cameras&amp;utm_content=tpw_cameras_see_all&amp;utm_term=washington" data-title="See all 289 cameras" data-lede="These traffic cameras open in the Trucker Path app." data-cta="Create an account">See all 289 cameras</a></div></section><section class="tp-cam-count"><div class="tp-cam-count__row"><span class="tp-cam-count__photo" aria-hidden="true"></span><div class="tp-cam-count__copy"><h3><a href="traffic-cameras/i-90/">I-90</a></h3><p>122 cameras</p></div><a class="js-join tp-site-button tp-site-button_component tp-site-button_size-compact tp-site-button_variant-primary tp-site-button_surface-light" href="https://truckerpath.com/signup?utm_campaign=tpweb_cameras&amp;utm_content=tpw_cameras_see_all&amp;utm_term=washington" data-title="See all 122 cameras" data-lede="These traffic cameras open in the Trucker Path app." data-cta="Create an account">See all 122 cameras</a></div></section><section class="tp-cam-count"><div class="tp-cam-count__row"><span class="tp-cam-count__photo" aria-hidden="true"></span><div class="tp-cam-count__copy"><h3>I-82</h3><p>10 cameras</p></div><a class="js-join tp-site-button tp-site-button_component tp-site-button_size-compact tp-site-button_variant-primary tp-site-button_surface-light" href="https://truckerpath.com/signup?utm_campaign=tpweb_cameras&amp;utm_content=tpw_cameras_see_all&amp;utm_term=washington" data-title="See all 10 cameras" data-lede="These traffic cameras open in the Trucker Path app." data-cta="Create an account">See all 10 cameras</a></div></section></div>
+
 </section>
 <p class="tp-planner-intro">Places and cameras on these interstates are in the <a class="tp-site-link" href="index.html#tp-check">Truck Route Planner</a>.</p>
 </div></div>
@@ -216,7 +215,7 @@ aria-label="Close menu" tabindex=-1></button></header>
     <p class="tp-wall__foot" id="tp-join-foot">Free. Already have an account? Use the same sign-in method.</p>
   </div>
 </div>
-<script src="../../assets/cam-sheet.js?v=20261215n"></script>
+<script src="assets/cam-sheet.js?v=20261215n"></script>
 
 
 </main>
