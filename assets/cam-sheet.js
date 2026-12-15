@@ -304,8 +304,8 @@
     q.set('utm_term', trafficTerm());
     return base + (base.indexOf('?') >= 0 ? '&' : '?') + q.toString();
   }
-  var ROUTE_LEDE = 'The route uses the height and the weight, then stays off the low bridges and the weight limits. You plan the tolls, or go around them.';
-  function openRoute() {
+  var ROUTE_LEDE = 'It uses the height and the weight, then stays off the low bridges and the weight limits.';
+  function openRoute(lede) {
     var role = localStorage.getItem('rp-role') || 'guest';
     if (role === 'member') {
       window.location.href = appHref();
@@ -317,7 +317,7 @@
     }
     open({
       title: 'A route that fits the truck',
-      lede: ROUTE_LEDE,
+      lede: lede || ROUTE_LEDE,
       href: trafficDest('https://truckerpath.com/signup', 'tpw_traffic_membership'),
       paid: true,
       footText: 'Sign in or create an account to continue to membership.',
@@ -349,7 +349,7 @@
   document.querySelectorAll('.js-toll').forEach(function (el) {
     el.addEventListener('click', function (e) {
       e.preventDefault();
-      openRoute();
+      openRoute(el.getAttribute('data-lede'));
     });
   });
   document.querySelectorAll('[data-tp-account-logout]').forEach(function (btn) {
