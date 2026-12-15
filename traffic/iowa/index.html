@@ -184,7 +184,7 @@ aria-label="Close menu" tabindex=-1></button></header>
 <h2 class="tp-planner-h2">Iowa 511 Alerts</h2>
 <p class="tp-planner-intro">Review available 511 alerts for Iowa in the Trucker Path app as you plan your trip. Check information for the roads you expect to travel before you head out.</p>
 <p class="tp-traffic-note">Available alerts and coverage can vary by location.</p>
-<p class="tp-traffic-action"><button type="button" class="tp-traffic-go js-traffic-app" data-guest="Check Iowa 511 alerts in the app" data-sheet-title="View Iowa 511 alerts" data-sheet-lede="Sign in or create a free account to view available Iowa 511 alerts in the Trucker Path app.">Check Iowa 511 alerts in the app</button></p>
+<p class="tp-traffic-action"><button type="button" class="tp-traffic-go js-traffic-app" data-guest="Check Iowa 511 alerts in the app" data-utm="tpw_traffic_511" data-sheet-title="View Iowa 511 alerts" data-sheet-lede="Sign in or create a free account to view available Iowa 511 alerts in the Trucker Path app.">Check Iowa 511 alerts in the app</button></p>
 </section></div></div>
 <div class="tp-planner-band tp-planner-band_alt"><div class="tp-site-container tp-planner-stack"><section>
 <h2 class="tp-planner-h2">Truck Travel Information in Iowa</h2>
@@ -261,7 +261,7 @@ aria-label="Close menu" tabindex=-1></button></header>
       var guest = el.getAttribute('data-guest') || 'Log in to check traffic';
       var member = el.getAttribute('data-member') || 'Open in the app';
       label.textContent = signed() ? member : guest;
-      el.setAttribute('href', signed() ? appHref() : trafficUrl('tpw_traffic_check'));
+      el.setAttribute('href', signed() ? appHref() : trafficUrl(el.getAttribute('data-utm') || 'tpw_traffic_check'));
     });
     document.querySelectorAll('.js-traffic-cam > span').forEach(function (el) {
       el.textContent = signed() ? 'Watch in the app' : 'Log in to watch';
@@ -301,7 +301,7 @@ aria-label="Close menu" tabindex=-1></button></header>
             return 'Check ' + name + ' traffic';
           })(),
           lede: el.getAttribute('data-sheet-lede') || 'Sign in or create a free account to check traffic and road conditions in the Trucker Path app.',
-          href: trafficUrl('tpw_traffic_check'),
+          href: trafficUrl(el.getAttribute('data-utm') || 'tpw_traffic_check'),
           onDone: function () {
             try { if ((localStorage.getItem('rp-role') || 'guest') === 'guest') localStorage.setItem('rp-role', 'free'); } catch (err) {}
             if (window.tpPaintAccount) window.tpPaintAccount();

@@ -392,6 +392,26 @@ aria-label="Close menu" tabindex=-1></button></header>
       }
     });
   });
+  document.querySelectorAll('.js-traffic-now').forEach(function (el) {
+    el.addEventListener('click', function () {
+      if (signed()) {
+        window.location.href = appHref();
+        return;
+      }
+      if (window.tpOpenJoin) {
+        window.tpOpenJoin({
+          title: el.getAttribute('data-pitch') || 'Traffic',
+          lede: 'Sign in or create a free account to check traffic and road conditions in the Trucker Path app.',
+          href: trafficUrl('tpw_traffic_now'),
+          onDone: function () {
+            try { if ((localStorage.getItem('rp-role') || 'guest') === 'guest') localStorage.setItem('rp-role', 'free'); } catch (err) {}
+            if (window.tpPaintAccount) window.tpPaintAccount();
+            paintTraffic();
+          }
+        });
+      }
+    });
+  });
   document.querySelectorAll('.js-traffic-cam').forEach(function (el) {
     el.addEventListener('click', function (e) {
       e.preventDefault();
