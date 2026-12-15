@@ -167,3 +167,17 @@ for path in cameras.rglob('index.html'):
     assert 'js-pitch' not in path.read_text(), path
 assert re.search(r'name="description" content="([^"]+)"',(ROOT/'traffic/511/index.html').read_text())[1] in spec
 print('PASS: Traffic benefits, page-specific trip notes, 511 meta and camera membership exclusions.')
+
+# Account-specific trial offers belong to checkout, not public Traffic pages.
+for path in (ROOT / 'traffic').rglob('index.html'):
+    source = path.read_text()
+    assert not re.search(r'\b(?:7|30)[ -]days?\b|free trial|reports of crashes|locate the delay', source, re.I), path
+    assert 'id="tp-pitch-title">Truck GPS Navigation</h2>' in source, path
+    assert 'js-pitch' in source and '<span>See Plans</span>' in source, path
+    if 'tp-state-corridors' in source:
+        assert '<button class="tp-road-line js-traffic-road"' in source, path
+    if path.parent.name == 'traffic':
+        assert '>Traffic by Highway or State</h1>' in source
+    elif path.parent.name.startswith('i-'):
+        assert 'View available 511 alerts in the Trucker Path app. Coverage varies by state and location.' in source, path
+print('PASS: plan CTAs, directory heading, road buttons and 511 scope.')
