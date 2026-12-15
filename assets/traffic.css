@@ -911,49 +911,97 @@ body:has(.tp-cameras) .tp-site-header--dark-hero:not(.is-past-hero) { background
   .tp-cameras .tp-traffic-find + .tp-cam-toolbar { width: max-content; margin-left: auto; }
 }
 
-.tp-index-module { display:grid; gap:20px; }
-.tp-index-module .tp-planner-h2 { margin:0; }
-.tp-index-tools { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
-.tp-index-tools .tp-traffic-switch { flex:none; margin:0; padding:3px; border:1px solid var(--tpl-line); border-radius:24px; background:#fff; }
-.tp-index-tools .tp-traffic-switch button { margin:0; border:0; border-radius:22px; height:40px; text-transform:none; }
-.tp-index-tools .tp-traffic-switch .is-on { background:#011932; color:white; }
-.tp-place-index { list-style:none; margin:16px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 24px; }
-.tp-place-index[hidden],.tp-place-index li[hidden] { display:none; }
-.tp-place-index li { border-bottom:1px solid #d1dce4; min-width:0; }
-.tp-place-index a,.tp-discovery-link { display:flex; justify-content:space-between; align-items:center; gap:12px; color:#011932; text-decoration:none; }
-.tp-place-index a { padding:13px 8px; min-height:48px; }
-.tp-place-index a:hover,.tp-place-index a:focus-visible { background:#e6f1f7; color:#135e88; }
-.tp-place-index .tp-planner-lane__name { display:block; margin:0; font-size:17px; font-weight:600; }
-.tp-index-arrow { flex:none; color:#146fa3; font-size:22px; }
-.tp-index-endpoints { display:block; margin-top:4px; color:#425769; font-size:14px; }
-.tp-discovery { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-.tp-discovery-link { min-width:0; overflow:hidden; background:#fff; border:1px solid #d2dfe6; border-radius:12px; gap:18px; padding-right:22px; }
-.tp-discovery-link:hover { border-color:#4389b1; }
-.tp-discovery-link h2 { flex:1; margin:0; font-size:clamp(18px,2vw,25px); line-height:1.25; font-weight:600; }
-.tp-sign-art,.tp-camera-art { display:grid; place-items:center; align-self:stretch; position:relative; isolation:isolate; overflow:hidden; flex:0 0 clamp(70px,9vw,122px); min-height:100px; background:#ddecf3; }
-.tp-sign-art b { padding:3px 9px; border:2px solid #e0eef4; border-radius:6px; background:#154967; box-shadow:0 0 0 2px #154967; color:white; font:700 24px/1.2 Arial,sans-serif; letter-spacing:.03em; }
-.tp-camera-art::before { content:""; position:absolute; inset:-8px; z-index:-1; background:linear-gradient(#03162922,#03162966),url("traffic/frame-city.jpg") center/cover; filter:blur(3px); }
-@media(max-width:800px){.tp-place-index{grid-template-columns:repeat(2,minmax(0,1fr));}.tp-discovery{grid-template-columns:1fr;}}
-@media(max-width:600px){.tp-index-tools{flex-direction:column;}.tp-index-tools .tp-traffic-find{max-width:none;}.tp-place-index{grid-template-columns:1fr;}.tp-index-module{gap:14px;}.tp-sign-art,.tp-camera-art{min-height:80px;}}
 
 .tp-traffic .tp-planner-offer { display:block; background-position:center; }
 .tp-traffic .tp-planner-offer__main { max-width:640px; }
 .tp-traffic .tp-planner-offer__lede { max-width:48ch; }
-.tp-state-detail .tp-planner-hero__lead > .tp-traffic-local__still { isolation:isolate; border:1px solid #36607a; border-radius:18px; overflow:hidden; }
-.tp-state-detail .tp-planner-hero__lead > .tp-traffic-local__still::before { animation:none; opacity:.5; }
-.tp-state-detail .tp-planner-hero__lead > .tp-traffic-local__still::after { inset:0; height:auto; background:linear-gradient(115deg,#05283ce8,#062b49ad); }
-.tp-state-outline { position:absolute; z-index:1; inset:8% 0 auto; width:100%; height:73%; fill:#a8d9ec2e; stroke:#bde9f6; stroke-width:1; filter:drop-shadow(0 3px 5px #022036); }
-.tp-state-preview-name,.tp-state-preview-arrow { position:absolute; bottom:14px; z-index:2; color:white; font-weight:600; }
-.tp-state-preview-name { left:18px; font-size:18px; }
-.tp-state-preview-arrow { right:18px; font-size:22px; }
-.tp-state-detail .tp-traffic-dashboard .tp-traffic-road { display:flex; flex-direction:row-reverse; align-items:center; justify-content:space-between; min-height:58px; border-radius:8px; }
-.tp-state-detail .tp-traffic-alert { display:block; padding:22px 24px; border-left:4px solid #1688ca; border-radius:0 10px 10px 0; background:#e6f2f8; }
-.tp-state-detail .tp-traffic-alert .tp-traffic-go { margin:0; }
-.tp-state-detail .tp-traffic-alert .tp-traffic-note { margin-top:6px; }
-.tp-route-symbol { display:grid; place-items:center; flex:0 0 clamp(70px,9vw,122px); align-self:stretch; background:#d9edf6; color:#166c99; font:600 42px/1 Arial,sans-serif; }
-.tp-discovery-link > div { flex:1; padding-block:16px; }
-.tp-discovery-link > div p { margin:5px 0 0; font-size:14px; color:#40576a; }
-.tp-state-detail .tp-discovery:has(> :only-child) { grid-template-columns:1fr; }
-.tp-state-detail .tp-discovery-link { min-height:100px; }
-
-body:has(.tp-traffic) .tp-site-header--dark-hero:not(.is-past-hero) { background-color: #031b31; }
+body:has(.tp-traffic) .tp-site-header--dark-hero:not(.is-past-hero) { background-color: var(--tpl-ink); }
+.tp-place-index--cameras { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:24px; }
+.tp-place-index--cameras a { text-decoration:none; color:var(--tpl-link); }
+/* Traffic uses the site chrome, type and form controls from Foundation. */
+.tp-road-pages .tp-planner-hero {
+  background: linear-gradient(90deg,var(--tpl-ink) 0%,rgba(1,25,50,.89) 28%,rgba(1,25,50,.08) 68%),
+    url("traffic/truck-highway.webp") center 42% / cover;
+  padding-block: 114px 56px;
+}
+.tp-road-lead { max-width: min(50%, 640px); }
+.tp-road-lead .tp-planner-hero__intro { color:var(--tpl-white); margin:16px 0 24px; max-width:32em; }
+.tp-road-lead .tp-planner-hero__note { color:var(--tpl-on-dark-secondary); }
+.tp-road-pages .tp-planner-band { background:var(--tpl-white); }
+.tp-road-pages .tp-planner-band > .tp-site-container > :is(.tp-index-module,.tp-state-workspace,.tp-trip-entry,.tp-directory-links) { max-width:none; }
+.tp-road-pages .tp-planner-h2 { margin:0; }
+.tp-index-module { display:grid; gap:24px; }
+.tp-index-tools,.tp-directory-links,.tp-trip-entry,.tp-photo-nav { display:flex; flex-wrap:wrap; align-items:center; gap:24px; }
+.tp-index-tools .tp-traffic-switch { margin:0; }
+.tp-directory-links,.tp-trip-entry { border-top:1px solid var(--tpl-line); padding-block:24px; }
+.tp-trip-entry { margin-top:32px; color:var(--tpl-ink-secondary); }
+.tp-place-index { list-style:none; margin:0; padding:0; }
+.tp-place-index[hidden],.tp-place-index li[hidden] { display:none; }
+.tp-place-index--highways { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:32px; }
+.tp-place-index--highways a,.tp-road-line {
+  display:flex; gap:16px; align-items:center; width:100%; height:100%; padding:18px 0;
+  background:none; border:0; border-bottom:1px solid var(--tpl-line); text-align:left;
+  font:inherit; color:var(--tpl-ink); text-decoration:none; cursor:pointer;
+}
+.tp-place-index--highways a:hover,.tp-road-line:hover { background:var(--tpl-blue-wash); }
+.tp-road-pages .tp-route-shield { flex:none; width:46px; height:49px; font-size:22px; }
+.tp-index-text,.tp-road-stop { display:grid; gap:4px; }
+.tp-road-stop strong,.tp-road-pages .tp-planner-lane__name { font-size:18px; font-weight:600; }
+.tp-road-stop > span,.tp-index-endpoints { color:var(--tpl-ink-secondary); font-size:15px; line-height:1.5; }
+.tp-state-browser { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:48px; }
+.tp-us-index { width:100%; fill:var(--tpl-line); stroke:var(--tpl-white); stroke-width:1.3; stroke-linejoin:round; }
+.tp-us-index a { fill:var(--tpl-blue); cursor:pointer; }
+.tp-us-index a:hover,.tp-us-index a:focus-visible { fill:var(--tpl-ink); }
+.tp-place-index--states { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:28px; }
+.tp-place-index--states a { display:flex; min-height:44px; align-items:center; text-decoration:none; color:var(--tpl-ink); border-bottom:1px solid var(--tpl-line); }
+.tp-place-index--states a:hover { color:var(--tpl-blue-strong); text-decoration:underline; }
+.tp-place-index--states .tp-planner-lane__name { font-size:16px; font-weight:500; }
+.tp-state-browser.is-filtering { display:block; }
+.tp-state-browser.is-filtering .tp-us-index { display:none; }
+.tp-state-workspace { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:clamp(36px,6vw,96px); }
+.tp-state-workspace .tp-planner-h2 { font-size:clamp(26px,2.4vw,36px); }
+.tp-state-corridors { margin-top:12px; }
+.tp-road-line .tp-traffic-road__cta { position:static; margin-left:auto; flex:none; color:var(--tpl-blue-strong); font-size:14px; font-weight:600; text-transform:uppercase; }
+.tp-state-tools { border-left:1px solid var(--tpl-line); padding-left:clamp(28px,4vw,56px); }
+.tp-state-tools p { margin:16px 0 20px; line-height:1.6; color:var(--tpl-ink-secondary); }
+.tp-photo-nav { gap:16px; flex-wrap:nowrap; text-decoration:none; }
+.tp-state-tools .tp-photo-nav { margin-top:24px; padding-top:22px; border-top:1px solid var(--tpl-line); }
+.tp-photo-preview { position:relative; overflow:hidden; width:104px; flex:none; aspect-ratio:16/9; border-radius:var(--tpl-radius); }
+.tp-photo-preview::before { content:""; position:absolute; inset:-8px; background:url("traffic/frame-city.jpg") center/cover; filter:blur(4px); }
+.tp-photo-preview[data-still="west"]::before { background-image:url("traffic/frame-west.jpg"); }
+.tp-photo-preview[data-still="farm"]::before { background-image:url("traffic/frame-farm.jpg"); }
+.tp-photo-preview[data-still="grade"]::before { background-image:url("traffic/frame-grade.jpg"); }
+.tp-road-pages > .tp-planner-band:last-child { padding-bottom:64px; }
+@media(max-width:1000px) {
+  .tp-place-index--highways { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .tp-state-browser { gap:20px; grid-template-columns: .85fr 1.15fr; }
+  .tp-state-workspace { gap:28px; }
+}
+@media(max-width:809px) {
+  .tp-road-pages .tp-planner-hero {
+    background:linear-gradient(180deg,var(--tpl-ink) 0%,var(--tpl-ink) calc(100% - 39vw),transparent calc(100% - 21vw)),url("traffic/truck-highway.webp") right bottom / auto 42vw no-repeat;
+    padding-block:88px 38vw;
+  }
+  .tp-road-lead { max-width:100%; }
+  .tp-state-workspace,.tp-state-browser { grid-template-columns:1fr; }
+  .tp-state-tools { border:none; padding:0; }
+  .tp-us-index { width:100%; max-width:480px; margin:auto; }
+  .tp-index-tools,.tp-trip-entry { gap:12px; }
+  .tp-index-tools .tp-traffic-find { max-width:none; }
+  .tp-index-module { gap:16px; }
+}
+@media(max-width:600px) {
+  .tp-place-index--highways { grid-template-columns:1fr; }
+  .tp-road-line { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; }
+  .tp-road-line .tp-traffic-road__cta { grid-column:2; margin:0; font-size:12px; }
+  .tp-place-index--states { column-gap:14px; }
+  .tp-place-index--states .tp-planner-lane__name { font-size:14px; }
+}
+.tp-road-pages .tp-route-shield small { letter-spacing:0; font-size:6px; }
+.tp-road-pages .tp-planner-band > .tp-site-container > .tp-planner-offer { max-width:none; }
+.tp-road-pages .tp-site-link { color:var(--tpl-blue-strong); font-weight:600; }
+.tp-road-pages .tp-site-link:hover,.tp-photo-nav:hover .tp-site-link { text-decoration:underline; }
+.tp-state-browser .tp-us-index { max-height:440px; }
+.tp-state-browser .tp-us-index a.is-hovered { fill:var(--tpl-ink); }
+.tp-place-index--states a.is-hovered { background:var(--tpl-blue-wash); color:var(--tpl-blue-strong); }
+.tp-road-pages .tp-planner-hero .tp-road-lead .tp-planner-h1 { text-wrap:balance; }

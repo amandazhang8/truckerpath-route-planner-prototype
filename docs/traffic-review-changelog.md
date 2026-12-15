@@ -49,3 +49,8 @@ Amanda 本轮确认：风格贴近 TP 即可，不需严格复刻旧站，具体
 Traffic 与 511 目录共 40 个州入口改为州名链接，9 条高速保留端点。25 个高速相机详情页的 75 条相关链接去掉重复说明。两个首页 FAQ 移除复述目录的问答并同步 schema。Traffic 首页的 511 与相机入口使用不同视觉标识，每个入口一个动作。
 
 20 个州采用各自的区位轮廓，整合道路、相机及规划入口；31 个路况页面删除重复的会员权益列。州界轮廓取自 PublicaMundi MappingAPI 的 data/geojson/us-states.json，仅用作区位示意。
+
+
+### Traffic 目录及州页交接
+
+31 页首屏改用生成的卡车品牌图。装饰背景不触发登录，移除原预览点击事件。Traffic / 511 的美国州界地图与州名索引共享 20 个州页链接，州界来源为 PublicaMundi MappingAPI / data/geojson/us-states.json。20 个州改用逐条高速的沿线地点，访客与登录账号分别显示 Check traffic 和 Open in the app。相机缩略图与文字同一目录链接。复用现有 Foundation 组件与会员入口。
