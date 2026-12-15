@@ -2478,3 +2478,7 @@ body.tp-account-page .tp-site-header .tp-site-button_surface-dark.tp-site-button
     height: 120px;
   }
 }
+
+.tp-planner-hero__note { margin: 12px 0 0; color: rgba(255,255,255,.82); font-size: 14px; line-height: 1.5; }
+.tp-traffic-find { margin: 0 0 16px; max-width: 420px; }
+.tp-traffic-empty { margin: 8px 0 16px; color: var(--tpl-ink-secondary, #5c6b7a); }

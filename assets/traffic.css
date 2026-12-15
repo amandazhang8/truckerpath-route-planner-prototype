@@ -246,7 +246,19 @@
   grid-template-columns: 1fr 1fr;
 }
 .tp-planner-hero__note { margin: 12px 0 0; font-size: 14px; line-height: 20px; color: rgba(255, 255, 255, 0.78); }
-.tp-traffic-switch { display: flex; gap: 8px; margin: 0 0 8px; }
+.tp-traffic-switch { display: flex; gap: 8px; margin: 0 0 16px; flex-wrap: wrap; }
+.tp-traffic-find { margin: 0 0 16px; max-width: 420px; }
+.tp-traffic-empty { margin: 8px 0 0; color: var(--tpl-ink-secondary); }
+.tp-traffic-note { margin: 8px 0 0; color: var(--tpl-ink-muted); font-size: 14px; line-height: 1.5; }
+button.tp-planner-lane__cta {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--tpl-line);
+  padding: 14px 0 0;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
 .tp-traffic-switch button.tp-site-button.is-on { background: #005ee9; color: #fff; border-color: #005ee9; }
 @media (max-width: 800px) {
   .tp-traffic .tp-planner-hero__lead:has(.tp-traffic-local__still) { grid-template-columns: 1fr; }
