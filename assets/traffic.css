@@ -229,11 +229,11 @@
 .tp-traffic .tp-planner-hero__lead > .tp-traffic-local__still {
   grid-column: 2;
   grid-row: 1 / span 3;
-  align-self: stretch;
+  align-self: start;
   width: 100%;
-  height: 100%;
-  min-height: 220px;
-  aspect-ratio: auto;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
 }
 .tp-traffic .tp-planner-hero__lead > .tp-traffic-local__still:after {
   background: linear-gradient(to top, rgba(6, 16, 28, 0.55) 0%, rgba(6, 16, 28, 0.08) 32%, rgba(6, 16, 28, 0) 52%);
@@ -273,7 +273,7 @@ span.tp-traffic-go {
   padding: 0;
   border: 0;
   background: none;
-  color: #005ee9;
+  color: var(--tpl-blue);
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -300,19 +300,19 @@ button.tp-planner-lane__cta {
   font-family: inherit;
   text-align: left;
 }
-.tp-traffic-switch button.tp-site-button.is-on { background: #005ee9; color: #fff; border-color: #005ee9; }
+.tp-traffic-switch button.tp-site-button.is-on { background: var(--tpl-blue); color: var(--tpl-white); border-color: var(--tpl-blue); }
 @media (max-width: 800px) {
   .tp-traffic .tp-planner-hero__lead:has(.tp-traffic-local__still) { grid-template-columns: 1fr; }
   .tp-traffic .tp-planner-hero__lead:has(.tp-traffic-local__still) > div { grid-row: 1; }
+  .tp-traffic .tp-planner-hero__lead:has(.tp-traffic-local__still) > .tp-site-button { grid-column: 1; grid-row: 2; }
+  .tp-traffic .tp-planner-hero__lead:has(.tp-traffic-local__still) > .tp-planner-hero__note { grid-column: 1; grid-row: 3; }
   .tp-traffic .tp-planner-hero__lead > .tp-traffic-local__still {
     grid-column: 1;
-    grid-row: 2;
+    grid-row: 4;
     height: auto;
     min-height: 0;
     aspect-ratio: 16 / 9;
   }
-  .tp-traffic .tp-planner-hero__lead:has(.tp-traffic-local__still) > .tp-site-button { grid-column: 1; grid-row: 3; }
-  .tp-traffic .tp-planner-hero__lead:has(.tp-traffic-local__still) > .tp-planner-hero__note { grid-column: 1; grid-row: 4; }
 }
 .tp-traffic-facts li {
   margin: 0;
@@ -348,9 +348,12 @@ button.tp-planner-lane__cta {
 }
 .tp-traffic-road {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin: 0;
-  padding: 0;
+  padding: 16px 18px;
   overflow: hidden;
   border: 1px solid var(--tpl-line);
   border-radius: 12px;
@@ -405,12 +408,11 @@ button.tp-planner-lane__cta {
   background: linear-gradient(to top, rgba(6, 16, 28, 0.92) 0%, rgba(6, 16, 28, 0.78) 52px, rgba(6, 16, 28, 0) 118px);
 }
 .tp-traffic-road__cta {
-  position: absolute;
+  order: 2;
+  position: static;
   z-index: 1;
-  left: 14px;
-  right: 14px;
-  bottom: 12px;
-  color: #fff;
+  flex: 0 0 auto;
+  color: var(--tpl-blue);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -418,8 +420,9 @@ button.tp-planner-lane__cta {
   text-transform: uppercase;
 }
 .tp-traffic-road__name {
-  padding: 14px 16px 16px;
-  font-size: 22px;
+  order: 1;
+  padding: 0;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -688,4 +691,33 @@ a.tp-traffic-cam {
 }
 @media (max-width: 800px) {
   .tp-traffic-pair { grid-template-columns: 1fr; }
+}
+
+/* A directory row and a short entry. The hero and the camera still keep the picture. */
+.tp-traffic .tp-planner-lane__photo { display: none; }
+a.tp-traffic-compact,
+button.tp-traffic-compact {
+  display: block;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tp-traffic-compact .tp-planner-h2 { margin: 0 0 8px; font-size: 22px; line-height: 1.3; }
+.tp-traffic-compact .tp-planner-intro,
+.tp-traffic-compact .tp-traffic-note { margin: 0; }
+.tp-traffic-compact .tp-traffic-go { margin-top: 12px; }
+.tp-planner-lane__line {
+  display: block;
+  margin-top: 4px;
+  color: var(--tpl-ink-secondary, #3d4d5c);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
 }

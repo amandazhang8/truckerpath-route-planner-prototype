@@ -739,13 +739,13 @@
       lede=copy.sheetLede;
     }else if(kind==='saveplace'&&pendingSave){
       title='Save '+pendingSave.name;
-      lede='A free account keeps it here and in the Trucker Path app on your phone.';
+      lede='A free account saves this name on this page.';
     }else if(kind==='savecam'&&pendingSave){
       title='Save '+(pendingSave.name||'this camera');
-      lede='A free account keeps it here and in the Trucker Path app on your phone.';
+      lede='A free account saves this name on this page. The picture opens in the Trucker Path app.';
     }else if(kind==='saveroute'){
       title='Save this route';
-      lede='Your route and the warnings on it stay with you — here and on your phone.';
+      lede='A free account saves this route on this page.';
     }
     var guest=role==='guest';
     window.tpOpenJoin({

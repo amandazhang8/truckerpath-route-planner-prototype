@@ -23,7 +23,7 @@
   var wallNext = '';
   var GUEST = 'This traffic camera opens in the Trucker Path app.';
   var GUEST_ALL = 'These traffic cameras open in the Trucker Path app.';
-  var SAVE = 'A free account keeps it here and in the Trucker Path app on your phone.';
+  var SAVE = 'A free account saves this name on this page. The picture opens in the Trucker Path app.';
   var emailStep = null;
   var passwordStep = null;
   function appHref() {
@@ -132,7 +132,7 @@
     if (member) {
       foot.innerHTML = 'Already have an account? <a class="tp-wall__login" id="tp-join-login" href="' + signupHref.replace('/signup', '/login') + '">Log in</a>';
     } else {
-      foot.textContent = 'Free. Already have an account? These sign you in.';
+      foot.textContent = 'Free. Already have an account? Use the same sign-in method.';
     }
   }
 

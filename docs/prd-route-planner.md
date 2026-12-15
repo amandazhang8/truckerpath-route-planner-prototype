@@ -120,11 +120,12 @@ Tab 的名字是 Cameras。不是 Road conditions，也不是 511。
 
 | 从哪进来 | 标题 | 那一句 | 走完 |
 | --- | --- | --- | --- |
-| `Save route` | `Save this route` | `Your route and the warnings on it stay with you — here and on your phone.` | 免费账号，留在这一页，不进订单。按钮变成 `Saved`，和线上一样。 |
+| `Save route` | `Save this route` | `A free account saves this route on this page.` | 免费账号，留在这一页，不进订单。按钮变成 `Saved`。网页这一下不写进手机上的同一条路线。 |
 | `See all 6 clearances`、`See all N places` | `See the rest on this page` | `An account lists the other clearances, the other places, and every camera location on this page.` | 免费账号，留在这一页，列表打开。不进订单。 |
 | 一条相机 | 点名那一台 | `A free account lets you watch this camera.` | 免费账号，不进订单。已登录去 app，按钮 `Watch in the app`。 |
 | `See all 8 cameras` | `See all 8 cameras` | `A free account lets you watch every camera on this route.` | 同上。 |
-| 保存一个地点或一台相机 | `Save {name}` | `A free account keeps it here and in the Trucker Path app on your phone.` | 写进 Saved 的 Places 或 Cameras。留在当前 Tab。不跳走，不进订单。 |
+| 保存一个地点 | `Save {name}` | `A free account saves this name on this page.` | 留在当前 Tab。不跳走，不进订单。不写手机上已经有同一条。 |
+| 保存一台相机 | `Save {name}` | `A free account saves this name on this page. The picture opens in the Trucker Path app.` | 留在当前 Tab。画面在 App 里打开，不写成两端已经同步。 |
 
 ### 会员
 
@@ -345,7 +346,7 @@ FAQ 的问法按司机和搜索会问的句子写。页面上的答案和 FAQ �
 
 | 当时的身份 | 点 Save |
 | --- | --- |
-| 未登录 | 现有账号墙。标题 `Save {name}`。那一句 `A free account keeps it here and in the Trucker Path app on your phone.` 账号建成或登录成功，这条相机出现在 Cameras。人留在点保存的那一页。不跳到 Saved，不进订单。 |
+| 未登录 | 现有账号墙。标题 `Save {name}`。那一句 `A free account saves this name on this page. The picture opens in the Trucker Path app.` 账号建成或登录成功，这条相机出现在这一页的 Cameras。人留在点保存的那一页。不跳到 Saved，不进订单。不写成 App 里已经有同一台。 |
 | 免费账号、会员 | 书签直接写入或取消。不另开说明。 |
 
 一条相机只有名字。没有路名就不编一个地方。不把相机放进 Places。副题和 Open in the App 用线上现成的，不改。网页上不放画面，也不写必须开会员才能看。
