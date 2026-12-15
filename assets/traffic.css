@@ -629,3 +629,28 @@ button.tp-planner-lane__cta {
     grid-column: 1 / -1;
   }
 }
+
+/* One surface under the hero. White cards sit on it. A band is not its own white room. */
+main.tp-traffic {
+  background: var(--tpl-surface);
+}
+.tp-traffic > .tp-planner-band,
+.tp-traffic > .tp-planner-band.tp-planner-band_alt {
+  background: transparent;
+  border-top: 0;
+  padding-top: clamp(28px, 3vw, 40px);
+  padding-bottom: 0;
+}
+.tp-traffic > .tp-planner-hero + .tp-planner-band {
+  padding-top: clamp(40px, 4.4vw, 64px);
+}
+.tp-traffic > .tp-planner-band:last-child {
+  padding-bottom: clamp(56px, 6vw, 88px);
+}
+.tp-traffic .tp-planner-intro,
+.tp-traffic .tp-traffic-note {
+  max-width: 40em;
+}
+.tp-traffic-facts:has(> :only-child) {
+  max-width: 560px;
+}
