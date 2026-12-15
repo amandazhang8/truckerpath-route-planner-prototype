@@ -1067,3 +1067,56 @@ body:has(.tp-traffic) .tp-site-header--dark-hero:not(.is-past-hero) { background
 @media(min-width:360px) and (max-width:759px) {
  .tp-camera-detail .tp-cam-state__head { flex-direction:row; align-items:center; flex-wrap:wrap; gap:10px; }
 }
+
+/* Camera directory and details share the Route Planner rail and Locations accordion. */
+.tp-cameras .tp-nearby-cams { display:flex; flex-wrap:wrap; align-items:center; gap:4px 28px; }
+.tp-cameras .tp-nearby-cams h2 { margin:0; font-size:18px; font-weight:600; }
+.tp-cameras .tp-nearby-cams a { display:inline-flex; align-items:center; gap:6px; color:var(--tpl-blue-strong); min-height:44px; }
+.tp-cameras .tp-nearby-cams a:hover { text-decoration:underline; }
+.tp-cameras .tp-drive-tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin-top:12px; }
+.tp-cameras .tp-drive-tool { display:flex; flex-direction:column; align-items:flex-start; padding:clamp(24px,2.4vw,36px); border-radius:var(--tpl-radius,12px); overflow:hidden; text-decoration:none; }
+.tp-cameras .tp-drive-tool--traffic {
+ background:linear-gradient(90deg,rgba(1,22,45,.98) 0%,rgba(1,22,45,.88) 46%,rgba(1,22,45,.08) 100%),url("traffic/truck-highway.webp") 73% center/cover;
+ color:var(--tpl-white);
+}
+.tp-cameras .tp-drive-tool--route { background:var(--tpl-white) url("planner/route-illustration.webp") right 5% bottom 28% / 32% auto no-repeat; color:var(--tpl-ink); border:1px solid var(--tpl-line); }
+.tp-cameras .tp-drive-tool h2 { font-size:clamp(22px,1.85vw,28px); letter-spacing:-.03em; line-height:1.22; color:inherit; max-width:84%; margin:0; text-wrap:balance; }
+.tp-cameras .tp-drive-tool p { margin:12px 0 24px; font-size:15px; line-height:1.6; max-width:66%; }
+.tp-cameras .tp-drive-tool--route p { color:var(--tpl-ink-secondary); }
+.tp-cameras .tp-drive-tool .tp-site-button { margin-top:auto; pointer-events:none; gap:9px; min-height:44px; background:var(--tpl-blue-strong); color:var(--tpl-white); }
+.tp-cameras .tp-drive-tool:hover .tp-site-button { background:var(--tpl-ink); }
+.tp-cameras .tp-drive-tool--traffic:hover .tp-site-button { background:var(--tpl-white); color:var(--tpl-ink); }
+.tp-cameras :is(.tp-drive-tool,.tpl-faq summary):focus-visible { outline:3px solid var(--tpl-blue); outline-offset:4px; }
+.tp-cameras > .tp-planner-band.tp-cam-faq { padding-block:clamp(36px,4vw,64px) clamp(56px,5.2vw,88px); }
+.tp-cameras .tp-cam-faq .tpl-faq { max-width:1152px; width:100%; }
+.tp-cameras .tp-cam-faq .tp-planner-h2 { font-size:clamp(26px,3.1vw,42px); letter-spacing:-.03em; line-height:1.2; margin:0 0 16px; }
+.tp-cameras .tpl-faq-answer p { color:var(--tpl-ink-secondary); text-wrap:pretty; }
+@media(max-width:1023px){
+ .tp-cameras .tp-drive-tools { grid-template-columns:1fr; gap:16px; }
+ .tp-cameras .tp-drive-tool--route { background-size:auto 60%; }
+ .tp-cameras .tp-drive-tool p { max-width:min(60%,380px); }
+}
+@media(max-width:600px){
+ .tp-cameras .tp-drive-tool { padding:22px; }
+ .tp-cameras .tp-drive-tool h2 { max-width:100%; }
+ .tp-cameras .tp-drive-tool p { max-width:100%; font-size:14px; }
+ .tp-cameras .tp-drive-tool--traffic { background-position:78% center; background-image:linear-gradient(115deg,rgba(1,22,45,.96) 10%,rgba(1,22,45,.83) 55%,rgba(1,22,45,.22)),url("traffic/truck-highway.webp"); }
+ .tp-cameras .tp-drive-tool--route { background-position:right 5% bottom 12%; background-size:32% auto; }
+ .tp-cameras .tp-drive-tool .tp-site-button { font-size:13px; padding-inline:12px; }
+ .tp-cameras .tp-nearby-cams .tp-place-index { gap:16px; }
+}
+@media(max-width:370px){
+ .tp-cameras .tp-drive-tool--route { background-size:24% auto; background-position:right 4% bottom 12%; }
+ body:has(.tp-cameras) .tp-site-header .tp-site-header__logo { width:124px; }
+}
+@media(min-width:601px) and (max-width:1023px){
+ .tp-cameras .tp-drive-tool--route { background-size:min(32%,240px) auto; }
+}
+.tp-cameras .tp-drive-tool--traffic { text-shadow:0 1px 3px rgba(1,22,45,.7); }
+.tp-cameras .tp-drive-tool .tp-site-button { text-shadow:none; }
+.tp-road-pages .tp-local-check { padding-top:24px; }
+.tp-road-pages .tp-local-check h3 { margin:0 0 8px; font-size:19px; line-height:1.4; letter-spacing:-.02em; color:var(--tpl-ink); }
+.tp-road-pages .tp-local-check p { margin:0; color:var(--tpl-ink-secondary); line-height:1.65; font-size:16px; text-wrap:pretty; }
+@media(min-width:810px){
+ .tp-road-pages .tp-state-tools { align-self:start; }
+}

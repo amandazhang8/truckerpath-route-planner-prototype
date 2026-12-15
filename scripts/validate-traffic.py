@@ -121,3 +121,29 @@ for path in cameras.glob('*/index.html'):
             phrase = f'{n} on {place}' if place.startswith('i-') else f"{n} in {place.replace('-', ' ')}"
             assert re.search(r'\b' + re.escape(phrase) + r'\b', answers), (slug, phrase)
 print('PASS: camera FAQ counts match listed groups.')
+
+# A camera page always has two public next steps. Never invent a traffic detail URL.
+seen = set()
+for path in cameras.rglob('index.html'):
+    source = path.read_text()
+    slug = path.parent.name
+    links = re.findall(r'<a class="tp-drive-tool tp-drive-tool--(\w+)" href="([^"]+)"', source)
+    assert [k for k, _ in links] == ['traffic', 'route'], path
+    local = ROOT / 'traffic' / slug / 'index.html'
+    assert links[0][1] == (f'traffic/{slug}/' if local.exists() else 'traffic/'), path
+    target = urlsplit(links[1][1].replace('&amp;', '&'))
+    assert target.path == 'index.html' and target.fragment == 'tp-check', path
+    assert bool(target.query) == (slug.startswith('i-') and slug != 'i-69'), path
+    assert source.index('tp-drive-tools') < source.index('id="tp-cam-faq-title"'), path
+    assert 'tp-planner-lane_fact' not in source and 'tp-camera-related' not in source, path
+for path in (ROOT / 'traffic').glob('*/index.html'):
+    if path.parent.name == '511':
+        continue
+    source = path.read_text()
+    notes = re.findall(r'<section class="tp-local-check"><h3>(.*?)</h3><p>(.*?)</p></section>', source)
+    assert len(notes) == 1 and notes[0] not in seen, path
+    assert source.index('tp-local-check') < source.index('tp-state-tools'), path
+    seen.add(notes[0])
+for pattern in [r'<title>(.*?)</title>', r'name="description" content="([^"]+)"',r'<h1[^>]*>(.*?)</h1>']:
+    assert len(set(re.search(pattern, p.read_text())[1] for p in pages)) == len(pages)
+print(f'PASS: camera cross-links, {len(seen)} local driving notes and unique page titles, H1s and descriptions.')
