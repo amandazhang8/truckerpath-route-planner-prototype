@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="assets/site-chrome.css">
 <link rel="stylesheet" href="assets/site-design.min.css">
 <link rel="stylesheet" href="assets/planner.css?v=20261214b">
-<link rel="stylesheet" href="assets/traffic.css?v=20261215g">
+<link rel="stylesheet" href="assets/traffic.css?v=20261215h">
 <link rel="stylesheet" href="prototype.css?v=20261207c">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero">
@@ -204,14 +204,8 @@ aria-label="Close menu" tabindex=-1></button></header>
 <button type="button" class="tp-site-button tp-site-button_component tp-site-button_size-compact tp-site-button_variant-secondary is-on" data-dir="highways">Highways</button>
 <button type="button" class="tp-site-button tp-site-button_component tp-site-button_size-compact tp-site-button_variant-secondary" data-dir="states">States</button>
 </div>
-<div class="tp-traffic-find"><input class="tp-site-input" id="tp-traffic-find" type="search" placeholder="Search a highway or state" aria-label="Search a highway or state"></div>
-<p class="tp-traffic-empty" id="tp-traffic-empty" hidden>No matching pages found. Try a highway number or state name.</p>
-</div></div>
-<div class="tp-planner-band" id="highways">
-<div class="tp-site-container tp-planner-stack">
-<section>
-<h2 class="tp-planner-h2">Highways</h2>
-<p class="tp-planner-intro tp-planner-intro_read">Choose a highway to explore traffic information for your trip.</p>
+<div class="tp-traffic-find"><input class="tp-site-input" id="tp-traffic-find" type="search" placeholder="Search a highway or state" aria-label="Search a highway or state"><p class="tp-traffic-empty" id="tp-traffic-empty" hidden>No matching pages found. Try a highway number or state name.</p></div>
+<div id="highways">
 <ul class="tp-planner-lanes tp-planner-lanes_thirds tp-planner-lanes_dense">
 <li><a class="tp-planner-lane tp-planner-lane_road" href="traffic/i-95/"><span class="tp-planner-lane__name">I-95</span><span class="tp-planner-lane__route"><span class="tp-planner-lane__track" aria-hidden="true"><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class="tp-planner-lane__line"></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class="tp-planner-lane__cities"><span>Miami, Florida</span><span>Houlton, Maine</span></span></span><span class="tp-planner-lane__cta">View I-95 traffic <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li>
 <li><a class="tp-planner-lane tp-planner-lane_road" href="traffic/i-5/"><span class="tp-planner-lane__name">I-5</span><span class="tp-planner-lane__route"><span class="tp-planner-lane__track" aria-hidden="true"><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class="tp-planner-lane__line"></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class="tp-planner-lane__cities"><span>San Ysidro, California</span><span>Blaine, Washington</span></span></span><span class="tp-planner-lane__cta">View I-5 traffic <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li>
@@ -223,15 +217,8 @@ aria-label="Close menu" tabindex=-1></button></header>
 <li><a class="tp-planner-lane tp-planner-lane_road" href="traffic/i-10/"><span class="tp-planner-lane__name">I-10</span><span class="tp-planner-lane__route"><span class="tp-planner-lane__track" aria-hidden="true"><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class="tp-planner-lane__line"></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class="tp-planner-lane__cities"><span>Santa Monica, California</span><span>Jacksonville, Florida</span></span></span><span class="tp-planner-lane__cta">View I-10 traffic <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li>
 <li><a class="tp-planner-lane tp-planner-lane_road" href="traffic/i-70/"><span class="tp-planner-lane__name">I-70</span><span class="tp-planner-lane__route"><span class="tp-planner-lane__track" aria-hidden="true"><span class="tp-planner-lane__dot tp-planner-lane__dot_from"></span><span class="tp-planner-lane__line"></span><span class="tp-planner-lane__dot tp-planner-lane__dot_to"></span></span><span class="tp-planner-lane__cities"><span>Cove Fort, Utah</span><span>Baltimore, Maryland</span></span></span><span class="tp-planner-lane__cta">View I-70 traffic <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li>
 </ul>
-</section>
 </div>
-</div>
-
-<div class="tp-planner-band tp-planner-band_alt" id="states" hidden>
-<div class="tp-site-container tp-planner-stack">
-<section>
-<h2 class="tp-planner-h2">States</h2>
-<p class="tp-planner-intro tp-planner-intro_read">Choose a state to explore traffic, road conditions, and 511 alerts.</p>
+<div id="states" hidden>
 <ul class="tp-planner-lanes tp-planner-lanes_thirds tp-planner-lanes_dense">
 <li><a class="tp-planner-lane tp-planner-lane_road" href="traffic/arizona/"><span class="tp-planner-lane__name">Arizona</span><span class="tp-planner-lane__meta">Traffic, road conditions &amp; 511 alerts</span><span class="tp-planner-lane__cta">View Arizona traffic <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li>
 <li><a class="tp-planner-lane tp-planner-lane_road" href="traffic/california/"><span class="tp-planner-lane__name">California</span><span class="tp-planner-lane__meta">Traffic, road conditions &amp; 511 alerts</span><span class="tp-planner-lane__cta">View California traffic <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li>
@@ -254,18 +241,25 @@ aria-label="Close menu" tabindex=-1></button></header>
 <li><a class="tp-planner-lane tp-planner-lane_road" href="traffic/virginia/"><span class="tp-planner-lane__name">Virginia</span><span class="tp-planner-lane__meta">Traffic, road conditions &amp; 511 alerts</span><span class="tp-planner-lane__cta">View Virginia traffic <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li>
 <li><a class="tp-planner-lane tp-planner-lane_road" href="traffic/wisconsin/"><span class="tp-planner-lane__name">Wisconsin</span><span class="tp-planner-lane__meta">Traffic, road conditions &amp; 511 alerts</span><span class="tp-planner-lane__cta">View Wisconsin traffic <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></span></a></li>
 </ul>
+</div>
+</div></div>
+
+<div class="tp-planner-band">
+<div class="tp-site-container tp-planner-stack">
+<section>
+<h2 class="tp-planner-h2">Looking for 511 Alerts?</h2>
+<p class="tp-planner-intro">Explore 511 information by state and learn how to view available alerts in the Trucker Path app.</p>
+<p class="tp-traffic-action"><a class="tp-traffic-go" href="traffic/511/">Explore 511 traffic <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a></p>
 </section>
 </div>
 </div>
-
-<div class="tp-planner-band">
-<div class="tp-site-container">
-<h2 class="tp-planner-h2">Looking for 511 Alerts?</h2>
-<p class="tp-planner-intro">Explore 511 information by state and learn how to view available alerts in the Trucker Path app.</p>
-<p><a class="tp-planner-lane__cta" href="traffic/511/">Explore 511 traffic <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a></p>
+<div class="tp-planner-band tp-planner-band_alt">
+<div class="tp-site-container tp-planner-stack">
+<section>
 <h2 class="tp-planner-h2">Traffic Cameras</h2>
 <p class="tp-planner-intro">Browse available camera locations by highway or state. View cameras in the Trucker Path app with a free account.</p>
-<p><a class="tp-planner-lane__cta" href="traffic-cameras/">Browse traffic cameras <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a></p>
+<p class="tp-traffic-action"><a class="tp-traffic-go" href="traffic-cameras/">Browse traffic cameras <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a></p>
+</section>
 </div>
 </div>
 
@@ -452,31 +446,52 @@ aria-label="Close menu" tabindex=-1></button></header>
 </script>
 
 <script>
+function tpKey(s) {
+  return (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
 function tpDir() {
   var on = document.querySelector('.tp-traffic-switch .is-on');
   return on ? on.getAttribute('data-dir') : 'highways';
 }
-function tpFilter() {
-  var q = (document.getElementById('tp-traffic-find').value || '').trim().toLowerCase();
-  var which = tpDir();
+function tpShow(which) {
+  document.getElementById('highways').hidden = which !== 'highways';
+  document.getElementById('states').hidden = which !== 'states';
+  document.querySelectorAll('.tp-traffic-switch button').forEach(function (x) {
+    var on = x.getAttribute('data-dir') === which;
+    x.classList.toggle('is-on', on);
+    x.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+function tpCount(which, q) {
   var list = document.querySelector('#' + which + ' ul');
   var n = 0;
   list.querySelectorAll('li').forEach(function (li) {
-    var name = (li.querySelector('.tp-planner-lane__name').textContent || '').toLowerCase();
+    var name = tpKey(li.querySelector('.tp-planner-lane__name').textContent);
     var show = !q || name.indexOf(q) !== -1;
     li.hidden = !show;
     if (show) n += 1;
   });
+  return n;
+}
+function tpFilter() {
+  var q = tpKey(document.getElementById('tp-traffic-find').value);
+  var which = tpDir();
+  var n = tpCount(which, q);
+  if (q && !n) {
+    var other = which === 'highways' ? 'states' : 'highways';
+    var n2 = tpCount(other, q);
+    if (n2) {
+      tpShow(other);
+      which = other;
+      n = n2;
+    }
+  }
+  document.querySelector('#' + which + ' ul').hidden = n === 0;
   document.getElementById('tp-traffic-empty').hidden = n !== 0;
 }
 document.querySelectorAll('.tp-traffic-switch button').forEach(function (b) {
   b.addEventListener('click', function () {
-    var which = b.getAttribute('data-dir');
-    document.getElementById('highways').hidden = which !== 'highways';
-    document.getElementById('states').hidden = which !== 'states';
-    document.querySelectorAll('.tp-traffic-switch button').forEach(function (x) {
-      x.classList.toggle('is-on', x === b);
-    });
+    tpShow(b.getAttribute('data-dir'));
     tpFilter();
   });
 });
