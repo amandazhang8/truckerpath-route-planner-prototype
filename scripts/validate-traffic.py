@@ -73,3 +73,51 @@ for path in pages:
             assert not re.search(r'(?:^|&)utm_', u.query), (route, 'UTM on internal link')
     assert not re.search(r'A route that fits the truck|You get the .* cameras|Truck [Tt]ravel [Ii]nformation', source), (route, 'legacy copy')
 print(f'PASS: {len(pages)} pages; canonical, H1, description, FAQ/schema parity, series links, and legacy copy.')
+
+# Both views of a state/interstate pair must come from the same inventory.
+cameras = ROOT / 'traffic-cameras'
+inventory = {}
+for path in cameras.glob('*/index.html'):
+    slug = path.parent.name
+    board = path.read_text().split('<div class="tp-cam-board">')[1]
+    for group in re.split('<section class="tp-cam-(?:state|count)">', board)[1:]:
+        group = group.split('</section>')[0]
+        place = re.sub('<[^>]+>', '', re.search('<h3>(.*?)</h3>', group)[1])
+        count = re.search(r'data-title="See all (\d+) cameras"', group)
+        if not count:
+            assert '<p>1 camera</p>' in group and '>View camera</a>' in group, (slug, place)
+        total = int(count[1]) if count else 1
+        names = re.findall('data-place="([^"]+)"', group)
+        labels = re.findall('class="rp-cam-place" aria-hidden="true">([^<]+)</span>', group)
+        assert len(labels) == len(names) <= min(total, 3), (slug, place)
+        for name, label in zip(names, labels):
+            if re.fullmatch(r'SR[ -]\d+', name):
+                state = place.lower() if slug.startswith('i-') else slug
+                highway = slug.upper() if slug.startswith('i-') else place
+                kind = {'indiana': 'State Road', 'ohio': 'State Route', 'california': 'State Route'}[state]
+                assert label == f'{highway} · {kind} {name[3:]}', (slug, place, label)
+        inventory[slug, place.lower().replace(' ', '-')] = total, names, labels
+
+pairs = 0
+for (slug, place), data in inventory.items():
+    if (place, slug) in inventory:
+        assert data == inventory[place, slug], (slug, place)
+        pairs += 1
+directory = (cameras / 'index.html').read_text()
+counts = 0
+for slug, card in re.findall(r'<a class="tp-planner-lane tp-directory-card" href="traffic-cameras/([^/]+)/"(.*?)</a>', directory, re.S):
+    for place, n in re.findall('<span class="tp-camera-count"><span>([^<]+)</span><b>([^<]+)</b>', card):
+        assert inventory[slug, place.lower().replace(' ', '-')][0] == int(n), (slug, place, n)
+        counts += 1
+assert pairs and counts
+print(f'PASS: {pairs // 2} shared camera groups, {counts} directory counts and state road display labels.')
+for path in cameras.glob('*/index.html'):
+    slug = path.parent.name
+    page = Page()
+    page.feed(path.read_text())
+    answers = ' '.join(a for q, a in page.faq).replace('‑', '-').lower()
+    for (source, place), (n, _, _) in inventory.items():
+        if source == slug:
+            phrase = f'{n} on {place}' if place.startswith('i-') else f"{n} in {place.replace('-', ' ')}"
+            assert re.search(r'\b' + re.escape(phrase) + r'\b', answers), (slug, phrase)
+print('PASS: camera FAQ counts match listed groups.')

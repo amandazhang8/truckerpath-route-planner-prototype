@@ -7,14 +7,14 @@
 <meta name="description" content="Check traffic, road conditions, and available 511 alerts in the Trucker Path app. Browse highway and state pages to plan your next trip.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://truckerpath.com/traffic/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trucker Path","item":"https://truckerpath.com/"},{"@type":"ListItem","position":2,"name":"Traffic","item":"https://truckerpath.com/traffic/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can I check traffic and road conditions?","acceptedAnswer":{"@type":"Answer","text":"Choose a highway or a state on this page. Check traffic, road conditions, and available 511 alerts in the Trucker Path app with a free account."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trucker Path","item":"https://truckerpath.com/"},{"@type":"ListItem","position":2,"name":"Traffic","item":"https://truckerpath.com/traffic/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can I check traffic and road conditions?","acceptedAnswer":{"@type":"Answer","text":"Choose a highway or state here, then sign in to the Trucker Path app to check current conditions."}},{"@type":"Question","name":"What are 511 alerts?","acceptedAnswer":{"@type":"Answer","text":"State and regional transportation agencies use 511 services to share road closures, crashes and construction updates. Coverage varies by location."}},{"@type":"Question","name":"Do I need a paid membership to check traffic?","acceptedAnswer":{"@type":"Answer","text":"No. You can check traffic, view available 511 alerts and see traffic cameras in the app with a free Trucker Path account."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site-chrome.css">
 <link rel="stylesheet" href="assets/site-design.min.css">
 <link rel="stylesheet" href="assets/planner.css?v=20261214b">
-<link rel="stylesheet" href="assets/traffic.css?v=20261215-brand">
+<link rel="stylesheet" href="assets/traffic.css?v=20261215-layout">
 <link rel="stylesheet" href="prototype.css?v=20261207c">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero">
@@ -201,7 +201,7 @@ aria-label="Close menu" tabindex=-1></button></header>
 <div class="tp-index-tools"><div class="tp-traffic-find"><input class="tp-site-input" id="tp-traffic-find" type="search" placeholder="Search by highway or state" aria-label="Search by highway or state"><p class="tp-traffic-empty" id="tp-traffic-empty" hidden>No matching pages found. Try a highway number or state name.</p></div><div class="tp-traffic-switch" role="group" aria-label="Browse by">
 <button type="button" class="tp-site-button tp-site-button_component tp-site-button_size-compact tp-site-button_variant-secondary is-on" data-dir="highways" aria-pressed="true">Highways</button>
 <button type="button" class="tp-site-button tp-site-button_component tp-site-button_size-compact tp-site-button_variant-secondary" data-dir="states" aria-pressed="false">States</button>
-</div></div>
+</div><nav class="tp-directory-links" aria-label="More traffic tools"><a class="tp-site-link" href="traffic/511/">511 Alerts by State<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="tp-site-link" href="traffic-cameras/">Traffic Cameras<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></nav></div>
 <div id="highways">
 <ul class="tp-place-index tp-place-index--highways"><li><a href="traffic/i-95/"><span aria-hidden="true" class="tp-route-shield"><small>INTERSTATE</small>95</span><span class="tp-index-text"><span class="tp-planner-lane__name">I-95</span><span class="tp-index-endpoints">Miami, Florida to Houlton, Maine</span></span></a></li>
 <li><a href="traffic/i-5/"><span aria-hidden="true" class="tp-route-shield"><small>INTERSTATE</small>5</span><span class="tp-index-text"><span class="tp-planner-lane__name">I-5</span><span class="tp-index-endpoints">San Ysidro, California to Blaine, Washington</span></span></a></li>
@@ -237,18 +237,13 @@ aria-label="Close menu" tabindex=-1></button></header>
 </div></section>
 </div></div>
 
-<div class="tp-planner-band">
-<div class="tp-site-container">
-<nav class="tp-directory-links" aria-label="More traffic tools"><a class="tp-site-link" href="traffic/511/">511 Alerts by State</a><a class="tp-site-link" href="traffic-cameras/">Traffic Cameras</a></nav></div></div>
+
 
 <div class="tp-planner-band tp-planner-band_alt">
-<div class="tp-site-container">
+<div class="tp-site-container tp-planner-stack">
 <section class="tp-planner-offer" aria-labelledby="tp-pitch-title"><div class="tp-planner-offer__main"><p class="tp-planner-offer__eyebrow">Membership</p><h2 class="tp-planner-h2 tp-planner-on-dark" id="tp-pitch-title">Truck Routing & Navigation</h2><p class="tp-planner-offer__lede">Plan routes based on your truck’s height and weight, compare estimated tolls, and follow turn-by-turn directions in the Trucker Path app.</p><a class="tp-site-button tp-site-button_component tp-site-button_size-landing tp-site-button_variant-primary tp-site-button_surface-light js-pitch" href="https://truckerpath.com/signup?utm_campaign=tpweb_traffic&amp;utm_content=tpw_traffic_membership&amp;utm_term=hub"><span>Start your 7-day free trial</span><img class="tp-site-button__icon tp-site-button__icon_asset" src="assets/svg/icon-arrow-right-bold-white.svg" alt="" aria-hidden="true"></a></div></section><section class="tpl-faq">
-<h2 class="tp-planner-h2">Questions</h2>
-<details open><summary>Where can I check traffic and road conditions?<span class="tpl-faq-icon"></span></summary><div class="tpl-faq-answer"><p>Choose a highway or a state on this page. Check traffic, road conditions, and available 511 alerts in the Trucker Path app with a free account.</p></div></details>
-
-
-</section>
+<h2 class="tp-planner-h2">Traffic FAQs</h2>
+<details open><summary>Where can I check traffic and road conditions?<span class="tpl-faq-icon"></span></summary><div class="tpl-faq-answer"><p>Choose a highway or state here, then sign in to the Trucker Path app to check current conditions.</p></div></details><details><summary>What are 511 alerts?<span class="tpl-faq-icon"></span></summary><div class="tpl-faq-answer"><p>State and regional transportation agencies use 511 services to share road closures, crashes and construction updates. Coverage varies by location.</p></div></details><details><summary>Do I need a paid membership to check traffic?<span class="tpl-faq-icon"></span></summary><div class="tpl-faq-answer"><p>No. You can check traffic, view available 511 alerts and see traffic cameras in the app with a free Trucker Path account.</p></div></details></section>
 </div>
 </div>
 </main>
@@ -271,7 +266,7 @@ aria-label="Close menu" tabindex=-1></button></header>
     <p class="tp-wall__foot" id="tp-join-foot">Free. Already have an account? Use the same sign-in method.</p>
   </div>
 </div>
-<script src="assets/cam-sheet.js?v=20261215n"></script>
+<script src="assets/cam-sheet.js?v=20261215-labels"></script>
 <script>
 (function () {
   try { if (!sessionStorage.getItem('tp-entry')) sessionStorage.setItem('tp-entry', 'tpweb_traffic'); } catch (err) {}

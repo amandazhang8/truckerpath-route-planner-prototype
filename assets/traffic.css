@@ -1005,3 +1005,65 @@ body:has(.tp-traffic) .tp-site-header--dark-hero:not(.is-past-hero) { background
 .tp-state-browser .tp-us-index a.is-hovered { fill:var(--tpl-ink); }
 .tp-place-index--states a.is-hovered { background:var(--tpl-blue-wash); color:var(--tpl-blue-strong); }
 .tp-road-pages .tp-planner-hero .tp-road-lead .tp-planner-h1 { text-wrap:balance; }
+
+/* Keep related destinations with the directory controls, above both results views. */
+.tp-road-pages .tp-index-tools { gap:16px 22px; }
+.tp-index-tools .tp-directory-links { margin-left:auto; border:0; padding:0; gap:6px 24px; }
+.tp-directory-links a { display:inline-flex; gap:6px; align-items:center; min-height:44px; font-size:16px; text-decoration:none; }
+.tp-index-tools + .tp-state-browser { margin-top:20px; }
+.tp-route-context .tp-planner-intro { margin:14px 0 24px; line-height:1.65; }
+.tp-route-context h3 { font-size:20px; margin:0 0 6px; font-weight:600; }
+.tp-local-states { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 20px; margin:0; padding:0; list-style:none; }
+.tp-local-states--4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.tp-local-states--2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.tp-local-states li a { height:100%; min-height:46px; display:flex; align-items:center; text-decoration:none; font-weight:500; color:var(--tpl-blue-strong); border-bottom:1px solid var(--tpl-line); }
+.tp-local-states li a:hover { text-decoration:underline; }
+.tp-state-tools .tp-photo-nav { width:100%; }
+.tp-road-pages .tp-trip-entry { padding-bottom:0; gap:10px 20px; }
+.tp-road-pages .tp-trip-entry a { display:inline-flex; align-items:center; gap:10px; min-height:44px; }
+.tp-road-pages .tp-trip-entry a::after { content:""; width:9px; height:9px; border:solid currentColor; border-width:2px 2px 0 0; transform:rotate(45deg); }
+.tp-road-pages .tp-planner-stack:has(> .tp-planner-offer) { row-gap:clamp(40px,4vw,64px); }
+.tp-road-pages .tp-planner-offer + .tpl-faq { width:100%; max-width:none; }
+.tp-traffic .tpl-faq .tp-planner-h2 { font-size:clamp(26px,2.4vw,36px); margin:0 0 12px; }
+.tp-road-pages .tpl-faq-answer p { max-width:76ch; }
+.tp-camera-detail .tp-cam-grid { gap:16px; }
+.tp-planner.tp-camera-detail .tp-cam-grid .rp-cam-place { padding:15px 16px; font-size:18px; line-height:1.4; overflow-wrap:anywhere; }
+@media(min-width:760px) {
+ .tp-camera-detail .tp-cam-grid:has(> :nth-child(2):last-child) { grid-template-columns:1fr 1fr; }
+ .tp-camera-detail .tp-cam-grid:has(> :only-child) { grid-template-columns:1fr; }
+ .tp-camera-detail .tp-cam-grid .rp-cam:only-child .rp-cam-pic { padding:0 0 0 232px; min-height:100px; justify-content:center; background:var(--tpl-white); }
+ .tp-camera-detail .tp-cam-grid .rp-cam:only-child .rp-cam-pic::before,
+ .tp-camera-detail .tp-cam-grid .rp-cam:only-child .rp-cam-pic::after { width:232px; height:100%; }
+ .tp-camera-detail .tp-cam-grid .rp-cam:only-child .rp-cam-place { padding:20px 70px 20px 24px; }
+ .tp-camera-detail .tp-cam-grid .rp-cam:only-child .rp-cam-gate { top:auto; bottom:15px; right:auto; }
+ .tp-camera-detail .tp-cam-grid .rp-cam:only-child .rp-cam-save { top:50%; transform:translateY(-50%); right:16px; }
+}
+@media(max-width:1150px){
+ .tp-index-tools .tp-traffic-find { max-width:330px; }
+ .tp-index-tools .tp-directory-links { margin-left:0; }
+ .tp-local-states--4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:809px){
+ .tp-index-tools .tp-traffic-find { max-width:none; }
+ .tp-road-pages .tp-index-tools { gap:8px 16px; }
+ .tp-road-pages .tp-directory-links { column-gap:16px; }
+ .tp-road-pages .tp-directory-links a { font-size:14px; }
+ .tp-state-tools .tp-photo-nav { margin-top:20px; padding-top:20px; }
+ .tp-road-pages .tp-trip-entry { margin-top:24px; padding-top:18px; }
+}
+@media(max-width:560px){
+ .tp-road-pages .tp-local-states { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px; font-size:15px; }
+ .tp-road-pages .tp-trip-entry { display:grid; gap:0; }
+ .tp-directory-links a svg { display:none; }
+}
+.tp-road-pages:has(#traffic-directory-title) .tp-planner-band:has(#traffic-directory-title) { padding-bottom:clamp(24px,3vw,40px); }
+@media(min-width:760px) {
+ .tp-camera-detail .tp-cam-grid:has(> :nth-child(3)) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .tp-camera-detail .tp-cam-grid .rp-cam:only-child .rp-cam-pic::before { inset:-12px auto auto -12px; width:256px; height:calc(100% + 24px); }
+}
+@media(min-width:600px) and (max-width:759px) {
+ .tp-camera-detail .tp-cam-grid:has(> :nth-child(3)) { grid-template-columns:1fr; }
+}
+@media(min-width:360px) and (max-width:759px) {
+ .tp-camera-detail .tp-cam-state__head { flex-direction:row; align-items:center; flex-wrap:wrap; gap:10px; }
+}

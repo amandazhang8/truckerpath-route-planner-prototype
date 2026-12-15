@@ -488,7 +488,7 @@
       }
       open({
         title: /^See all (\d+) cameras$/.test(label) ? label.replace(/^See all/, 'View all') + ' in the app' : (el.getAttribute('data-title') || label || 'Cameras'),
-        lede: GUEST_ALL,
+        lede: label === 'View camera' ? GUEST : GUEST_ALL,
         href: el.getAttribute('href')
       });
     });
@@ -506,6 +506,7 @@
 
   document.querySelectorAll('.js-save').forEach(function (el) {
     var name = el.getAttribute('data-name') || 'This camera';
+    var displayName = el.getAttribute('data-display-name') || name;
     var road = el.getAttribute('data-road') || '';
     var span = el.querySelector('span');
     var already = bag().cameras.some(function (item) {
@@ -513,7 +514,7 @@
     });
     if (already) {
       el.setAttribute('aria-pressed', 'true');
-      if (span) span.textContent = 'Remove ' + name + ' from Saved';
+      if (span) span.textContent = 'Remove ' + displayName + ' from Saved';
     }
     el.addEventListener('click', function (e) {
       e.preventDefault();
@@ -526,17 +527,17 @@
             return !(item.name === name && item.road === road);
           });
           el.setAttribute('aria-pressed', 'false');
-          if (span) span.textContent = 'Save ' + name;
+          if (span) span.textContent = 'Save ' + displayName;
         } else {
           stored.cameras.unshift({ name: name, road: road });
           el.setAttribute('aria-pressed', 'true');
-          if (span) span.textContent = 'Remove ' + name + ' from Saved';
+          if (span) span.textContent = 'Remove ' + displayName + ' from Saved';
         }
         try { localStorage.setItem('tp-saved', JSON.stringify(stored)); } catch (err) {}
         return;
       }
       open({
-        title: 'Save ' + name,
+        title: 'Save ' + displayName,
         lede: SAVE,
         href: el.getAttribute('data-signup') || el.getAttribute('href'),
         save: { name: name, road: road }
@@ -547,7 +548,7 @@
   document.querySelectorAll('.rp-cam-open[data-place], .rp-cam[data-place]').forEach(function (el) {
     el.addEventListener('click', function (e) {
       if (e.target.closest && e.target.closest('.js-save')) return;
-      var place = el.getAttribute('data-place');
+      var place = el.getAttribute('data-display-name') || el.getAttribute('data-place');
       if (signedIn()) {
         window.location.href = appHref();
         return;
