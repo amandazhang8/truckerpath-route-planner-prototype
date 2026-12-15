@@ -210,6 +210,51 @@
   grid-template-columns: 1fr;
   margin-top: 16px;
 }
+.tp-traffic .tp-planner-hero__lead:has(.tp-traffic-local__still) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 440px);
+  column-gap: 40px;
+  row-gap: 16px;
+  align-items: center;
+  max-width: none;
+}
+.tp-traffic .tp-planner-hero__lead:has(.tp-traffic-local__still) > div { grid-column: 1; grid-row: 1; }
+.tp-traffic .tp-planner-hero__lead:has(.tp-traffic-local__still) > .tp-site-button {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: start;
+  margin-top: 0;
+}
+.tp-traffic .tp-planner-hero__lead:has(.tp-traffic-local__still) > .tp-planner-hero__note { grid-column: 1; grid-row: 3; margin-top: 0; }
+.tp-traffic .tp-planner-hero__lead > .tp-traffic-local__still {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+.tp-traffic-local__head:not(:has(.tp-traffic-local__still)) { display: block; }
+.tp-traffic-local__head:not(:has(.tp-traffic-local__still)) .tp-traffic-facts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.tp-traffic-local__head:not(:has(.tp-traffic-local__still)) .tp-traffic-facts:has(> :nth-child(4):last-child) {
+  grid-template-columns: 1fr 1fr;
+}
+.tp-planner-hero__note { margin: 12px 0 0; font-size: 14px; line-height: 20px; color: rgba(255, 255, 255, 0.78); }
+.tp-traffic-switch { display: flex; gap: 8px; margin: 0 0 8px; }
+.tp-traffic-switch button.tp-site-button.is-on { background: #005ee9; color: #fff; border-color: #005ee9; }
+@media (max-width: 800px) {
+  .tp-traffic .tp-planner-hero__lead:has(.tp-traffic-local__still) { grid-template-columns: 1fr; }
+  .tp-traffic .tp-planner-hero__lead:has(.tp-traffic-local__still) > div { grid-row: 1; }
+  .tp-traffic .tp-planner-hero__lead > .tp-traffic-local__still {
+    grid-column: 1;
+    grid-row: 2;
+    aspect-ratio: 16 / 9;
+  }
+  .tp-traffic .tp-planner-hero__lead:has(.tp-traffic-local__still) > .tp-site-button { grid-column: 1; grid-row: 3; }
+  .tp-traffic .tp-planner-hero__lead:has(.tp-traffic-local__still) > .tp-planner-hero__note { grid-column: 1; grid-row: 4; }
+}
 .tp-traffic-facts li {
   margin: 0;
   padding: 20px;

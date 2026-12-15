@@ -331,7 +331,7 @@
     q.set('utm_term', trafficTerm());
     return base + (base.indexOf('?') >= 0 ? '&' : '?') + q.toString();
   }
-  var ROUTE_LEDE = 'You give the height and the weight. You stay off the low bridges and the weight limits, you take the tolls or go around them, and you follow the turns.';
+  var ROUTE_LEDE = 'Plan the route for your truck. It accounts for your height and weight, the tolls on the run, and turn-by-turn directions.';
   function openRoute(lede) {
     var role = localStorage.getItem('rp-role') || 'guest';
     if (role === 'member') {
