@@ -325,8 +325,12 @@
 @media (min-width: 1080px) {
   .tp-traffic-roads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+.tp-planner-offer__row_static { cursor: default; }
+.tp-planner-offer__row_static:hover .tp-planner-offer__rowtitle { color: var(--tpl-white); }
 @media (prefers-reduced-motion: reduce) {
+  .tp-traffic-shot__frame:before,
   .tp-traffic-road__frame:before,
+  .tp-traffic .tp-traffic-cam__shot:before,
   .tp-traffic-local__still:before { animation: none; }
 }
 .tp-traffic .tp-planner-stack {

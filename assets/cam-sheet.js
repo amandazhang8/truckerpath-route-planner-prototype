@@ -1,4 +1,11 @@
 (function () {
+  try {
+    if (!sessionStorage.getItem('tp-entry')) {
+      var path = location.pathname;
+      var entry = path.indexOf('/traffic-cameras') >= 0 ? 'tpweb_cameras' : (path.indexOf('/traffic') >= 0 ? 'tpweb_traffic' : '');
+      if (entry) sessionStorage.setItem('tp-entry', entry);
+    }
+  } catch (err) {}
   var sheet = document.getElementById('tp-join-modal');
   if (!sheet) return;
   var title = document.getElementById('tp-join-title');
@@ -139,8 +146,11 @@
       done();
       return;
     }
-    try { localStorage.setItem('rp-role', 'free'); } catch (err) {}
+    try {
+      if ((localStorage.getItem('rp-role') || 'guest') === 'guest') localStorage.setItem('rp-role', 'free');
+    } catch (err) {}
     if (pending) {
+      var savedOk = false;
       try {
         var bag = JSON.parse(localStorage.getItem('tp-saved') || '{"places":[],"cameras":[],"routes":[]}');
         if (!bag.cameras) bag.cameras = [];
@@ -149,23 +159,30 @@
         });
         if (!exists) bag.cameras.unshift({ name: pending.name, road: pending.road || '' });
         localStorage.setItem('tp-saved', JSON.stringify(bag));
+        savedOk = true;
       } catch (err) {}
-      window.location.href = new URL('account/saved/#cameras', document.baseURI).href;
+      pending = null;
+      if (window.tpPaintAccount) window.tpPaintAccount();
+      if (savedOk) window.location.reload();
       return;
     }
     window.location.href = appHref();
   }
 
   function applyTraffic(href, keepContent) {
+    if (!href) return href;
+    var entry = '';
+    try { entry = sessionStorage.getItem('tp-entry') || ''; } catch (err) {}
     var here = new URLSearchParams(location.search);
-    if (here.get('utm_campaign') !== 'tpweb_traffic' || !href) return href;
+    if (!entry && here.get('utm_campaign') === 'tpweb_traffic') entry = 'tpweb_traffic';
+    if (entry !== 'tpweb_traffic') return href;
     try {
       var absolute = /^https?:/i.test(href);
       var url = new URL(href, 'https://truckerpath.com');
+      if (url.hostname.indexOf('truckerpath.com') < 0) return href;
       url.searchParams.set('utm_campaign', 'tpweb_traffic');
       if (url.searchParams.get('utm_content') === 'tpw_planner_nav') url.searchParams.set('utm_content', 'tpw_traffic_nav');
-      if (!keepContent && here.get('utm_content')) url.searchParams.set('utm_content', here.get('utm_content'));
-      if (here.get('utm_term')) url.searchParams.set('utm_term', here.get('utm_term'));
+      url.searchParams.set('utm_term', trafficTerm());
       ['utm_source', 'utm_medium', 'gclid', 'fbclid'].forEach(function (k) {
         var v = here.get(k);
         if (v) url.searchParams.set(k, v);
@@ -286,7 +303,7 @@
     });
   }
   paintAccount();
-  document.querySelectorAll('a[href*="utm_campaign=tpweb_planner"]').forEach(function (el) {
+  document.querySelectorAll('a[href*="utm_campaign=tpweb_planner"], a[href*="utm_campaign=tpweb_cameras"]').forEach(function (el) {
     var next = applyTraffic(el.getAttribute('href'), true);
     if (next && next !== el.getAttribute('href')) el.setAttribute('href', next);
   });
@@ -295,16 +312,26 @@
 
   function trafficTerm() {
     var parts = location.pathname.split('/').filter(Boolean);
-    return parts.length ? parts[parts.length - 1] : 'hub';
+    var i = parts.lastIndexOf('traffic');
+    if (i < 0) i = parts.lastIndexOf('traffic-cameras');
+    if (i < 0) {
+      var last = parts[parts.length - 1] || 'hub';
+      return last === 'index.html' ? 'hub' : last;
+    }
+    var slug = parts[i + 1] || 'hub';
+    if (slug === 'index.html') return 'hub';
+    return slug;
   }
   function trafficDest(base, content) {
+    var campaign = 'tpweb_traffic';
+    try { campaign = sessionStorage.getItem('tp-entry') || campaign; } catch (err) {}
     var q = new URLSearchParams();
-    q.set('utm_campaign', 'tpweb_traffic');
+    q.set('utm_campaign', campaign);
     q.set('utm_content', content);
     q.set('utm_term', trafficTerm());
     return base + (base.indexOf('?') >= 0 ? '&' : '?') + q.toString();
   }
-  var ROUTE_LEDE = 'It uses the height and the weight, then stays off the low bridges and the weight limits.';
+  var ROUTE_LEDE = 'You give the height and the weight. You stay off the low bridges and the weight limits, you take the tolls or go around them, and you follow the turns.';
   function openRoute(lede) {
     var role = localStorage.getItem('rp-role') || 'guest';
     if (role === 'member') {
@@ -322,7 +349,7 @@
       paid: true,
       footText: 'Sign in or create an account to continue to membership.',
       onDone: function () {
-        try { localStorage.setItem('rp-role', 'free'); } catch (err) {}
+        try { if ((localStorage.getItem('rp-role') || 'guest') === 'guest') localStorage.setItem('rp-role', 'free'); } catch (err) {}
         window.location.href = trafficDest('https://truckerpath.com/checkout?seats=1', 'tpw_traffic_membership');
       }
     });
@@ -377,7 +404,7 @@
         lede: intro ? intro.textContent.replace(/\s+/g, ' ').trim() : 'Log in to check traffic.',
         href: signup,
         onDone: function () {
-          try { localStorage.setItem('rp-role', 'free'); } catch (err) {}
+          try { if ((localStorage.getItem('rp-role') || 'guest') === 'guest') localStorage.setItem('rp-role', 'free'); } catch (err) {}
           if (window.tpPaintAccount) window.tpPaintAccount();
           if (window.tpPaintTraffic) window.tpPaintTraffic();
         }
@@ -395,7 +422,17 @@
       open({
         title: (el.textContent || '').replace(/\s+/g, ' ').trim() || 'Log in',
         lede: GUEST_ALL,
-        href: signup
+        href: signup,
+        onDone: function () {
+          try {
+            if ((localStorage.getItem('rp-role') || 'guest') === 'guest') localStorage.setItem('rp-role', 'free');
+          } catch (err) {}
+          if (window.tpPaintAccount) window.tpPaintAccount();
+          document.querySelectorAll('.rp-cam-gate').forEach(function (gate) {
+            gate.hidden = false;
+            gate.textContent = 'Watch in the app';
+          });
+        }
       });
     });
   });
