@@ -912,7 +912,7 @@ body:has(.tp-cameras) .tp-site-header--dark-hero:not(.is-past-hero) { background
 }
 
 
-.tp-traffic .tp-planner-offer { display:block; background-position:center; }
+.tp-traffic .tp-planner-offer { background-position:center; }
 .tp-traffic .tp-planner-offer__main { max-width:640px; }
 .tp-traffic .tp-planner-offer__lede { max-width:48ch; }
 body:has(.tp-traffic) .tp-site-header--dark-hero:not(.is-past-hero) { background-color: var(--tpl-ink); }
@@ -1119,4 +1119,38 @@ body:has(.tp-traffic) .tp-site-header--dark-hero:not(.is-past-hero) { background
 .tp-road-pages .tp-local-check p { margin:0; color:var(--tpl-ink-secondary); line-height:1.65; font-size:16px; text-wrap:pretty; }
 @media(min-width:810px){
  .tp-road-pages .tp-state-tools { align-self:start; }
+}
+
+/* Traffic membership benefits */
+.tp-road-pages .tp-planner-offer {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,.95fr);
+  gap:clamp(28px,5vw,72px);
+  background-image:linear-gradient(100deg,rgba(0,20,40,.93),rgba(0,24,44,.84)),url("locations/fleet-cta-trucks.jpg");
+  background-size:cover;
+}
+.tp-road-pages .tp-planner-offer__lede { color:#dce7ef; max-width:44ch; }
+.tp-trip-benefits { margin:0; padding:0; list-style:none; }
+.tp-trip-benefits li { display:flex; align-items:center; gap:16px; margin:0; padding:14px 0; color:#dce7ef; font-size:15px; line-height:1.5; }
+.tp-trip-benefits li + li { border-top:1px solid rgba(255,255,255,.18); }
+.tp-trip-benefits li:first-child { padding-top:0; }
+.tp-trip-benefits li:last-child { padding-bottom:0; }
+.tp-trip-benefits svg { flex:none; color:#48caff; }
+.tp-trip-benefits strong { display:block; margin-bottom:2px; color:#fff; font-size:17px; font-weight:600; }
+@media(max-width:809px) {
+  .tp-road-pages .tp-planner-offer { grid-template-columns:1fr; gap:0; padding:28px 22px; }
+  .tp-road-pages .tp-planner-offer__main { display:contents; }
+  .tp-road-pages .tp-planner-offer .tp-planner-h2 { font-size:25px; }
+  .tp-trip-benefits { margin-bottom:24px; }
+  .tp-trip-benefits li { gap:12px; font-size:14px; align-items:flex-start; }
+  .tp-trip-benefits strong { font-size:16px; }
+  .tp-trip-benefits svg { margin-top:2px; width:22px; height:22px; }
+  .tp-road-pages .tp-planner-offer .js-pitch { order:1; justify-content:center; justify-self:start; max-width:100%; white-space:normal; }
+}
+@media(max-width:480px) {
+  .tp-road-pages .tp-planner-offer .js-pitch { justify-self:stretch; font-size:14px; padding-inline:8px; }
+}
+@media(max-width:359px) {
+  .tp-road-pages .tp-planner-offer .js-pitch { font-size:13px; gap:4px; }
+  .tp-road-pages .tp-planner-offer .js-pitch img { display:none; }
 }

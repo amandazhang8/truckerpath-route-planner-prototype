@@ -30,6 +30,8 @@
   var previousOverflow = '';
   function releaseDialog() {
     sheet.classList.remove('on');
+    if (emailStep) emailStep.reset();
+    if (passwordStep) passwordStep.reset();
     document.body.style.overflow = previousOverflow;
     if (returnFocus && returnFocus.isConnected) returnFocus.focus();
     returnFocus = null;
@@ -60,6 +62,7 @@
       var email = (emailStep.querySelector('input').value || '').trim();
       if (!email) return;
       showStep('password');
+      passwordStep.querySelector('input').focus();
       if (title) title.textContent = 'Enter your password';
       if (lede) lede.textContent = email;
     });
@@ -69,7 +72,7 @@
     });
     var signupLink = passwordStep.querySelector('#tp-join-signup');
     if (signupLink) signupLink.addEventListener('click', function (e) {
-      if (!onDone) return;
+      if (!onDone && !document.querySelector('main.tp-traffic')) return;
       e.preventDefault();
       finishSignIn();
     });
@@ -78,7 +81,11 @@
       if (!back) return;
       e.preventDefault();
       var where = back.getAttribute('data-back');
-      if (where === 'wall' || where === 'email') showStep(where);
+      if (where === 'wall' || where === 'email') {
+        showStep(where);
+        var target = where === 'email' ? emailStep.querySelector('input') : providers.querySelector('.js-join-go');
+        if (target) target.focus();
+      }
     });
   }
 
@@ -179,6 +186,8 @@
 
   function applyTraffic(href, keepContent) {
     if (!href) return href;
+    // Retain the entry campaign in session storage. The active page owns the CTA.
+    if (document.querySelector('main.tp-cameras')) return href;
     var entry = '';
     try { entry = sessionStorage.getItem('tp-entry') || ''; } catch (err) {}
     var here = new URLSearchParams(location.search);
@@ -330,6 +339,11 @@
     });
   }
   paintAccount();
+  if (document.querySelector('main.tp-traffic, main.tp-cameras')) {
+    document.querySelectorAll('a[href^="checkout?"][href*="tpw_account_badge"]').forEach(function (el) {
+      el.href = new URL(el.getAttribute('href'), 'https://truckerpath.com/').href;
+    });
+  }
   document.querySelectorAll('a[href*="utm_campaign=tpweb_planner"], a[href*="utm_campaign=tpweb_cameras"]').forEach(function (el) {
     var next = applyTraffic(el.getAttribute('href'), true);
     if (next && next !== el.getAttribute('href')) el.setAttribute('href', next);
@@ -351,7 +365,6 @@
   }
   function trafficDest(base, content) {
     var campaign = 'tpweb_traffic';
-    try { campaign = sessionStorage.getItem('tp-entry') || campaign; } catch (err) {}
     var q = new URLSearchParams();
     q.set('utm_campaign', campaign);
     q.set('utm_content', content);
@@ -375,8 +388,12 @@
       lede: lede || ROUTE_LEDE,
       href: trafficDest('https://truckerpath.com/signup', 'tpw_traffic_membership'),
       paid: true,
-      footText: 'Sign in or create an account to continue to membership.',
+      footText: trafficPage ? 'Sign in or create an account to choose a plan.' : 'Sign in or create an account to continue to membership.',
       onDone: function () {
+        if (trafficPage && localStorage.getItem('rp-role') === 'member') {
+          window.location.href = appHref();
+          return;
+        }
         try { if ((localStorage.getItem('rp-role') || 'guest') === 'guest') localStorage.setItem('rp-role', 'free'); } catch (err) {}
         window.location.href = trafficDest('https://truckerpath.com/checkout?seats=1', 'tpw_traffic_membership');
       }

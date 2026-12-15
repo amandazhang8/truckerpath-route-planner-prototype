@@ -147,3 +147,23 @@ for path in (ROOT / 'traffic').glob('*/index.html'):
 for pattern in [r'<title>(.*?)</title>', r'name="description" content="([^"]+)"',r'<h1[^>]*>(.*?)</h1>']:
     assert len(set(re.search(pattern, p.read_text())[1] for p in pages)) == len(pages)
 print(f'PASS: camera cross-links, {len(seen)} local driving notes and unique page titles, H1s and descriptions.')
+
+# Ensure the two-column offer and the 29 individual road notes match the handoff.
+from html import unescape
+spec = (ROOT / 'docs/prd-511.md').read_text()
+for path in (ROOT / 'traffic').rglob('index.html'):
+    source = path.read_text()
+    offers = re.findall(r'<section class="tp-planner-offer".*?</section>', source, re.S)
+    assert len(offers) == 1 and offers[0].count('js-pitch') == 1, path
+    rows = re.findall(r'<strong>(.*?)</strong>(.*?)</div>', offers[0])
+    assert len(rows) == 3 and len(set(rows)) == 3, path
+    for title, desc in rows:
+        assert f'`{title}` — {desc}' in spec, (path, title)
+    lede = re.search(r'__lede">([^<]+)', offers[0])[1]
+    assert lede in spec and '20261215-benefits' in source, path
+    for title, detail in re.findall(r'tp-local-check"><h3>(.*?)</h3><p>(.*?)</p>',source):
+        assert unescape(f'| {path.parent.name} | {title} | {detail} |').replace('‑','-') in spec.replace('‑','-'), path
+for path in cameras.rglob('index.html'):
+    assert 'js-pitch' not in path.read_text(), path
+assert re.search(r'name="description" content="([^"]+)"',(ROOT/'traffic/511/index.html').read_text())[1] in spec
+print('PASS: Traffic benefits, page-specific trip notes, 511 meta and camera membership exclusions.')
