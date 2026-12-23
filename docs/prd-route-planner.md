@@ -1,5 +1,7 @@
 # PRD：网页路线规划（落地页 + 结果页）
 
+**2026-12-23 · 弹窗变更记录**　保存相机改为 Sign in or create an account to save this camera. 保留书签图，不提示下载，不假设用户的会员身份。已登录直接保存。查看相机使用 App 地图示意，列表保留模糊图。Truck Route 展示绕开低桥，Avoid 展示避开收费路段，See the tolls 沿用收费杆。保存地点和路线分别用 this place 和 this route。 会员动画标 SAMPLE，减少动画时显示静态结果。仅更新对应弹窗，其他交互以 Confluence 最新版为准。
+
 状态：这一版已发布。原型和这一页是同一版。
 
 发给设计和工程：
@@ -7,7 +9,7 @@
 - 原型：https://amandazhang8.github.io/truckerpath-route-planner-prototype/index.html
 - PRD：https://truckerpath.atlassian.net/wiki/spaces/Truckerpath/pages/4695326835
 
-打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261210a` 和 `prototype.css?v=20261209o`，脚本是 `prototype.js?v=20261210a`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
+打开原型先看落地页：表单、What the Check Shows、Google Maps、常见车道、底部 Membership。`Start 7 days free` 离开这一页，去 truckerpath.com 的 signup。再点 Check this route。页底切到「未登录」，点 Truck Route 1，再点「The truck route goes around this bridge.」。这两下先出会员那一句，点继续才离开。样式是 `planner.css?v=20261210a` 和 `prototype.css?v=20261209o`，脚本是 `prototype.js?v=20261223a`。`http://127.0.0.1:8893/index.html` 只有跑预览的那台电脑打得开，发给别人用上面的原型地址。
 
 落地页对照 https://truckerpath.com/truck-route-planner 。下表没写到的，照线上做。结果页线上没有，从第 4 节起，整页是新的。
 
@@ -120,18 +122,18 @@ Tab 的名字是 Cameras。不是 Road conditions，也不是 511。
 
 | 从哪进来 | 标题 | 那一句 | 走完 |
 | --- | --- | --- | --- |
-| `Save route` | `Save this route` | `A free account saves this route on this page.` | 免费账号，留在这一页，不进订单。按钮变成 `Saved`。网页这一下不写进手机上的同一条路线。 |
+| `Save route` | `Save this route` | `Sign in or create an account to save this route.` | 免费账号，留在这一页，不进订单。按钮变成 `Saved`。网页这一下不写进手机上的同一条路线。 |
 | `See all 6 clearances`、`See all N places` | `See the rest on this page` | `An account lists the other clearances, the other places, and every camera location on this page.` | 免费账号，留在这一页，列表打开。不进订单。 |
 | 一条相机 | 点名那一台 | `A free account lets you watch this camera.` | 免费账号，不进订单。已登录去 app，按钮 `Watch in the app`。 |
 | `See all 8 cameras` | `See all 8 cameras` | `A free account lets you watch every camera on this route.` | 同上。 |
-| 保存一个地点 | `Save {name}` | `A free account saves this name on this page.` | 留在当前 Tab。不跳走，不进订单。不写手机上已经有同一条。 |
-| 保存一台相机 | `Save {name}` | `A free account saves this name on this page. The picture opens in the Trucker Path app.` | 留在当前 Tab。画面在 App 里打开，不写成两端已经同步。 |
+| 保存一个地点 | `Save {name}` | `Sign in or create an account to save this place.` | 留在当前 Tab。不跳走，不进订单。不写手机上已经有同一条。 |
+| 保存一台相机 | `Save {name}` | `Sign in or create an account to save this camera.` | 留在当前 Tab。画面在 App 里打开，不写成两端已经同步。 |
 
 ### 会员
 
 落地页 `Start 7 days free` 不弹窗，去 signup，`utm_content=tpw_planner_membership`。
 
-结果页这张窗和 `Save this route` 是同一张账号框：居中，一句正文，下面是账号按钮。图按点的事换，画法同一套。保存是书签。卡车路线是路线终点。过路费是收费杆。脚注说明这些按钮是去会员，不写 Free。不把一座桥写成所有卡车路线的理由。
+结果页这张窗和 `Save this route` 是同一张账号框：居中，一句正文，下面是账号按钮。保存沿用书签插画。Truck Route 用低桥绕行动效，See the tolls 保留收费杆，Avoid 用避开收费路段动效。脚注说明这些按钮是去会员，不写 Free。不把一座桥写成所有卡车路线的理由。
 
 | 点的 | 标题 | 正文 |
 | --- | --- | --- |
@@ -346,7 +348,7 @@ FAQ 的问法按司机和搜索会问的句子写。页面上的答案和 FAQ �
 
 | 当时的身份 | 点 Save |
 | --- | --- |
-| 未登录 | 现有账号墙。标题 `Save {name}`。那一句 `A free account saves this name on this page. The picture opens in the Trucker Path app.` 账号建成或登录成功，这条相机出现在这一页的 Cameras。人留在点保存的那一页。不跳到 Saved，不进订单。不写成 App 里已经有同一台。 |
+| 未登录 | 现有账号墙。标题 `Save {name}`。那一句 `Sign in or create an account to save this camera.` 账号建成或登录成功，这条相机出现在这一页的 Cameras。人留在点保存的那一页。不跳到 Saved，不进订单。不写成 App 里已经有同一台。 |
 | 免费账号、会员 | 书签直接写入或取消。不另开说明。 |
 
 一条相机只有名字。没有路名就不编一个地方。不把相机放进 Places。副题和 Open in the App 用线上现成的，不改。网页上不放画面，也不写必须开会员才能看。

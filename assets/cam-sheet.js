@@ -23,7 +23,7 @@
   var wallNext = '';
   var GUEST = 'This traffic camera opens in the Trucker Path app.';
   var GUEST_ALL = 'These traffic cameras open in the Trucker Path app.';
-  var SAVE = 'A free account saves this name on this page. The picture opens in the Trucker Path app.';
+  var SAVE = 'Sign in or create an account to save this camera.';
   var emailStep = null;
   var passwordStep = null;
   var returnFocus = null;
@@ -90,6 +90,7 @@
   }
 
   function showStep(step) {
+    sheet.dataset.step = step;
     if (providers) providers.hidden = step !== 'wall';
     if (emailStep) emailStep.hidden = step !== 'email';
     if (passwordStep) passwordStep.hidden = step !== 'password';
@@ -245,8 +246,18 @@
     if (logo) logo.hidden = !opts.logo;
     if (art) {
       if (!art.getAttribute('data-art')) art.setAttribute('data-art', art.getAttribute('src'));
-      art.hidden = opts.art === false || !!opts.logo || (!!document.querySelector('main.tp-traffic') && !opts.save && opts.art !== true);
-      art.setAttribute('src', opts.artSrc || art.getAttribute('data-art'));
+      var src = opts.artSrc;
+      if (!src && opts.paid) src = 'assets/planner/traffic-sample.svg';
+      if (!src && (opts.save || /^Save /i.test(wallTitle))) src = art.getAttribute('data-art');
+      if (!src && /511/.test(wallTitle + wallLede)) src = 'assets/traffic/frame-rain.jpg';
+      if (!src && /road conditions|^Check .*traffic|^Check traffic/i.test(wallTitle)) src = 'assets/traffic/frame-city.jpg';
+      if (!src && /camera/i.test(wallTitle + wallLede)) src = 'assets/tp-app/app-places-and-traffic-cams.png';
+      art.hidden = opts.art === false || !!opts.logo || !src;
+      art.classList.toggle('scene', /-sample.svg$/.test(src || ''));
+      art.classList.toggle('photo', /frame-/.test(src || ''));
+      art.classList.toggle('cams', /tp-app/.test(src || ''));
+      art.onerror = function(){ art.hidden = true; };
+      art.setAttribute('src', src || art.getAttribute('data-art'));
     }
     var signup = document.getElementById('tp-join-signup');
     if (signup) signup.href = signupHref;
@@ -480,7 +491,7 @@
       var intro = document.querySelector('.tp-planner-hero__intro');
       open({
         title: (el.textContent || '').replace(/\s+/g, ' ').trim() || 'Log in',
-        lede: intro ? intro.textContent.replace(/\s+/g, ' ').trim() : 'Log in to check traffic.',
+        lede: intro ? intro.textContent.replace(/\s+/g, ' ').trim() : 'Log in to check traffic.', art:false,
         href: signup,
         onDone: function () {
           try { if ((localStorage.getItem('rp-role') || 'guest') === 'guest') localStorage.setItem('rp-role', 'free'); } catch (err) {}
@@ -500,7 +511,7 @@
       var signup = 'https://truckerpath.com/signup' + (q >= 0 ? href.slice(q) : '');
       open({
         title: (el.textContent || '').replace(/\s+/g, ' ').trim() || 'Log in',
-        lede: GUEST_ALL,
+        lede: GUEST_ALL, art:false,
         href: signup,
         onDone: function () {
           try {
@@ -590,6 +601,7 @@
       open({
         title: 'Save ' + displayName,
         lede: SAVE,
+        footText: 'Already have an account? Use the same sign-in method.',
         href: el.getAttribute('data-signup') || el.getAttribute('href'),
         save: { name: name, road: road }
       });

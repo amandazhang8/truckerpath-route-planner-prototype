@@ -453,7 +453,7 @@
         if(role==='guest'){
           if(window.tpOpenJoin){
             window.tpOpenJoin({
-              title: c.w,
+              title: c.w, artSrc:'assets/tp-app/app-places-and-traffic-cams.png',
               lede: 'A free account lets you watch this camera.',
               onDone: function(){ if(role==='guest') setRole('free'); }
             });
@@ -702,21 +702,21 @@
     if(kind==='bridge'){
       return {
         sheetTitle:'Plan the route for your truck',
-        sheetArt:'assets/planner/route-illustration.webp',
-        sheetLede:'This route goes around the 13 ft 1 in bridge on US-30 in Joliet. It comes with membership in the Trucker Path app.'
+        sheetArt:'assets/planner/routes-sample.svg',
+        sheetLede:'The truck route and turn-by-turn directions come with membership in the Trucker Path app.'
       };
     }
     if(kind==='truck'||kind==='pitch'){
       return {
         sheetTitle:'Plan the route for your truck',
-        sheetArt:'assets/planner/route-illustration.webp',
+        sheetArt:'assets/planner/routes-sample.svg',
         sheetLede:'The truck route and turn-by-turn directions come with membership in the Trucker Path app.'
       };
     }
     if(kind==='avoid'){
       return {
         sheetTitle:'Go around the tolls',
-        sheetArt:'assets/planner/toll-illustration.webp',
+        sheetArt:'assets/planner/avoid-sample.svg',
         sheetLede:'The extra time and distance if you go around the tolls on this run come with membership in the Trucker Path app.'
       };
     }
@@ -739,20 +739,20 @@
       lede=copy.sheetLede;
     }else if(kind==='saveplace'&&pendingSave){
       title='Save '+pendingSave.name;
-      lede='A free account saves this name on this page.';
+      lede='Sign in or create an account to save this place.';
     }else if(kind==='savecam'&&pendingSave){
       title='Save '+(pendingSave.name||'this camera');
-      lede='A free account saves this name on this page. The picture opens in the Trucker Path app.';
+      lede='Sign in or create an account to save this camera.';
     }else if(kind==='saveroute'){
       title='Save this route';
-      lede='A free account saves this route on this page.';
+      lede='Sign in or create an account to save this route.';
     }
     var guest=role==='guest';
     window.tpOpenJoin({
       title: title,
       lede: lede,
-      artSrc: paid ? copy.sheetArt : '',
-      footText: paid ? (guest ? 'Sign in or create an account to continue to membership.' : 'This continues to membership options.') : '',
+      artSrc: paid ? copy.sheetArt : (kind==='signup' ? 'assets/planner/route-illustration.webp' : ''),
+      footText: /^save/.test(kind) ? 'Already have an account? Use the same sign-in method.' : paid ? (guest ? 'Sign in or create an account to continue to membership.' : 'This continues to membership options.') : '',
       continueText: paid && !guest ? 'Continue to membership' : '',
       continueHref: paid && !guest ? membershipUrl() : '',
       href: paid && guest ? membershipUrl() : undefined,
