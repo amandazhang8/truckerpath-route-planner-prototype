@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 184" role="img" aria-label="Camera locations along interstate highways">
+<style>
+@media(prefers-reduced-motion:no-preference){
+ .route{animation:trace 1.18s ease-out both}
+ .tag{transform-origin:234px 53px;animation:arrive .45s 1s both}
+ .ring{transform-origin:198px 124px;animation:pulse 1s .7s ease-out both}
+}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes arrive{from{opacity:0;transform:translateY(-6px) scale(.83)}to{opacity:1;transform:none}}
+@keyframes pulse{from{opacity:.5;transform:scale(.4)}to{opacity:0;transform:scale(1.6)}}
+</style>
+<defs>
+<pattern id="blocks" width="78" height="54" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
+<path d="M0 0H78V54" stroke="#fff" stroke-width="8" fill="none"/><path d="M40 0V54" stroke="#fff" stroke-width="2"/>
+</pattern>
+<path id="road" d="M-10 155H78C120 155 105 124 151 124H261C312 124 305 50 355 50H416"/>
+</defs>
+<rect width="400" height="184" fill="#e6f0ff"/>
+<path d="M-6 47L118 0H-6ZM288 200L403 148V200Z" fill="#d2eee7"/>
+<rect width="400" height="184" fill="url(#blocks)"/>
+<path d="M-10 31L410 180M74 -10L145 196M313 -10L235 200" stroke="#c7dcf6" stroke-width="7" fill="none"/>
+<path d="M-10 31L410 180M74 -10L145 196M313 -10L235 200" stroke="white" stroke-width="3" fill="none"/>
+<g fill="none" stroke-linecap="round"><use href="#road" stroke="#c0d8f6" stroke-width="17"/><use href="#road" stroke="white" stroke-width="13"/><path class="route" d="M-10 155H78C120 155 105 124 151 124H261C312 124 305 50 355 50H416" pathLength="1" stroke-dasharray="1" stroke-width="7" stroke="#136cec"/></g>
+<g transform="translate(12 10) scale(.61)" fill-rule="evenodd"><g id="emblem">
+                    <polygon id="place" fill="#1688CA" points="0.00399656197 41.9920124 41.9920085 41.9920124 41.9920085 0.00400044266 0.00399656197 0.00400044266"></polygon>
+                    <path d="M27.4324349,10.8855594 L14.5635577,10.8855594 L14.5635577,8.07891447 L10.2739319,8.07899956 L10.2739319,17.7962906 L14.5635577,17.7962906 L14.5635577,14.9895618 L27.4324349,14.9895618 L27.4324349,17.7962906 L31.7220607,17.7962906 L31.7220607,8.07891447 L27.4324349,8.07891447 L27.4324349,10.8855594 Z M23.1429326,25.0177933 L27.4325415,25.0177933 L27.4325415,29.1217117 L14.5635806,29.1217117 L14.5635806,25.0177933 L18.8531395,25.0177933 L18.8531395,18.305423 L23.1429326,18.305423 L23.1429326,25.0177933 Z M8.07892072,33.9169448 L8.07892072,23.5196363 L12.3684628,25.0316947 L12.3685465,33.9170525 L8.07892072,33.9169448 Z M29.6274515,33.9170525 L29.6274515,25.0316947 L33.9170772,23.5196363 L33.9170772,33.9170525 L29.6274515,33.9170525 Z" id="Combined-Shape" fill="#FFFFFF"></path>
+                </g></g>
+<g fill="none" stroke-linecap="round"><path d="M90 -12 Q130 98 205 124 T358 204" stroke="white" stroke-width="13"/><path d="M90 -12 Q130 98 205 124 T358 204" stroke="#1769d8" stroke-width="6"/></g>
+<defs><g id="pin"><path d="M0 0C-7 -10 -28 -27 -28 -43A28 28 0 0 1 28 -43C28 -27 7 -10 0 0Z" fill="#095ee6" stroke="#fff" stroke-width="3"/><rect x="-17" y="-51" width="22" height="17" rx="4" fill="white"/><path d="M7 -47L16 -52V-33L7 -38Z" fill="#fff"/></g>
+</defs><use href="#pin" x="87" y="152"/><use href="#pin" x="285" y="117"/>
+<g transform="translate(173 18)"><path d="M0 6Q17 10 31 2Q46 10 62 6C68 45 57 60 31 73C5 60 -6 45 0 6" fill="#174981" stroke="white" stroke-width="4"/><path d="M1 8Q17 12 31 4Q46 12 61 8L62 24H0Z" fill="#bf3645"/><text x="31" y="20" font-family="Arial" font-weight="bold" font-size="8" text-anchor="middle" fill="white">INTERSTATE</text><path d="M14 44H47m-11 -10l11 10 -11 10" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
