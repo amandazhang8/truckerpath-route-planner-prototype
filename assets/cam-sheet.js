@@ -21,8 +21,8 @@
   var wallLede = '';
   var wallNote = '';
   var wallNext = '';
-  var GUEST = 'This traffic camera opens in the Trucker Path app.';
-  var GUEST_ALL = 'These traffic cameras open in the Trucker Path app.';
+  var GUEST = 'Sign in or create an account to watch this camera in the Trucker Path app.';
+  var GUEST_ALL = 'Sign in or create an account to view these cameras in the Trucker Path app.';
   var SAVE = 'Sign in or create an account to save this camera.';
   var emailStep = null;
   var passwordStep = null;
@@ -148,7 +148,7 @@
     if (member) {
       foot.innerHTML = 'Already have an account? <a class="tp-wall__login" id="tp-join-login" href="' + signupHref.replace('/signup', '/login') + '">Log in</a>';
     } else {
-      foot.textContent = 'Free. Already have an account? Use the same sign-in method.';
+      foot.textContent = 'Already have an account? Use the same sign-in method.';
     }
   }
 
@@ -247,13 +247,14 @@
     if (art) {
       if (!art.getAttribute('data-art')) art.setAttribute('data-art', art.getAttribute('src'));
       var src = opts.artSrc;
+      if (opts.saveCamera || opts.save) src = 'assets/planner/save-camera.svg';
       if (!src && opts.paid) src = 'assets/planner/traffic-sample.svg?v=tp23';
       if (!src && (opts.save || /^Save /i.test(wallTitle))) src = art.getAttribute('data-art');
       if (!src && /511/.test(wallTitle + wallLede)) src = 'assets/traffic/frame-rain.jpg';
       if (!src && /road conditions|^Check .*traffic|^Check traffic/i.test(wallTitle)) src = 'assets/traffic/frame-city.jpg';
       if (!src && /camera/i.test(wallTitle + wallLede)) src = 'assets/tp-app/app-places-and-traffic-cams.png';
       art.hidden = opts.art === false || !!opts.logo || !src;
-      art.classList.toggle('scene', /-sample\.svg(?:\?|$)/.test(src || ''));
+      art.classList.toggle('scene', /(?:-sample|save-camera)\.svg(?:\?|$)/.test(src || ''));
       art.classList.toggle('photo', /frame-/.test(src || ''));
       art.classList.toggle('cams', /tp-app/.test(src || ''));
       art.onerror = function(){ art.hidden = true; };
@@ -428,7 +429,7 @@
     }
     open({
       title: trafficOffer ? trafficOffer.querySelector('#tp-pitch-title').textContent : 'A route that fits the truck',
-      lede: lede || ROUTE_LEDE,
+      lede: trafficOffer ? 'Get turn-by-turn directions based on your truck’s height and weight with membership.' : (lede || ROUTE_LEDE),
       href: trafficDest('https://truckerpath.com/signup', 'tpw_traffic_membership'),
       paid: true,
       footText: trafficOffer && !trialNote.hidden
@@ -511,7 +512,7 @@
       var signup = 'https://truckerpath.com/signup' + (q >= 0 ? href.slice(q) : '');
       open({
         title: (el.textContent || '').replace(/\s+/g, ' ').trim() || 'Log in',
-        lede: GUEST_ALL, art:false,
+        lede: '', logo:true,
         href: signup,
         onDone: function () {
           try {
@@ -549,7 +550,7 @@
         return;
       }
       open({
-        title: /^See all (\d+) cameras$/.test(label) ? label.replace(/^See all/, 'View all') + ' in the app' : (el.getAttribute('data-title') || label || 'Cameras'),
+        title: /^See all (\d+) cameras$/.test(label) ? label.replace(/^See all/, 'View all') : (el.getAttribute('data-title') || label || 'Cameras'),
         lede: label === 'View camera' ? GUEST : GUEST_ALL,
         href: el.getAttribute('href')
       });
@@ -617,7 +618,7 @@
         return;
       }
       open({
-        title: 'Watch ' + place + ' in the app',
+        title: place,
         lede: GUEST,
         href: el.getAttribute('data-signup')
       });

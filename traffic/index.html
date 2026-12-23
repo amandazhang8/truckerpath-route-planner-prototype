@@ -266,7 +266,7 @@ aria-label="Close menu" tabindex=-1></button></header>
     <p class="tp-wall__foot" id="tp-join-foot">Free. Already have an account? Use the same sign-in method.</p>
   </div>
 </div>
-<script src="assets/cam-sheet.js?v=20261223b"></script>
+<script src="assets/cam-sheet.js?v=20261223c"></script>
 <script>
 (function () {
   try { if (!sessionStorage.getItem('tp-entry')) sessionStorage.setItem('tp-entry', 'tpweb_traffic'); } catch (err) {}
@@ -339,7 +339,7 @@ aria-label="Close menu" tabindex=-1></button></header>
       if (window.tpOpenJoin) {
         window.tpOpenJoin({
           title: 'Check traffic',
-          lede: 'Sign in or create a free account to check traffic and road conditions in the Trucker Path app.',
+          lede: 'Sign in or create an account to check traffic and road conditions in the Trucker Path app.',
           href: trafficUrl('tpw_traffic_check'),
           onDone: function () {
             try { if ((localStorage.getItem('rp-role') || 'guest') === 'guest') localStorage.setItem('rp-role', 'free'); } catch (err) {}
@@ -361,7 +361,7 @@ aria-label="Close menu" tabindex=-1></button></header>
       if (window.tpOpenJoin) {
         window.tpOpenJoin({
           title: 'Check ' + road + ' traffic',
-          lede: 'Sign in or create a free account to check traffic and road conditions in the Trucker Path app.',
+          lede: 'Sign in or create an account to check traffic and road conditions in the Trucker Path app.',
           href: trafficUrl('tpw_traffic_' + road.toLowerCase().replace('-', '')),
           onDone: function () {
             try { if ((localStorage.getItem('rp-role') || 'guest') === 'guest') localStorage.setItem('rp-role', 'free'); } catch (err) {}

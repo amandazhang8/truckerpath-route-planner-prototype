@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="assets/planner-app.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<link rel="stylesheet" href="prototype.css?v=20261209o">
+<link rel="stylesheet" href="prototype.css?v=20261223c">
 </head>
 <body class="tp-site-chrome tp-site-chrome--dark-hero" data-role="guest">
 
@@ -56,7 +56,7 @@
         <button class="rp-addstop" id="rp-add-stop" type="button">+ Add a stop</button>
         <div class="rp-field"><span class="rp-dot" style="background:var(--tpl-warn)"></span><input class="rp-input" id="rp-dest" value="New York, NY, United States"></div>
         <button class="rp-btn-main" type="button" id="rp-recheck">Check this route</button>
-        <p class="rp-caption">Checked against a <b>standard rig</b> — 13 ft 6 in tall, 80,000 lbs, 5 axles.</p>
+        <p class="rp-caption">Reported restrictions are shown for the car route.</p>
       </div>
 
 
@@ -105,13 +105,12 @@
 
       <div class="rp-panel" data-panel="restr">
         <div class="rp-verdict">
-          <div class="rp-verdict-h">A standard rig does not clear this car route</div>
-          <p>The US-30 bridge in Joliet has 13 ft 1 in of clearance, 58 miles from Rockford. A standard rig is 13 ft 6 in tall.</p>
-          <div class="rp-verdict-stats"><div><b>1</b><span>stops a standard rig</span></div><div><b id="rp-restr-more-n">6</b><span id="rp-restr-more-l">clearances on this route</span></div><div><b>875</b><span>miles</span></div></div>
+          <div class="rp-verdict-h">Reported clearances along this route</div>
+          <p>The US-30 bridge in Joliet has 13 ft 1 in of clearance, 58 miles from Rockford.</p>
+          <div class="rp-verdict-stats"><div><b id="rp-restr-more-n">6</b><span id="rp-restr-more-l">clearances on this route</span></div><div><b>875</b><span>miles</span></div></div>
         </div>
         <div id="rp-restr-rows"></div>
-        <button class="rp-avoid js-pay" type="button">The truck route goes around this bridge.</button>
-        <button class="rp-btn-main js-unlock" id="rp-restr-lock" type="button">See all 6 clearances</button>
+        <button class="rp-avoid js-pay" type="button">Plan a route for your truck</button>
       </div>
 
       <div class="rp-panel" data-panel="places" hidden>
@@ -251,7 +250,7 @@
     <button class="x" aria-label="Close">✕</button>
     <div id="rp-step-account">
       <h3>Create a free account to see the rest on this page</h3>
-      <p class="lede">A free account lists the other clearances, the other places, and every camera location on this page. The truck route and the tolls come with membership.</p>
+      <p class="lede">Sign in or create an account to see place details along your route.</p>
       <ul>
         <li>Every clearance on this route</li>
         <li>Every place on this route</li>
@@ -297,7 +296,7 @@
 
 <div class="rp-phone-wrap"><div class="rp-phone-frame"><iframe id="rp-iframe" title="phone preview"></iframe></div></div>
 
-<script src="assets/cam-sheet.js?v=20261223b"></script>
-<script src="prototype.js?v=20261223b"></script>
+<script src="assets/cam-sheet.js?v=20261223c"></script>
+<script src="prototype.js?v=20261223c"></script>
 </body>
 </html>

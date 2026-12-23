@@ -188,21 +188,13 @@
     if(host){
       host.innerHTML='';
       RESTR.forEach(function(r,i){
-        if(guest&&i>=3) return;
-        var cover=guest&&i>0;
-        var row=document.createElement(cover?'button':'div');
-        if(cover) row.type='button';
-        row.className='rp-restr-row'+(r.stop?' rp-stop':'')+(cover?' rp-restr-row--cover':'');
-        var chip=r.stop?'Stops you':(r.limit?'At the limit':'Won’t clear');
-        row.innerHTML='<img src="assets/planner/height.svg" alt=""><div><h4>'+r.t+'</h4><p>'+r.mi+' mi · '+r.where+'</p></div><div class="rp-right"><b'+(cover?' class="rp-cover" aria-hidden="true">00\'0"':' >'+r.h)+'</b><span class="rp-tight">'+chip+'</span></div>';
-        if(cover) row.addEventListener('click',function(){openWall('signup')});
+        var row=document.createElement('div');
+        row.className='rp-restr-row';
+        row.innerHTML='<img src="assets/planner/height.svg" alt=""><div><h4>Reported clearance</h4><p>'+r.mi+' mi · '+r.where+'</p></div><div class="rp-right"><b>'+r.h+'</b></div>';
         host.appendChild(row);
       });
     }
-    if(lock){
-      lock.hidden=!guest;
-      if(guest) lock.textContent='See all '+RESTR.length+' clearances';
-    }
+    if(lock) lock.hidden=true;
     var moreN=$('#rp-restr-more-n');
     if(moreN) moreN.textContent=String(RESTR.length);
     if(moreL) moreL.textContent='clearances on this route';
@@ -321,10 +313,10 @@
     sec.className='rp-sec';
     slice.forEach(function(item,i){
       var ic=placeIcon(item.c,item.r.n);
-      var cover=role==='guest'&&i>0;
+
       var d=document.createElement('div');
-      d.className='tpl-nearby-card'+(cover?' rp-card-cover':'');
-      var addr=cover?'<span class="rp-cover" aria-hidden="true">mi 000 · on the exit</span>':'<span class="tpl-nearby-card__address">'+item.r.m+'</span>';
+      d.className='tpl-nearby-card';
+      var addr='<span class="tpl-nearby-card__address">'+item.r.m+'</span>';
       d.innerHTML='<span class="tpl-nearby-card__icon'+(ic.brand?' tpl-nearby-card__icon--brand':'')+'"><img src="'+ic.src+'" alt=""></span><span class="tpl-nearby-card__copy"><span class="tpl-nearby-card__name">'+item.r.n+'</span>'+addr+'</span>';
       var save=document.createElement('button');
       save.type='button';
@@ -348,7 +340,11 @@
         actions.appendChild(b);
       });
       d.appendChild(actions);
-      d.addEventListener('click',function(e){if(e.target.closest('.rp-place-save,.rp-place-actions'))return; e.preventDefault(); if(cover) openWall('signup')});
+      d.addEventListener('click',function(e){if(e.target.closest('.rp-place-save,.rp-place-actions'))return; e.preventDefault(); if(role==='guest')window.tpOpenJoin({
+        title:item.r.n,lede:'Sign in or create an account to see details for this stop.',
+        artSrc:'assets/planner/route-illustration.webp',
+        onDone:function(){if(role==='guest')setRole('free')}
+      })});
       sec.appendChild(d);
     });
     host.appendChild(sec);
@@ -454,7 +450,7 @@
           if(window.tpOpenJoin){
             window.tpOpenJoin({
               title: c.w, artSrc:'assets/tp-app/app-places-and-traffic-cams.png',
-              lede: 'A free account lets you watch this camera.',
+              lede: 'Sign in or create an account to watch this camera in the Trucker Path app.',
               onDone: function(){ if(role==='guest') setRole('free'); }
             });
           }else openWall('signup');
@@ -475,7 +471,7 @@
           if(window.tpOpenJoin){
             window.tpOpenJoin({
               title: 'See all '+CAMS.length+' cameras',
-              lede: 'A free account lets you watch every camera on this route.',
+              lede: 'Sign in or create an account to view these cameras in the Trucker Path app.',
               onDone: function(){ if(role==='guest') setRole('free'); }
             });
           }else openWall('signup');
@@ -594,10 +590,10 @@
       buildRestrLayer=function(){
         var marks=[], prev=null;
         RESTR.forEach(function(r,i){
-          if(role==='guest'&&i>=3) return;
+
           var fan=prev!==null&&r.mi-prev<50;
           prev=r.mi;
-          var covered=role==='guest'&&i>0;
+          var covered=false;
           var height=covered?'':'<b>'+r.h+'</b>';
           var html='<span class="rp-hchip"'+(fan?' style="transform:translateY(-36px)"':'')+'><img src="assets/planner/height.svg" alt="">'+height+'</span>';
           marks.push(dot(pointAtMile(r.mi),html,[108,32],[16,16]).bindTooltip(covered?r.where:(r.h+' · '+r.where),{direction:'top',opacity:1}));
@@ -605,7 +601,7 @@
         put('restr',L.layerGroup(marks));
       };
       buildPlaceLayer=function(){
-        var pool=placesNow().shown;
+        var pool=placesNow().all;
         var marks=[];
         var used=[];
         function seat(mi){
@@ -626,7 +622,6 @@
       buildRoadLayer=function(){
         var marks=[];
         var cams=CAMS.slice().sort(function(a,b){return a.mi-b.mi});
-        if(role==='guest') cams=cams.slice(0,3);
         cams.forEach(function(c){
           marks.push(dot(pointAtMile(c.mi),'<span class="rp-camdot"><b>Cam</b></span>',[36,18],[18,9]).bindTooltip(c.w,{direction:'top',opacity:1}));
         });
@@ -694,7 +689,7 @@
       p.textContent='Next is membership. Open the app and turn on Avoid Tolls. Estimated tolls for this run, and the extra time and distance if you go around them, come with membership.';
     }else if(loginMode){
       h.textContent='Log in';
-      p.textContent='A free account lists the other clearances, the other places, and every camera location on this page. The truck route and the tolls come with membership.';
+      p.textContent='Sign in or create an account to see place details along your route.';
     }
   }
   function openPlaceAction(){openWall('app')}
@@ -703,34 +698,39 @@
       return {
         sheetTitle:'Plan the route for your truck',
         sheetArt:'assets/planner/routes-sample.svg?v=tp23',
-        sheetLede:'The truck route and turn-by-turn directions come with membership in the Trucker Path app.'
+        sheetLede:'Get routes based on your truck’s height and weight, plus turn-by-turn directions, with membership.'
       };
     }
     if(kind==='truck'||kind==='pitch'){
       return {
         sheetTitle:'Plan the route for your truck',
         sheetArt:'assets/planner/routes-sample.svg?v=tp23',
-        sheetLede:'The truck route and turn-by-turn directions come with membership in the Trucker Path app.'
+        sheetLede:'Get routes based on your truck’s height and weight, plus turn-by-turn directions, with membership.'
       };
     }
     if(kind==='avoid'){
       return {
-        sheetTitle:'Go around the tolls',
+        sheetTitle:'Compare a toll-free route',
         sheetArt:'assets/planner/avoid-sample.svg?v=tp23',
-        sheetLede:'The extra time and distance if you go around the tolls on this run come with membership in the Trucker Path app.'
+        sheetLede:'With membership, see how much time and distance avoiding tolls could add to your trip.'
       };
     }
     return {
-      sheetTitle:'See the tolls on this run',
+      sheetTitle:'Estimate tolls for this trip',
       sheetArt:'assets/planner/toll-illustration.webp',
-      sheetLede:'The estimated tolls for this run, and the extra time and distance if you go around them, come with membership in the Trucker Path app.'
+      sheetLede:'With membership, compare estimated tolls with the extra time and miles it takes to avoid them.'
     };
   }
   function openFixedSheet(kind){
+    if(!/^save/.test(kind)) pendingSave=null;
     if(!window.tpOpenJoin) return false;
     var paid=kind==='toll'||kind==='truck'||kind==='bridge'||kind==='pitch';
-    var title='See the rest on this page';
-    var lede='An account lists the other clearances, the other places, and every camera location on this page.';
+    var title='See places along this route';
+    var lede='Sign in or create an account to see place details along your route.';
+    if(kind==='signup' && layer==='places' && curCat!=='all'){
+      var chosen=catById(curCat);
+      if(chosen) title='See '+(chosen.short||chosen.label).toLowerCase()+' along this route';
+    }
     tollPending=paid;
     if(!paid) loginMode=false;
     if(paid){
@@ -751,9 +751,10 @@
     window.tpOpenJoin({
       title: title,
       lede: lede,
+      saveCamera: kind === 'savecam',
       artSrc: paid ? copy.sheetArt : (kind==='signup' ? 'assets/planner/route-illustration.webp' : ''),
-      footText: /^save/.test(kind) ? 'Already have an account? Use the same sign-in method.' : paid ? (guest ? 'Sign in or create an account to continue to membership.' : 'This continues to membership options.') : '',
-      continueText: paid && !guest ? 'Continue to membership' : '',
+      footText: /^save/.test(kind) ? 'Already have an account? Use the same sign-in method.' : paid ? (guest ? 'Sign in to check your membership or create an account to see plans.' : 'Choose a plan on the next page.') : '',
+      continueText: paid && !guest ? 'SEE PLANS' : '',
       continueHref: paid && !guest ? membershipUrl() : '',
       href: paid && guest ? membershipUrl() : undefined,
       onDone: function(){
@@ -766,7 +767,7 @@
         if(role==='guest') setRole('free');
         if(savedRoute) paintSaveRoute();
       },
-      onClose: function(){ if(paid) tollPending=false; }
+      onClose: function(){ pendingSave=null; if(paid) tollPending=false; }
     });
     return true;
   }
@@ -812,8 +813,8 @@
         h.textContent='Open the Trucker Path app';
         p.textContent='The traffic camera, Check, and Call are in the app. 511 alerts are in the app too. This page keeps the clearances, the places, and the camera locations.';
       }else if(kind!=='toll'){
-        h.textContent='Create a free account to see the rest on this page';
-        p.textContent='A free account lists the other clearances, the other places, and every camera location on this page. The truck route and the tolls come with membership.';
+        h.textContent='See places along this route';
+        p.textContent='Sign in or create an account to see place details along your route.';
       }
     }
     var jump=$('#rp-saved-link');
@@ -892,7 +893,7 @@
   function openModal(){openWall('signup')}
   function bindSignups(){
     $$('.js-signup').forEach(function(b){b.onclick=function(){openWall('signup')}});
-    $$('.js-unlock').forEach(function(b){b.onclick=function(){openWall('signup')}});
+    $$('#rp-places-lock').forEach(function(b){b.onclick=function(){openWall('signup')}});
     $$('.js-pitch, .js-pitch-row').forEach(function(b){b.onclick=function(){openMembership('pitch')}});
     $$('.js-pay').forEach(function(b){b.onclick=function(){openMembership('bridge')}});
     function openToll(kind){
@@ -1060,7 +1061,13 @@
       if(landBox) landBox.scrollIntoView({behavior:'smooth', block:'start'});
     }
     function openHashed(){
-      if(location.hash==='#result'&&$('#rp-result').hidden)goResult('Rockford, IL','New York, NY');
+      if(location.hash!=='#result'||!$('#rp-result').hidden) return;
+      goResult('Rockford, IL','New York, NY');
+      if(lane.get('preview')==='save-camera'){
+        setLayer('roads');
+        var firstCamera=$('#rp-cams .rp-cam-save');
+        if(firstCamera && role==='guest') firstCamera.click();
+      }
     }
     openHashed();
     window.addEventListener('hashchange',openHashed);
