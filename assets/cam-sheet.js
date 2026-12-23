@@ -247,13 +247,13 @@
     if (art) {
       if (!art.getAttribute('data-art')) art.setAttribute('data-art', art.getAttribute('src'));
       var src = opts.artSrc;
-      if (!src && opts.paid) src = 'assets/planner/traffic-sample.svg';
+      if (!src && opts.paid) src = 'assets/planner/traffic-sample.svg?v=tp23';
       if (!src && (opts.save || /^Save /i.test(wallTitle))) src = art.getAttribute('data-art');
       if (!src && /511/.test(wallTitle + wallLede)) src = 'assets/traffic/frame-rain.jpg';
       if (!src && /road conditions|^Check .*traffic|^Check traffic/i.test(wallTitle)) src = 'assets/traffic/frame-city.jpg';
       if (!src && /camera/i.test(wallTitle + wallLede)) src = 'assets/tp-app/app-places-and-traffic-cams.png';
       art.hidden = opts.art === false || !!opts.logo || !src;
-      art.classList.toggle('scene', /-sample.svg$/.test(src || ''));
+      art.classList.toggle('scene', /-sample\.svg(?:\?|$)/.test(src || ''));
       art.classList.toggle('photo', /frame-/.test(src || ''));
       art.classList.toggle('cams', /tp-app/.test(src || ''));
       art.onerror = function(){ art.hidden = true; };

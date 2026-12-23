@@ -702,21 +702,21 @@
     if(kind==='bridge'){
       return {
         sheetTitle:'Plan the route for your truck',
-        sheetArt:'assets/planner/routes-sample.svg',
+        sheetArt:'assets/planner/routes-sample.svg?v=tp23',
         sheetLede:'The truck route and turn-by-turn directions come with membership in the Trucker Path app.'
       };
     }
     if(kind==='truck'||kind==='pitch'){
       return {
         sheetTitle:'Plan the route for your truck',
-        sheetArt:'assets/planner/routes-sample.svg',
+        sheetArt:'assets/planner/routes-sample.svg?v=tp23',
         sheetLede:'The truck route and turn-by-turn directions come with membership in the Trucker Path app.'
       };
     }
     if(kind==='avoid'){
       return {
         sheetTitle:'Go around the tolls',
-        sheetArt:'assets/planner/avoid-sample.svg',
+        sheetArt:'assets/planner/avoid-sample.svg?v=tp23',
         sheetLede:'The extra time and distance if you go around the tolls on this run come with membership in the Trucker Path app.'
       };
     }

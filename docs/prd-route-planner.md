@@ -1,6 +1,6 @@
 # PRD：网页路线规划（落地页 + 结果页）
 
-**2026-12-23 · 弹窗变更记录**　保存相机改为 Sign in or create an account to save this camera. 保留书签图，不提示下载，不假设用户的会员身份。已登录直接保存。查看相机使用 App 地图示意，列表保留模糊图。Truck Route 展示绕开低桥，Avoid 展示避开收费路段，See the tolls 沿用收费杆。保存地点和路线分别用 this place 和 this route。 会员动画标 SAMPLE，减少动画时显示静态结果。仅更新对应弹窗，其他交互以 Confluence 最新版为准。
+**2026-12-23 · 弹窗变更记录**　保存相机改为 Sign in or create an account to save this camera. 保留书签图，不提示下载，不假设用户的会员身份。已登录直接保存。查看相机使用 App 地图示意，列表保留模糊图。Truck Route 展示绕开低桥，Avoid 展示避开收费路段，See the tolls 沿用收费杆。保存地点和路线分别用 this place 和 this route。 会员动画左上角使用 TP 官方标志，不放占位字、虚构车高或报价。减少动画时显示静态结果。仅更新对应弹窗，其他交互以 Confluence 最新版为准。
 
 状态：这一版已发布。原型和这一页是同一版。
 
