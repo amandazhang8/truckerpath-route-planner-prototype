@@ -1,6 +1,6 @@
 .tp-cam-board .road-directory{margin:8px 0;color:#061e38;font-family:Poppins,Arial,sans-serif}
 .road-directory button,.road-directory summary{display:flex;align-items:center;gap:12px;width:100%;padding:16px 20px;box-sizing:border-box;cursor:pointer;border:1px solid #cfdfed;border-radius:10px;background:white;color:#06365c;font:600 16px/1.4 Poppins,Arial,sans-serif;text-align:left}
-.road-directory #all-interstates{background:#e8f5ff;color:#05679f;border-color:#add6f4}
+.road-directory #all-states,.road-directory #all-interstates{background:#e8f5ff;color:#05679f;border-color:#add6f4}
 .road-directory button:hover,.road-directory summary:hover{border-color:#1688ca}
 .road-directory summary{border:0;border-radius:0;border-bottom:1px solid #e3ecf4}
 .road-directory summary::-webkit-details-marker{display:none}
@@ -13,3 +13,5 @@
 #tp-join-modal .tp-wall__art[src$="interstates.svg"]{display:block;width:min(100%,290px);height:auto;max-height:none;object-fit:contain;border-radius:12px;margin:16px auto 0}
 @media(min-width:810px){.tp-cam-board .tp-cam-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:809px){.tp-cam-board .tp-cam-grid{grid-template-columns:1fr!important}}
+
+#all-states,#all-interstates,#other-highways{scroll-margin-top:125px}

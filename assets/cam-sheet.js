@@ -6,6 +6,10 @@
       if (entry) sessionStorage.setItem('tp-entry', entry);
     }
   } catch (err) {}
+  document.querySelectorAll('a.tp-camera-browse').forEach(function (link) {
+    var target = link.hash;
+    if (target && document.getElementById(target.slice(1))) link.href = location.href.split('#')[0] + target;
+  });
   var sheet = document.getElementById('tp-join-modal');
   if (!sheet) return;
   var title = document.getElementById('tp-join-title');
